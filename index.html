@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>旅行 Vlog 风格库与四维混搭看板</title>
+<style>
+  :root {
+    --bg: #0b0e14;
+    --surface: #141923;
+    --surface-2: #1b2230;
+    --border: rgba(255,255,255,0.09);
+    --text: #eef2f8;
+    --muted: #98a4b8;
+    --accent: #38bdf8;
+    --accent-2: #818cf8;
+    --green: #34d399;
+    --radius: 14px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    background: radial-gradient(circle at top right, #162033 0%, var(--bg) 52%);
+    color: var(--text);
+    line-height: 1.55;
+    min-height: 100vh;
+    padding-bottom: 64px;
+  }
+  .wrap { max-width: 1220px; margin: 0 auto; padding: 0 18px; }
+  header {
+    padding: 28px 0 18px;
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px;
+  }
+  header h1 {
+    font-size: clamp(22px, 3vw, 30px); font-weight: 700; letter-spacing: 0.3px;
+    background: linear-gradient(90deg, #e0f2fe, #38bdf8, #a5b4fc);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .header-stats { color: var(--muted); font-size: 13px; }
+  .header-stats b { color: var(--text); }
+
+  /* Mix Generator Bar */
+  .mixer-bar {
+    background: linear-gradient(135deg, rgba(56,189,248,0.12), rgba(129,140,248,0.12));
+    border: 1px solid rgba(56,189,248,0.32);
+    border-radius: var(--radius);
+    padding: 18px;
+    margin-bottom: 22px;
+    backdrop-filter: blur(10px);
+  }
+  .mixer-head {
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
+    margin-bottom: 14px;
+  }
+  .mixer-head h2 { font-size: 16px; font-weight: 600; color: #e0f2fe; }
+  .mixer-preview {
+    font-size: 12px; color: var(--muted); background: rgba(0,0,0,0.28);
+    padding: 6px 10px; border-radius: 8px; word-break: break-all;
+  }
+  .mixer-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 12px; align-items: end;
+  }
+  .mixer-field label {
+    display: block; font-size: 12px; color: var(--muted); margin-bottom: 5px; font-weight: 500;
+  }
+  .mixer-field select {
+    width: 100%; padding: 9px 10px; border-radius: 9px;
+    background: var(--surface); color: var(--text); border: 1px solid var(--border);
+    font-size: 13px; outline: none;
+  }
+  .mixer-field select:focus { border-color: var(--accent); }
+  .btn-primary {
+    width: 100%; padding: 10px 16px; border: none; border-radius: 9px; cursor: pointer;
+    background: linear-gradient(90deg, #0ea5e9, #6366f1); color: #fff;
+    font-weight: 600; font-size: 13.5px; transition: transform .12s, opacity .15s;
+  }
+  .btn-primary:hover { opacity: 0.92; transform: translateY(-1px); }
+
+  /* Tabs */
+  .tabs {
+    display: flex; gap: 10px; margin-bottom: 20px; border-bottom: 1px solid var(--border); padding-bottom: 10px;
+  }
+  .tab-btn {
+    background: var(--surface); color: var(--muted); border: 1px solid var(--border);
+    padding: 9px 18px; border-radius: 999px; cursor: pointer; font-size: 14px; font-weight: 600;
+    transition: all .15s;
+  }
+  .tab-btn.active {
+    background: rgba(56,189,248,0.16); color: #e0f2fe; border-color: var(--accent);
+  }
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+
+  /* Preset Cards */
+  .preset-list { display: grid; grid-template-columns: 1fr; gap: 22px; }
+  .preset-card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 20px; box-shadow: 0 12px 32px rgba(0,0,0,0.28);
+  }
+  .card-head {
+    display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 10px;
+    margin-bottom: 14px;
+  }
+  .badge-id {
+    display: inline-block; background: linear-gradient(90deg, #0ea5e9, #6366f1); color: #fff;
+    font-weight: 700; font-size: 13px; padding: 3px 10px; border-radius: 6px; margin-right: 6px;
+  }
+  .badge-ver {
+    display: inline-block; background: var(--surface-2); color: var(--green);
+    font-size: 12px; padding: 3px 8px; border-radius: 6px; border: 1px solid rgba(52,211,153,0.3);
+  }
+  .card-title { font-size: 20px; margin-top: 8px; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tag {
+    font-size: 12px; padding: 3px 9px; border-radius: 999px;
+    background: rgba(129,140,248,0.14); color: #c7d2fe; border: 1px solid rgba(129,140,248,0.25);
+  }
+  .tag-sm { font-size: 11px; padding: 2px 7px; }
+  .card-cover {
+    position: relative; border-radius: 10px; overflow: hidden; margin-bottom: 14px; cursor: zoom-in;
+    max-height: 360px; border: 1px solid var(--border);
+  }
+  .card-cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .zoom-hint {
+    position: absolute; right: 10px; bottom: 10px; font-size: 11px;
+    background: rgba(0,0,0,0.68); color: #fff; padding: 4px 9px; border-radius: 6px;
+  }
+  .card-summary { font-size: 14px; color: #dbe5f4; margin-bottom: 6px; }
+  .card-sources { font-size: 12px; color: var(--muted); margin-bottom: 16px; }
+  .dim-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 12px;
+    margin-bottom: 16px;
+  }
+  .dim-box {
+    background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px;
+  }
+  .dim-title {
+    font-size: 13px; font-weight: 700; color: var(--accent); margin-bottom: 8px;
+    border-left: 3px solid var(--accent); padding-left: 8px;
+  }
+  .dim-box ul { padding-left: 16px; font-size: 12.5px; color: #cbd5e1; }
+  .dim-box li { margin-bottom: 5px; }
+  .dim-box code {
+    background: rgba(255,255,255,0.08); padding: 1px 5px; border-radius: 4px; font-size: 11.5px; color: #7dd3fc;
+  }
+  .card-footer {
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
+    border-top: 1px solid var(--border); padding-top: 12px;
+  }
+  .meta-date { font-size: 12px; color: var(--muted); }
+  .btn-copy-single {
+    padding: 8px 15px; border-radius: 8px; border: 1px solid var(--accent); cursor: pointer;
+    background: rgba(56,189,248,0.12); color: #e0f2fe; font-size: 13px; font-weight: 600;
+    transition: all .15s;
+  }
+  .btn-copy-single:hover { background: var(--accent); color: #081018; }
+
+  /* Record Grid */
+  .record-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 16px;
+  }
+  .record-card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+    overflow: hidden; display: flex; flex-direction: column;
+  }
+  .rec-thumb { position: relative; aspect-ratio: 16/9; overflow: hidden; cursor: zoom-in; background: #090c10; }
+  .rec-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .plat-badge {
+    position: absolute; top: 8px; left: 8px; font-size: 11px; font-weight: 700;
+    padding: 3px 8px; border-radius: 6px; color: #fff;
+  }
+  .plat-bili { background: #fb7299; }
+  .plat-dy { background: #111827; border: 1px solid rgba(255,255,255,0.3); }
+  .preset-ref {
+    position: absolute; top: 8px; right: 8px; font-size: 11px; font-weight: 600;
+    padding: 3px 8px; border-radius: 6px; background: rgba(15,23,42,0.82); color: #7dd3fc;
+  }
+  .rec-body { padding: 14px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+  .rec-title {
+    color: var(--text); text-decoration: none; font-weight: 600; font-size: 14px;
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+  }
+  .rec-title:hover { color: var(--accent); }
+  .rec-meta { font-size: 12px; color: var(--muted); }
+  .metric-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  .metric-chip {
+    background: var(--surface-2); border-radius: 8px; padding: 6px 8px; text-align: center;
+    border: 1px solid var(--border);
+  }
+  .metric-chip span { display: block; font-size: 10.5px; color: var(--muted); }
+  .metric-chip b { font-size: 13px; color: #e0f2fe; }
+  .rec-takeaway { font-size: 12.5px; color: #cbd5e1; margin-top: auto; }
+
+  /* Lightbox & Toast */
+  .lightbox {
+    display: none; position: fixed; inset: 0; z-index: 999; background: rgba(0,0,0,0.88);
+    align-items: center; justify-content: center; flex-direction: column; padding: 20px;
+  }
+  .lightbox.open { display: flex; }
+  .lightbox img { max-width: 94vw; max-height: 82vh; border-radius: 10px; border: 1px solid var(--border); }
+  .lightbox-cap { color: #e2e8f0; margin-top: 10px; font-size: 13px; text-align: center; }
+  .toast {
+    position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(20px);
+    background: #10b981; color: #04130d; font-weight: 700; font-size: 13.5px;
+    padding: 10px 20px; border-radius: 999px; opacity: 0; pointer-events: none;
+    transition: all .22s; z-index: 1000; box-shadow: 0 8px 24px rgba(16,185,129,0.35);
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>旅行 Vlog 风格库与四维混搭看板</h1>
+      <div class="header-stats">
+        精选风格预设：<b>1</b> 套 ｜ 拉片原料库：<b>9</b> 条 ｜ 最近编译：<b>2026-12-26 14:26</b>
+      </div>
+    </div>
+  </header>
+
+  <!-- 顶部风格混搭生成器 -->
+  <section class="mixer-bar">
+    <div class="mixer-head">
+      <h2>风格混搭生成器（Base + Override 四维自由组合）</h2>
+      <div class="mixer-preview" id="mixPreview"></div>
+    </div>
+    <div class="mixer-grid">
+      <div class="mixer-field">
+        <label for="selRhythm">节奏与叙事</label>
+        <select id="selRhythm" onchange="updateMixPreview()"><option value="S01">S01 · 默认旅行纯景多屏蒙太奇 (v1.3)</option></select>
+      </div>
+      <div class="mixer-field">
+        <label for="selTrans">转场与运镜</label>
+        <select id="selTrans" onchange="updateMixPreview()"><option value="S01">S01 · 默认旅行纯景多屏蒙太奇 (v1.3)</option></select>
+      </div>
+      <div class="mixer-field">
+        <label for="selSub">字幕与包装</label>
+        <select id="selSub" onchange="updateMixPreview()"><option value="S01">S01 · 默认旅行纯景多屏蒙太奇 (v1.3)</option></select>
+      </div>
+      <div class="mixer-field">
+        <label for="selAudio">音频与调色</label>
+        <select id="selAudio" onchange="updateMixPreview()"><option value="S01">S01 · 默认旅行纯景多屏蒙太奇 (v1.3)</option></select>
+      </div>
+      <div class="mixer-field">
+        <button class="btn-primary" onclick="copyMixCmd()">一键复制混搭剪辑指令</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 双视图切换 -->
+  <nav class="tabs">
+    <button class="tab-btn active" onclick="switchTab('presets', this)">【精选风格预设】（1）</button>
+    <button class="tab-btn" onclick="switchTab('records', this)">【拉片原料库】（9）</button>
+  </nav>
+
+  <section id="tab-presets" class="tab-panel active">
+    <div class="preset-list">
+      
+        <article class="preset-card">
+          <div class="card-head">
+            <div>
+              <span class="badge-id">S01</span>
+              <span class="badge-ver">v1.3</span>
+              <h2 class="card-title">默认旅行纯景多屏蒙太奇 (v1.3)</h2>
+            </div>
+            <div class="tags"><span class="tag">纯景优先</span><span class="tag">高密四宫格</span><span class="tag">4K原生画质</span><span class="tag">静音纯享</span><span class="tag">一景一区</span></div>
+          </div>
+          <div class="card-cover" onclick="openLightbox('assets/thumbnails/S01_cover.jpg', 'S01 · 默认旅行纯景多屏蒙太奇 (v1.3)')"><img src="assets/thumbnails/S01_cover.jpg" alt="S01" loading="lazy" /><span class="zoom-hint">点击放大关键帧</span></div>
+          <p class="card-summary">融合 8 位旅行 UP 主节奏 DNA 与北京实战定稿偏好：1~2 分钟高饱和纯景蒙太奇、一景一区聚类、2×2 四宫格动态入画、单镜零缩放、默认静音无字幕、原生 4K 画布。</p>
+          <div class="card-sources">融合来源：抖音《东京塔蓝调时刻》 · B站旅游收藏夹 8 位 UP 主（中位镜长 2.88s） · 北京旅行 Vlog 实战定稿 (v11)</div>
+          <div class="dim-grid">
+              <div class="dim-box">
+                <div class="dim-title">节奏与叙事</div>
+                <ul><li><strong>成片时长</strong>：控制在 <strong>1～2 分钟</strong>（优先 <strong>60～90 秒</strong> 高饱和精简版），只保留最精彩片段。</li><li><strong>开场 3 秒钩子</strong>：出发机票 / 抵达引子（<code>1.5 ~ 2.0s</code>）→ 纯黑底居中极简动画地点字卡（如 <code>北 京 · BEIJING</code>，<code>2.0 ~ 2.2s</code>）→ <code>推近</code> 转场直入首个代表性地标；<strong>严禁用 AI 生成假实景开场图</strong>，并删除出发地/机场前序冗余素材。</li><li><strong>平均镜头时长（ASL）</strong>：参考 8 位 B 站 UP 主实测中位镜长 <strong><code>2.88s</code></strong>（<code>12.7 cuts/min</code>）进行快慢张弛控制：</li></ul>
+              </div>
+            
+              <div class="dim-box">
+                <div class="dim-title">转场与运镜</div>
+                <ul><li><strong>硬切 / 叠化 / 动感转场比例</strong>：</li><li>同一景点区块内部以 <strong>干净硬切（约 80%）</strong> 为主，保持利落呼吸感；</li><li><strong>每个景点区块之间必须添加转场动效（约 20%）</strong>，优先选用：<code>叠化</code>、<code>推近</code>、<code>模糊放大</code>、<code>向左擦除</code>、<code>闪白</code>。</li></ul>
+              </div>
+            
+              <div class="dim-box">
+                <div class="dim-title">字幕与包装</div>
+                <ul><li><strong>字幕策略（默认纯享无字幕）</strong>：<strong>默认不添加叙事字幕</strong>，保持纯画面电影感，避免生硬文字遮挡画面。</li><li><strong>按需启用字幕规范</strong>：仅当用户明确要求加字幕时启用——白色细黑边、底部居中、<strong>每屏严格不超过 12 个字</strong>，开场定场镜与收尾氛围镜留白不加字。</li><li><strong>地点转场包装</strong>：开篇使用 <strong>纯黑底居中极简动画地点字卡</strong>（中英双语，如 <code>北 京 · BEIJING</code>，<code>2.0 ~ 2.2s</code>），无多余花字贴纸。</li></ul>
+              </div>
+            
+              <div class="dim-box">
+                <div class="dim-title">音频与调色</div>
+                <ul><li><strong>原声与 BGM 规则（默认纯画面静音）</strong>：</li><li><strong>默认不配 BGM、不保留原始音轨（<code>volume = 0</code>）</strong>，避免突兀配乐与杂乱环境人声，便于用户在剪映中按需自选配乐或纯享画面；</li><li>若用户明确指定 BGM 与环境底噪：原声保留 <strong><code>20%</code>（<code>volume = 0.2</code>）</strong>，BGM 综合响度对齐 <strong><code>-14.5 LUFS</code></strong>，人声/重要环境声处 BGM 自动闪避（Ducking <code>-6 ~ -8 dB</code>），尾声 <code>-2 ~ -3 dB</code> 柔和衰减收尾。</li></ul>
+              </div>
+            </div>
+          <div class="card-footer">
+            <span class="meta-date">更新于 2026-12-13</span>
+            <button class="btn-copy-single" data-cmd="使用 travel-vlog-editor，套用风格 [S01] 剪辑我的本地素材：[粘贴路径]" onclick="copyCmd(this)">
+              一键复制单风格指令
+            </button>
+          </div>
+        </article>
+        
+    </div>
+  </section>
+
+  <section id="tab-records" class="tab-panel">
+    <div class="record-grid">
+      
+        <article class="record-card">
+          <div class="rec-thumb" onclick="openLightbox('assets/thumbnails/BV15yXGBxE9U.jpg', '自驾1400公里去云南最南边境县城，探索热带雨林里的独特风物')">
+            <img src="assets/thumbnails/BV15yXGBxE9U.jpg" alt="BV15yXGBxE9U" loading="lazy" />
+            <span class="plat-badge plat-bili">B站</span>
+            <span class="preset-ref">→ S01</span>
+          </div>
+          <div class="rec-body">
+            <a class="rec-title" href="https://www.bilibili.com/video/BV15yXGBxE9U/" target="_blank" rel="noopener noreferrer">自驾1400公里去云南最南边境县城，探索热带雨林里的独特风物</a>
+            <div class="rec-meta">UP主 / 作者：赖导AboutLai · ID: <code>BV15yXGBxE9U</code></div>
+            <div class="metric-row">
+              <div class="metric-chip"><span>中位镜长</span><b>2.8s</b></div>
+              <div class="metric-chip"><span>切镜密度</span><b>15.0/min</b></div>
+              <div class="metric-chip"><span>前3秒切镜</span><b>0次</b></div>
+            </div>
+            <div class="tags"><span class="tag tag-sm">静谧定场开场</span><span class="tag tag-sm">张弛均衡</span></div>
+            <p class="rec-takeaway">前3秒切镜 0 次，中位镜长 2.8s，切镜密度 15.0 cuts/min。</p>
+          </div>
+        </article>
+        
+        <article class="record-card">
+          <div class="rec-thumb" onclick="openLightbox('assets/thumbnails/BV19naF66Ezb.jpg', '我买下了北极的船票，踏上了前往世界尽头的旅行…..')">
+            <img src="assets/thumbnails/BV19naF66Ezb.jpg" alt="BV19naF66Ezb" loading="lazy" />
+            <span class="plat-badge plat-bili">B站</span>
+            <span class="preset-ref">→ S01</span>
+          </div>
+          <div class="rec-body">
+            <a class="rec-title" href="https://www.bilibili.com/video/BV19naF66Ezb/" target="_blank" rel="noopener noreferrer">我买下了北极的船票，踏上了前往世界尽头的旅行…..</a>
+            <div class="rec-meta">UP主 / 作者：Linksphotograph · ID: <code>BV19naF66Ezb</code></div>
+            <div class="metric-row">
+              <div class="metric-chip"><span>中位镜长</span><b>2.87s</b></div>
+              <div class="metric-chip"><span>切镜密度</span><b>14.0/min</b></div>
+              <div class="metric-chip"><span>前3秒切镜</span><b>0次</b></div>
+            </div>
+            <div class="tags"><span class="tag tag-sm">静谧定场开场</span><span class="tag tag-sm">张弛均衡</span></div>
+            <p class="rec-takeaway">前3秒切镜 0 次，中位镜长 2.87s，切镜密度 14.0 cuts/min。</p>
+          </div>
+        </article>
+        
+        <article class="record-card">
+          <div class="rec-thumb" onclick="openLightbox('assets/thumbnails/BV1FJ91YKEWE.jpg', 'vlog23# 一个人的日本之旅｜大阪｜奈良｜京都｜神户｜富士山｜东京｜阪进东出')">
+            <img src="assets/thumbnails/BV1FJ91YKEWE.jpg" alt="BV1FJ91YKEWE" loading="lazy" />
+            <span class="plat-badge plat-bili">B站</span>
+            <span class="preset-ref">→ S01</span>
+          </div>
+          <div class="rec-body">
+            <a class="rec-title" href="https://www.bilibili.com/video/BV1FJ91YKEWE/" target="_blank" rel="noopener noreferrer">vlog23# 一个人的日本之旅｜大阪｜奈良｜京都｜神户｜富士山｜东京｜阪进东出</a>
+            <div class="rec-meta">UP主 / 作者：小费费费费费费 · ID: <code>BV1FJ91YKEWE</code></div>
+            <div class="metric-row">
+              <div class="metric-chip"><span>中位镜长</span><b>2.6s</b></div>
+              <div class="metric-chip"><span>切镜密度</span><b>14.5/min</b></div>
+              <div class="metric-chip"><span>前3秒切镜</span><b>0次</b></div>
+            </div>
+            <div class="tags"><span class="tag tag-sm">静谧定场开场</span><span class="tag tag-sm">紧凑快节奏</span></div>
+            <p class="rec-takeaway">前3秒切镜 0 次，中位镜长 2.6s，切镜密度 14.5 cuts/min。</p>
+          </div>
+        </article>
+        
+        <article class="record-card">
+          <div class="rec-thumb" onclick="openLightbox('assets/thumbnails/BV1JQP4zTEUx.jpg', '一个人在关西玩8天是一种什么体验.ep1｜有马｜神户｜京都｜私汤温泉｜神户牛初体验｜chiikawa买买买｜美食美景｜solo trip')">
+            <img src="assets/thumbnails/BV1JQP4zTEUx.jpg" alt="BV1JQP4zTEUx" loading="lazy" />
+            <span class="plat-badge plat-bili">B站</span>
+            <span class="preset-ref">→ S01</span>
+          </div>
+          <div class="rec-body">
+            <a class="rec-title" href="https://www.bilibili.com/video/BV1JQP4zTEUx/" target="_blank" rel="noopener noreferrer">一个人在关西玩8天是一种什么体验.ep1｜有马｜神户｜京都｜私汤温泉｜神户牛初体验｜chiikawa买买买｜美食美景｜solo trip</a>
+            <div class="rec-meta">UP主 / 作者：进局子 · ID: <code>BV1JQP4zTEUx</code></div>
+            <div class="metric-row">
+              <div class="metric-chip"><span>中位镜长</span><b>1.76s</b></div>
+              <div class="metric-chip"><span>切镜密度</span><b>18.4/min</b></div>
+              <div class="metric-chip"><span>前3秒切镜</span><b>2次</b></div>
+            </div>
+            <div class="tags"><span class="tag tag-sm">高密预告开场</span><span class="tag tag-sm">紧凑快节奏</span></div>
+            <p class="rec-takeaway">前3秒切镜 2 次，中位镜长 1.76s，切镜密度 18.4 cuts/min。</p>
+          </div>
+        </article>
+        
+        <article class="record-card">
+          <div class="rec-thumb" onclick="openLightbox('assets/thumbnails/BV1UU6nBrEQx.jpg', '从北京坐12天火车到俄罗斯摩尔曼斯克看极光。')">
+            <img src="assets/thumbnails/BV1UU6nBrEQx.jpg" alt="BV1UU6nBrEQx" loading="lazy" />
+            <span class="plat-badge plat-bili">B站</span>
+            <span class="preset-ref">→ S01</span>
+          </div>
+          <div class="rec-body">
+            <a class="rec-title" href="https://www.bilibili.com/video/BV1UU6nBrEQx/" target="_blank" rel="noopener noreferrer">从北京坐12天火车到俄罗斯摩尔曼斯克看极光。</a>
+            <div class="rec-meta">UP主 / 作者：稀饭探险online · ID: <code>BV1UU6nBrEQx</code></div>
+            <div class="metric-row">
+              <div class="metric-chip"><span>中位镜长</span><b>2.9s</b></div>
+              <div class="metric-chip"><span>切镜密度</span><b>12.5/min</b></div>
+              <div class="metric-chip"><span>前3秒切镜</span><b>0次</b></div>
+            </div>
+            <div class="tags"><span class="tag tag-sm">静谧定场开场</span><span class="tag tag-sm">张弛均衡</span></div>
+            <p class="rec-takeaway">前3秒切镜 0 次，中位镜长 2.9s，切镜密度 12.5 cuts/min。</p>
+          </div>
+        </article>
+        
+        <article class="record-card">
+          <div class="rec-thumb" onclick="openLightbox('assets/thumbnails/BV1ZT2AYZE8G.jpg', '北京Vlog｜反复爱上这里的原因找到了')">
+            <img src="assets/thumbnails/BV1ZT2AYZE8G.jpg" alt="BV1ZT2AYZE8G" loading="lazy" />
+            <span class="plat-badge plat-bili">B站</span>
+            <span class="preset-ref">→ S01</span>
+          </div>
+          <div class="rec-body">
+            <a class="rec-title" href="https://www.bilibili.com/video/BV1ZT2AYZE8G/" target="_blank" rel="noopener noreferrer">北京Vlog｜反复爱上这里的原因找到了</a>
+            <div class="rec-meta">UP主 / 作者：Amisusu · ID: <code>BV1ZT2AYZE8G</code></div>
+            <div class="metric-row">
+              <div class="metric-chip"><span>中位镜长</span><b>4.6s</b></div>
+              <div class="metric-chip"><span>切镜密度</span><b>9.5/min</b></div>
+              <div class="metric-chip"><span>前3秒切镜</span><b>5次</b></div>
+            </div>
+            <div class="tags"><span class="tag tag-sm">高密预告开场</span><span class="tag tag-sm">电影感长镜</span></div>
+            <p class="rec-takeaway">前3秒切镜 5 次，中位镜长 4.6s，切镜密度 9.5 cuts/min。</p>
+          </div>
+        </article>
+        
+        <article class="record-card">
+          <div class="rec-thumb" onclick="openLightbox('assets/thumbnails/BV1hKKV6MEHM.jpg', '去新疆阿勒泰，来一次漫无目的的旅行')">
+            <img src="assets/thumbnails/BV1hKKV6MEHM.jpg" alt="BV1hKKV6MEHM" loading="lazy" />
+            <span class="plat-badge plat-bili">B站</span>
+            <span class="preset-ref">→ S01</span>
+          </div>
+          <div class="rec-body">
+            <a class="rec-title" href="https://www.bilibili.com/video/BV1hKKV6MEHM/" target="_blank" rel="noopener noreferrer">去新疆阿勒泰，来一次漫无目的的旅行</a>
+            <div class="rec-meta">UP主 / 作者：赖导AboutLai · ID: <code>BV1hKKV6MEHM</code></div>
+            <div class="metric-row">
+              <div class="metric-chip"><span>中位镜长</span><b>2.8s</b></div>
+              <div class="metric-chip"><span>切镜密度</span><b>11.0/min</b></div>
+              <div class="metric-chip"><span>前3秒切镜</span><b>1次</b></div>
+            </div>
+            <div class="tags"><span class="tag tag-sm">静谧定场开场</span><span class="tag tag-sm">张弛均衡</span></div>
+            <p class="rec-takeaway">前3秒切镜 1 次，中位镜长 2.8s，切镜密度 11.0 cuts/min。</p>
+          </div>
+        </article>
+        
+        <article class="record-card">
+          <div class="rec-thumb" onclick="openLightbox('assets/thumbnails/BV1xF4m1L7Q2.jpg', 'Vlog｜在北海道做了一场不愿醒来的梦｜4K杜比视界')">
+            <img src="assets/thumbnails/BV1xF4m1L7Q2.jpg" alt="BV1xF4m1L7Q2" loading="lazy" />
+            <span class="plat-badge plat-bili">B站</span>
+            <span class="preset-ref">→ S01</span>
+          </div>
+          <div class="rec-body">
+            <a class="rec-title" href="https://www.bilibili.com/video/BV1xF4m1L7Q2/" target="_blank" rel="noopener noreferrer">Vlog｜在北海道做了一场不愿醒来的梦｜4K杜比视界</a>
+            <div class="rec-meta">UP主 / 作者：Linksphotograph · ID: <code>BV1xF4m1L7Q2</code></div>
+            <div class="metric-row">
+              <div class="metric-chip"><span>中位镜长</span><b>4.87s</b></div>
+              <div class="metric-chip"><span>切镜密度</span><b>6.4/min</b></div>
+              <div class="metric-chip"><span>前3秒切镜</span><b>0次</b></div>
+            </div>
+            <div class="tags"><span class="tag tag-sm">静谧定场开场</span><span class="tag tag-sm">电影感长镜</span></div>
+            <p class="rec-takeaway">前3秒切镜 0 次，中位镜长 4.87s，切镜密度 6.4 cuts/min。</p>
+          </div>
+        </article>
+        
+        <article class="record-card">
+          <div class="rec-thumb" onclick="openLightbox('assets/thumbnails/7677174908866616165.jpg', '那里的天气好不好 #东京塔 #晴天 #动漫 #蓝调时刻 #inmyfeelings')">
+            <img src="assets/thumbnails/7677174908866616165.jpg" alt="7677174908866616165" loading="lazy" />
+            <span class="plat-badge plat-dy">抖音</span>
+            <span class="preset-ref">→ S01</span>
+          </div>
+          <div class="rec-body">
+            <a class="rec-title" href="https://v.douyin.com/BJH6-fW4FHg/" target="_blank" rel="noopener noreferrer">那里的天气好不好 #东京塔 #晴天 #动漫 #蓝调时刻 #inmyfeelings</a>
+            <div class="rec-meta">UP主 / 作者：绪圆 · ID: <code>7677174908866616165</code></div>
+            <div class="metric-row">
+              <div class="metric-chip"><span>中位镜长</span><b>8.6s</b></div>
+              <div class="metric-chip"><span>切镜密度</span><b>0.0/min</b></div>
+              <div class="metric-chip"><span>前3秒切镜</span><b>0次</b></div>
+            </div>
+            <div class="tags"><span class="tag tag-sm">蓝调时刻</span><span class="tag tag-sm">前景框式推镜</span><span class="tag tag-sm">冷暖对比</span></div>
+            <p class="rec-takeaway">一镜到底前景框式匀速前推，蓝调暮空与暖灯高反差，综合响度 -14.6 LUFS。</p>
+          </div>
+        </article>
+        
+    </div>
+  </section>
+</div>
+
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+  <img id="lbImg" src="" alt="" />
+  <div class="lightbox-cap" id="lbCap"></div>
+</div>
+<div class="toast" id="toast">已复制到剪贴板</div>
+
+<script>
+  function buildMixCommand() {
+    const r = document.getElementById('selRhythm').value;
+    const t = document.getElementById('selTrans').value;
+    const s = document.getElementById('selSub').value;
+    const a = document.getElementById('selAudio').value;
+    return `使用 travel-vlog-editor，执行混搭剪辑：节奏与叙事[${r}] + 转场与运镜[${t}] + 字幕与包装[${s}] + 音频与调色[${a}]，本地素材路径：[粘贴路径]`;
+  }
+  function updateMixPreview() {
+    document.getElementById('mixPreview').textContent = buildMixCommand();
+  }
+  function copyText(text) {
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(() => showToast('已复制指令到剪贴板！'));
+    } else {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      showToast('已复制指令到剪贴板！');
+    }
+  }
+  function copyMixCmd() { copyText(buildMixCommand()); }
+  function copyCmd(btn) { copyText(btn.getAttribute('data-cmd')); }
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 2000);
+  }
+  function switchTab(name, btn) {
+    document.querySelectorAll('.tab-panel').forEach(el => el.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+    document.getElementById('tab-' + name).classList.add('active');
+    btn.classList.add('active');
+  }
+  function openLightbox(src, cap) {
+    document.getElementById('lbImg').src = src;
+    document.getElementById('lbCap').textContent = cap;
+    document.getElementById('lightbox').classList.add('open');
+  }
+  function closeLightbox() {
+    document.getElementById('lightbox').classList.remove('open');
+  }
+  updateMixPreview();
+</script>
+</body>
+</html>
