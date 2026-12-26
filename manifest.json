@@ -1,17 +1,8 @@
 {
-  "built_at": "2026-12-26T18:16:21.834787",
+  "built_at": "2026-12-26T19:33:21.206864",
   "preset_count": 2,
   "record_count": 21,
-  "presets": [
-    {
-      "id": "S01",
-      "name": "默认旅行纯景多屏蒙太奇 (v1.3)",
-      "version": "v1.3"
-    },
-    {
-      "id": "S02",
-      "name": "年度总结高燃回忆混剪 (v1.3)",
-      "version": "v1.3"
-    }
-  ]
+  "fx_repo_count": 10,
+  "fx_technique_count": 10,
+  "shader_count": 12
 }
