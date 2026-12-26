@@ -172,10 +172,27 @@
   }
   .plat-bili { background: #fb7299; }
   .plat-dy { background: #111827; border: 1px solid rgba(255,255,255,0.3); }
+  .code-badge {
+    position: absolute; top: 8px; left: 54px; font-size: 11px; font-weight: 700;
+    padding: 3px 8px; border-radius: 6px; background: linear-gradient(90deg, #0ea5e9, #6366f1); color: #fff;
+  }
   .preset-ref {
     position: absolute; top: 8px; right: 8px; font-size: 11px; font-weight: 600;
     padding: 3px 8px; border-radius: 6px; background: rgba(15,23,42,0.82); color: #7dd3fc;
   }
+  .rec-actions {
+    margin-top: 8px; padding-top: 10px; border-top: 1px solid var(--border);
+    display: flex; flex-direction: column; gap: 8px;
+  }
+  .dim-picks {
+    display: flex; align-items: center; flex-wrap: wrap; gap: 5px; font-size: 11.5px; color: var(--muted);
+  }
+  .btn-mini {
+    background: var(--surface-2); color: #cbd5e1; border: 1px solid var(--border);
+    padding: 3px 8px; border-radius: 6px; font-size: 11.5px; cursor: pointer; transition: all .12s;
+  }
+  .btn-mini:hover { border-color: var(--accent); color: #fff; background: rgba(56,189,248,0.18); }
+  .btn-rec-copy { width: 100%; text-align: center; padding: 7px 10px; font-size: 12.5px; }
   .rec-body { padding: 14px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
   .rec-title {
     color: var(--text); text-decoration: none; font-weight: 600; font-size: 14px;
@@ -215,7 +232,7 @@
     <div>
       <h1>旅行 Vlog 风格库与四维混搭看板</h1>
       <div class="header-stats">
-        精选风格预设：<b>1</b> 套 ｜ 拉片原料库：<b>9</b> 条 ｜ 最近编译：<b>2026-12-26 14:26</b>
+        精选风格预设：<b>1</b> 套 ｜ 拉片原料库：<b>9</b> 条 ｜ 最近编译：<b>2026-12-26 14:35</b>
       </div>
     </div>
   </header>
@@ -229,19 +246,71 @@
     <div class="mixer-grid">
       <div class="mixer-field">
         <label for="selRhythm">节奏与叙事</label>
-        <select id="selRhythm" onchange="updateMixPreview()"><option value="S01">S01 · 默认旅行纯景多屏蒙太奇 (v1.3)</option></select>
+        <select id="selRhythm" onchange="updateMixPreview()"><optgroup label="精选风格预设（S 系列）">
+<option value="S01">S01 · 默认旅行纯景多屏蒙太奇 (v1.3)</option>
+</optgroup>
+<optgroup label="拉片原料库模板（R 系列 · 可分段混搭）">
+<option value="R01">R01 · 赖导AboutLai · 自驾1400公里去云南最南边境县城，</option>
+<option value="R02">R02 · Linksphotograph · 我买下了北极的船票，踏上了前往世界尽</option>
+<option value="R03">R03 · 小费费费费费费 · vlog23# 一个人的日本之旅｜大</option>
+<option value="R04">R04 · 进局子 · 一个人在关西玩8天是一种什么体验.e</option>
+<option value="R05">R05 · 稀饭探险online · 从北京坐12天火车到俄罗斯摩尔曼斯克</option>
+<option value="R06">R06 · Amisusu · 北京Vlog｜反复爱上这里的原因找到</option>
+<option value="R07">R07 · 赖导AboutLai · 去新疆阿勒泰，来一次漫无目的的旅行</option>
+<option value="R08">R08 · Linksphotograph · Vlog｜在北海道做了一场不愿醒来的</option>
+<option value="R09">R09 · 绪圆 · 那里的天气好不好 #东京塔 #晴天 </option>
+</optgroup></select>
       </div>
       <div class="mixer-field">
         <label for="selTrans">转场与运镜</label>
-        <select id="selTrans" onchange="updateMixPreview()"><option value="S01">S01 · 默认旅行纯景多屏蒙太奇 (v1.3)</option></select>
+        <select id="selTrans" onchange="updateMixPreview()"><optgroup label="精选风格预设（S 系列）">
+<option value="S01">S01 · 默认旅行纯景多屏蒙太奇 (v1.3)</option>
+</optgroup>
+<optgroup label="拉片原料库模板（R 系列 · 可分段混搭）">
+<option value="R01">R01 · 赖导AboutLai · 自驾1400公里去云南最南边境县城，</option>
+<option value="R02">R02 · Linksphotograph · 我买下了北极的船票，踏上了前往世界尽</option>
+<option value="R03">R03 · 小费费费费费费 · vlog23# 一个人的日本之旅｜大</option>
+<option value="R04">R04 · 进局子 · 一个人在关西玩8天是一种什么体验.e</option>
+<option value="R05">R05 · 稀饭探险online · 从北京坐12天火车到俄罗斯摩尔曼斯克</option>
+<option value="R06">R06 · Amisusu · 北京Vlog｜反复爱上这里的原因找到</option>
+<option value="R07">R07 · 赖导AboutLai · 去新疆阿勒泰，来一次漫无目的的旅行</option>
+<option value="R08">R08 · Linksphotograph · Vlog｜在北海道做了一场不愿醒来的</option>
+<option value="R09">R09 · 绪圆 · 那里的天气好不好 #东京塔 #晴天 </option>
+</optgroup></select>
       </div>
       <div class="mixer-field">
         <label for="selSub">字幕与包装</label>
-        <select id="selSub" onchange="updateMixPreview()"><option value="S01">S01 · 默认旅行纯景多屏蒙太奇 (v1.3)</option></select>
+        <select id="selSub" onchange="updateMixPreview()"><optgroup label="精选风格预设（S 系列）">
+<option value="S01">S01 · 默认旅行纯景多屏蒙太奇 (v1.3)</option>
+</optgroup>
+<optgroup label="拉片原料库模板（R 系列 · 可分段混搭）">
+<option value="R01">R01 · 赖导AboutLai · 自驾1400公里去云南最南边境县城，</option>
+<option value="R02">R02 · Linksphotograph · 我买下了北极的船票，踏上了前往世界尽</option>
+<option value="R03">R03 · 小费费费费费费 · vlog23# 一个人的日本之旅｜大</option>
+<option value="R04">R04 · 进局子 · 一个人在关西玩8天是一种什么体验.e</option>
+<option value="R05">R05 · 稀饭探险online · 从北京坐12天火车到俄罗斯摩尔曼斯克</option>
+<option value="R06">R06 · Amisusu · 北京Vlog｜反复爱上这里的原因找到</option>
+<option value="R07">R07 · 赖导AboutLai · 去新疆阿勒泰，来一次漫无目的的旅行</option>
+<option value="R08">R08 · Linksphotograph · Vlog｜在北海道做了一场不愿醒来的</option>
+<option value="R09">R09 · 绪圆 · 那里的天气好不好 #东京塔 #晴天 </option>
+</optgroup></select>
       </div>
       <div class="mixer-field">
         <label for="selAudio">音频与调色</label>
-        <select id="selAudio" onchange="updateMixPreview()"><option value="S01">S01 · 默认旅行纯景多屏蒙太奇 (v1.3)</option></select>
+        <select id="selAudio" onchange="updateMixPreview()"><optgroup label="精选风格预设（S 系列）">
+<option value="S01">S01 · 默认旅行纯景多屏蒙太奇 (v1.3)</option>
+</optgroup>
+<optgroup label="拉片原料库模板（R 系列 · 可分段混搭）">
+<option value="R01">R01 · 赖导AboutLai · 自驾1400公里去云南最南边境县城，</option>
+<option value="R02">R02 · Linksphotograph · 我买下了北极的船票，踏上了前往世界尽</option>
+<option value="R03">R03 · 小费费费费费费 · vlog23# 一个人的日本之旅｜大</option>
+<option value="R04">R04 · 进局子 · 一个人在关西玩8天是一种什么体验.e</option>
+<option value="R05">R05 · 稀饭探险online · 从北京坐12天火车到俄罗斯摩尔曼斯克</option>
+<option value="R06">R06 · Amisusu · 北京Vlog｜反复爱上这里的原因找到</option>
+<option value="R07">R07 · 赖导AboutLai · 去新疆阿勒泰，来一次漫无目的的旅行</option>
+<option value="R08">R08 · Linksphotograph · Vlog｜在北海道做了一场不愿醒来的</option>
+<option value="R09">R09 · 绪圆 · 那里的天气好不好 #东京塔 #晴天 </option>
+</optgroup></select>
       </div>
       <div class="mixer-field">
         <button class="btn-primary" onclick="copyMixCmd()">一键复制混搭剪辑指令</button>
@@ -306,10 +375,11 @@
     <div class="record-grid">
       
         <article class="record-card">
-          <div class="rec-thumb" onclick="openLightbox('assets/thumbnails/BV15yXGBxE9U.jpg', '自驾1400公里去云南最南边境县城，探索热带雨林里的独特风物')">
+          <div class="rec-thumb" onclick="openLightbox('assets/thumbnails/BV15yXGBxE9U.jpg', 'R01 · 自驾1400公里去云南最南边境县城，探索热带雨林里的独特风物')">
             <img src="assets/thumbnails/BV15yXGBxE9U.jpg" alt="BV15yXGBxE9U" loading="lazy" />
             <span class="plat-badge plat-bili">B站</span>
-            <span class="preset-ref">→ S01</span>
+            <span class="code-badge">R01</span>
+            <span class="preset-ref">融合→S01</span>
           </div>
           <div class="rec-body">
             <a class="rec-title" href="https://www.bilibili.com/video/BV15yXGBxE9U/" target="_blank" rel="noopener noreferrer">自驾1400公里去云南最南边境县城，探索热带雨林里的独特风物</a>
@@ -321,14 +391,27 @@
             </div>
             <div class="tags"><span class="tag tag-sm">静谧定场开场</span><span class="tag tag-sm">张弛均衡</span></div>
             <p class="rec-takeaway">前3秒切镜 0 次，中位镜长 2.8s，切镜密度 15.0 cuts/min。</p>
+            <div class="rec-actions">
+              <div class="dim-picks">
+                <span>填入混搭：</span>
+                <button class="btn-mini" onclick="pickDim('selRhythm','R01')">节奏</button>
+                <button class="btn-mini" onclick="pickDim('selTrans','R01')">转场</button>
+                <button class="btn-mini" onclick="pickDim('selSub','R01')">字幕</button>
+                <button class="btn-mini" onclick="pickDim('selAudio','R01')">调色</button>
+              </div>
+              <button class="btn-copy-single btn-rec-copy" data-cmd="使用 travel-vlog-editor，套用风格 [R01] 剪辑我的本地素材：[粘贴路径]" onclick="copyCmd(this)">
+                一键复制 [R01] 指令
+              </button>
+            </div>
           </div>
         </article>
         
         <article class="record-card">
-          <div class="rec-thumb" onclick="openLightbox('assets/thumbnails/BV19naF66Ezb.jpg', '我买下了北极的船票，踏上了前往世界尽头的旅行…..')">
+          <div class="rec-thumb" onclick="openLightbox('assets/thumbnails/BV19naF66Ezb.jpg', 'R02 · 我买下了北极的船票，踏上了前往世界尽头的旅行…..')">
             <img src="assets/thumbnails/BV19naF66Ezb.jpg" alt="BV19naF66Ezb" loading="lazy" />
             <span class="plat-badge plat-bili">B站</span>
-            <span class="preset-ref">→ S01</span>
+            <span class="code-badge">R02</span>
+            <span class="preset-ref">融合→S01</span>
           </div>
           <div class="rec-body">
             <a class="rec-title" href="https://www.bilibili.com/video/BV19naF66Ezb/" target="_blank" rel="noopener noreferrer">我买下了北极的船票，踏上了前往世界尽头的旅行…..</a>
@@ -340,14 +423,27 @@
             </div>
             <div class="tags"><span class="tag tag-sm">静谧定场开场</span><span class="tag tag-sm">张弛均衡</span></div>
             <p class="rec-takeaway">前3秒切镜 0 次，中位镜长 2.87s，切镜密度 14.0 cuts/min。</p>
+            <div class="rec-actions">
+              <div class="dim-picks">
+                <span>填入混搭：</span>
+                <button class="btn-mini" onclick="pickDim('selRhythm','R02')">节奏</button>
+                <button class="btn-mini" onclick="pickDim('selTrans','R02')">转场</button>
+                <button class="btn-mini" onclick="pickDim('selSub','R02')">字幕</button>
+                <button class="btn-mini" onclick="pickDim('selAudio','R02')">调色</button>
+              </div>
+              <button class="btn-copy-single btn-rec-copy" data-cmd="使用 travel-vlog-editor，套用风格 [R02] 剪辑我的本地素材：[粘贴路径]" onclick="copyCmd(this)">
+                一键复制 [R02] 指令
+              </button>
+            </div>
           </div>
         </article>
         
         <article class="record-card">
-          <div class="rec-thumb" onclick="openLightbox('assets/thumbnails/BV1FJ91YKEWE.jpg', 'vlog23# 一个人的日本之旅｜大阪｜奈良｜京都｜神户｜富士山｜东京｜阪进东出')">
+          <div class="rec-thumb" onclick="openLightbox('assets/thumbnails/BV1FJ91YKEWE.jpg', 'R03 · vlog23# 一个人的日本之旅｜大阪｜奈良｜京都｜神户｜富士山｜东京｜阪进东出')">
             <img src="assets/thumbnails/BV1FJ91YKEWE.jpg" alt="BV1FJ91YKEWE" loading="lazy" />
             <span class="plat-badge plat-bili">B站</span>
-            <span class="preset-ref">→ S01</span>
+            <span class="code-badge">R03</span>
+            <span class="preset-ref">融合→S01</span>
           </div>
           <div class="rec-body">
             <a class="rec-title" href="https://www.bilibili.com/video/BV1FJ91YKEWE/" target="_blank" rel="noopener noreferrer">vlog23# 一个人的日本之旅｜大阪｜奈良｜京都｜神户｜富士山｜东京｜阪进东出</a>
@@ -359,14 +455,27 @@
             </div>
             <div class="tags"><span class="tag tag-sm">静谧定场开场</span><span class="tag tag-sm">紧凑快节奏</span></div>
             <p class="rec-takeaway">前3秒切镜 0 次，中位镜长 2.6s，切镜密度 14.5 cuts/min。</p>
+            <div class="rec-actions">
+              <div class="dim-picks">
+                <span>填入混搭：</span>
+                <button class="btn-mini" onclick="pickDim('selRhythm','R03')">节奏</button>
+                <button class="btn-mini" onclick="pickDim('selTrans','R03')">转场</button>
+                <button class="btn-mini" onclick="pickDim('selSub','R03')">字幕</button>
+                <button class="btn-mini" onclick="pickDim('selAudio','R03')">调色</button>
+              </div>
+              <button class="btn-copy-single btn-rec-copy" data-cmd="使用 travel-vlog-editor，套用风格 [R03] 剪辑我的本地素材：[粘贴路径]" onclick="copyCmd(this)">
+                一键复制 [R03] 指令
+              </button>
+            </div>
           </div>
         </article>
         
         <article class="record-card">
-          <div class="rec-thumb" onclick="openLightbox('assets/thumbnails/BV1JQP4zTEUx.jpg', '一个人在关西玩8天是一种什么体验.ep1｜有马｜神户｜京都｜私汤温泉｜神户牛初体验｜chiikawa买买买｜美食美景｜solo trip')">
+          <div class="rec-thumb" onclick="openLightbox('assets/thumbnails/BV1JQP4zTEUx.jpg', 'R04 · 一个人在关西玩8天是一种什么体验.ep1｜有马｜神户｜京都｜私汤温泉｜神户牛初体验｜chiikawa买买买｜美食美景｜solo trip')">
             <img src="assets/thumbnails/BV1JQP4zTEUx.jpg" alt="BV1JQP4zTEUx" loading="lazy" />
             <span class="plat-badge plat-bili">B站</span>
-            <span class="preset-ref">→ S01</span>
+            <span class="code-badge">R04</span>
+            <span class="preset-ref">融合→S01</span>
           </div>
           <div class="rec-body">
             <a class="rec-title" href="https://www.bilibili.com/video/BV1JQP4zTEUx/" target="_blank" rel="noopener noreferrer">一个人在关西玩8天是一种什么体验.ep1｜有马｜神户｜京都｜私汤温泉｜神户牛初体验｜chiikawa买买买｜美食美景｜solo trip</a>
@@ -378,14 +487,27 @@
             </div>
             <div class="tags"><span class="tag tag-sm">高密预告开场</span><span class="tag tag-sm">紧凑快节奏</span></div>
             <p class="rec-takeaway">前3秒切镜 2 次，中位镜长 1.76s，切镜密度 18.4 cuts/min。</p>
+            <div class="rec-actions">
+              <div class="dim-picks">
+                <span>填入混搭：</span>
+                <button class="btn-mini" onclick="pickDim('selRhythm','R04')">节奏</button>
+                <button class="btn-mini" onclick="pickDim('selTrans','R04')">转场</button>
+                <button class="btn-mini" onclick="pickDim('selSub','R04')">字幕</button>
+                <button class="btn-mini" onclick="pickDim('selAudio','R04')">调色</button>
+              </div>
+              <button class="btn-copy-single btn-rec-copy" data-cmd="使用 travel-vlog-editor，套用风格 [R04] 剪辑我的本地素材：[粘贴路径]" onclick="copyCmd(this)">
+                一键复制 [R04] 指令
+              </button>
+            </div>
           </div>
         </article>
         
         <article class="record-card">
-          <div class="rec-thumb" onclick="openLightbox('assets/thumbnails/BV1UU6nBrEQx.jpg', '从北京坐12天火车到俄罗斯摩尔曼斯克看极光。')">
+          <div class="rec-thumb" onclick="openLightbox('assets/thumbnails/BV1UU6nBrEQx.jpg', 'R05 · 从北京坐12天火车到俄罗斯摩尔曼斯克看极光。')">
             <img src="assets/thumbnails/BV1UU6nBrEQx.jpg" alt="BV1UU6nBrEQx" loading="lazy" />
             <span class="plat-badge plat-bili">B站</span>
-            <span class="preset-ref">→ S01</span>
+            <span class="code-badge">R05</span>
+            <span class="preset-ref">融合→S01</span>
           </div>
           <div class="rec-body">
             <a class="rec-title" href="https://www.bilibili.com/video/BV1UU6nBrEQx/" target="_blank" rel="noopener noreferrer">从北京坐12天火车到俄罗斯摩尔曼斯克看极光。</a>
@@ -397,14 +519,27 @@
             </div>
             <div class="tags"><span class="tag tag-sm">静谧定场开场</span><span class="tag tag-sm">张弛均衡</span></div>
             <p class="rec-takeaway">前3秒切镜 0 次，中位镜长 2.9s，切镜密度 12.5 cuts/min。</p>
+            <div class="rec-actions">
+              <div class="dim-picks">
+                <span>填入混搭：</span>
+                <button class="btn-mini" onclick="pickDim('selRhythm','R05')">节奏</button>
+                <button class="btn-mini" onclick="pickDim('selTrans','R05')">转场</button>
+                <button class="btn-mini" onclick="pickDim('selSub','R05')">字幕</button>
+                <button class="btn-mini" onclick="pickDim('selAudio','R05')">调色</button>
+              </div>
+              <button class="btn-copy-single btn-rec-copy" data-cmd="使用 travel-vlog-editor，套用风格 [R05] 剪辑我的本地素材：[粘贴路径]" onclick="copyCmd(this)">
+                一键复制 [R05] 指令
+              </button>
+            </div>
           </div>
         </article>
         
         <article class="record-card">
-          <div class="rec-thumb" onclick="openLightbox('assets/thumbnails/BV1ZT2AYZE8G.jpg', '北京Vlog｜反复爱上这里的原因找到了')">
+          <div class="rec-thumb" onclick="openLightbox('assets/thumbnails/BV1ZT2AYZE8G.jpg', 'R06 · 北京Vlog｜反复爱上这里的原因找到了')">
             <img src="assets/thumbnails/BV1ZT2AYZE8G.jpg" alt="BV1ZT2AYZE8G" loading="lazy" />
             <span class="plat-badge plat-bili">B站</span>
-            <span class="preset-ref">→ S01</span>
+            <span class="code-badge">R06</span>
+            <span class="preset-ref">融合→S01</span>
           </div>
           <div class="rec-body">
             <a class="rec-title" href="https://www.bilibili.com/video/BV1ZT2AYZE8G/" target="_blank" rel="noopener noreferrer">北京Vlog｜反复爱上这里的原因找到了</a>
@@ -416,14 +551,27 @@
             </div>
             <div class="tags"><span class="tag tag-sm">高密预告开场</span><span class="tag tag-sm">电影感长镜</span></div>
             <p class="rec-takeaway">前3秒切镜 5 次，中位镜长 4.6s，切镜密度 9.5 cuts/min。</p>
+            <div class="rec-actions">
+              <div class="dim-picks">
+                <span>填入混搭：</span>
+                <button class="btn-mini" onclick="pickDim('selRhythm','R06')">节奏</button>
+                <button class="btn-mini" onclick="pickDim('selTrans','R06')">转场</button>
+                <button class="btn-mini" onclick="pickDim('selSub','R06')">字幕</button>
+                <button class="btn-mini" onclick="pickDim('selAudio','R06')">调色</button>
+              </div>
+              <button class="btn-copy-single btn-rec-copy" data-cmd="使用 travel-vlog-editor，套用风格 [R06] 剪辑我的本地素材：[粘贴路径]" onclick="copyCmd(this)">
+                一键复制 [R06] 指令
+              </button>
+            </div>
           </div>
         </article>
         
         <article class="record-card">
-          <div class="rec-thumb" onclick="openLightbox('assets/thumbnails/BV1hKKV6MEHM.jpg', '去新疆阿勒泰，来一次漫无目的的旅行')">
+          <div class="rec-thumb" onclick="openLightbox('assets/thumbnails/BV1hKKV6MEHM.jpg', 'R07 · 去新疆阿勒泰，来一次漫无目的的旅行')">
             <img src="assets/thumbnails/BV1hKKV6MEHM.jpg" alt="BV1hKKV6MEHM" loading="lazy" />
             <span class="plat-badge plat-bili">B站</span>
-            <span class="preset-ref">→ S01</span>
+            <span class="code-badge">R07</span>
+            <span class="preset-ref">融合→S01</span>
           </div>
           <div class="rec-body">
             <a class="rec-title" href="https://www.bilibili.com/video/BV1hKKV6MEHM/" target="_blank" rel="noopener noreferrer">去新疆阿勒泰，来一次漫无目的的旅行</a>
@@ -435,14 +583,27 @@
             </div>
             <div class="tags"><span class="tag tag-sm">静谧定场开场</span><span class="tag tag-sm">张弛均衡</span></div>
             <p class="rec-takeaway">前3秒切镜 1 次，中位镜长 2.8s，切镜密度 11.0 cuts/min。</p>
+            <div class="rec-actions">
+              <div class="dim-picks">
+                <span>填入混搭：</span>
+                <button class="btn-mini" onclick="pickDim('selRhythm','R07')">节奏</button>
+                <button class="btn-mini" onclick="pickDim('selTrans','R07')">转场</button>
+                <button class="btn-mini" onclick="pickDim('selSub','R07')">字幕</button>
+                <button class="btn-mini" onclick="pickDim('selAudio','R07')">调色</button>
+              </div>
+              <button class="btn-copy-single btn-rec-copy" data-cmd="使用 travel-vlog-editor，套用风格 [R07] 剪辑我的本地素材：[粘贴路径]" onclick="copyCmd(this)">
+                一键复制 [R07] 指令
+              </button>
+            </div>
           </div>
         </article>
         
         <article class="record-card">
-          <div class="rec-thumb" onclick="openLightbox('assets/thumbnails/BV1xF4m1L7Q2.jpg', 'Vlog｜在北海道做了一场不愿醒来的梦｜4K杜比视界')">
+          <div class="rec-thumb" onclick="openLightbox('assets/thumbnails/BV1xF4m1L7Q2.jpg', 'R08 · Vlog｜在北海道做了一场不愿醒来的梦｜4K杜比视界')">
             <img src="assets/thumbnails/BV1xF4m1L7Q2.jpg" alt="BV1xF4m1L7Q2" loading="lazy" />
             <span class="plat-badge plat-bili">B站</span>
-            <span class="preset-ref">→ S01</span>
+            <span class="code-badge">R08</span>
+            <span class="preset-ref">融合→S01</span>
           </div>
           <div class="rec-body">
             <a class="rec-title" href="https://www.bilibili.com/video/BV1xF4m1L7Q2/" target="_blank" rel="noopener noreferrer">Vlog｜在北海道做了一场不愿醒来的梦｜4K杜比视界</a>
@@ -454,14 +615,27 @@
             </div>
             <div class="tags"><span class="tag tag-sm">静谧定场开场</span><span class="tag tag-sm">电影感长镜</span></div>
             <p class="rec-takeaway">前3秒切镜 0 次，中位镜长 4.87s，切镜密度 6.4 cuts/min。</p>
+            <div class="rec-actions">
+              <div class="dim-picks">
+                <span>填入混搭：</span>
+                <button class="btn-mini" onclick="pickDim('selRhythm','R08')">节奏</button>
+                <button class="btn-mini" onclick="pickDim('selTrans','R08')">转场</button>
+                <button class="btn-mini" onclick="pickDim('selSub','R08')">字幕</button>
+                <button class="btn-mini" onclick="pickDim('selAudio','R08')">调色</button>
+              </div>
+              <button class="btn-copy-single btn-rec-copy" data-cmd="使用 travel-vlog-editor，套用风格 [R08] 剪辑我的本地素材：[粘贴路径]" onclick="copyCmd(this)">
+                一键复制 [R08] 指令
+              </button>
+            </div>
           </div>
         </article>
         
         <article class="record-card">
-          <div class="rec-thumb" onclick="openLightbox('assets/thumbnails/7677174908866616165.jpg', '那里的天气好不好 #东京塔 #晴天 #动漫 #蓝调时刻 #inmyfeelings')">
+          <div class="rec-thumb" onclick="openLightbox('assets/thumbnails/7677174908866616165.jpg', 'R09 · 那里的天气好不好 #东京塔 #晴天 #动漫 #蓝调时刻 #inmyfeelings')">
             <img src="assets/thumbnails/7677174908866616165.jpg" alt="7677174908866616165" loading="lazy" />
             <span class="plat-badge plat-dy">抖音</span>
-            <span class="preset-ref">→ S01</span>
+            <span class="code-badge">R09</span>
+            <span class="preset-ref">融合→S01</span>
           </div>
           <div class="rec-body">
             <a class="rec-title" href="https://v.douyin.com/BJH6-fW4FHg/" target="_blank" rel="noopener noreferrer">那里的天气好不好 #东京塔 #晴天 #动漫 #蓝调时刻 #inmyfeelings</a>
@@ -473,6 +647,18 @@
             </div>
             <div class="tags"><span class="tag tag-sm">蓝调时刻</span><span class="tag tag-sm">前景框式推镜</span><span class="tag tag-sm">冷暖对比</span></div>
             <p class="rec-takeaway">一镜到底前景框式匀速前推，蓝调暮空与暖灯高反差，综合响度 -14.6 LUFS。</p>
+            <div class="rec-actions">
+              <div class="dim-picks">
+                <span>填入混搭：</span>
+                <button class="btn-mini" onclick="pickDim('selRhythm','R09')">节奏</button>
+                <button class="btn-mini" onclick="pickDim('selTrans','R09')">转场</button>
+                <button class="btn-mini" onclick="pickDim('selSub','R09')">字幕</button>
+                <button class="btn-mini" onclick="pickDim('selAudio','R09')">调色</button>
+              </div>
+              <button class="btn-copy-single btn-rec-copy" data-cmd="使用 travel-vlog-editor，套用风格 [R09] 剪辑我的本地素材：[粘贴路径]" onclick="copyCmd(this)">
+                一键复制 [R09] 指令
+              </button>
+            </div>
           </div>
         </article>
         
@@ -512,6 +698,15 @@
   }
   function copyMixCmd() { copyText(buildMixCommand()); }
   function copyCmd(btn) { copyText(btn.getAttribute('data-cmd')); }
+  function pickDim(selectId, code) {
+    const el = document.getElementById(selectId);
+    if (el) {
+      el.value = code;
+      updateMixPreview();
+      const labelMap = { selRhythm: '节奏与叙事', selTrans: '转场与运镜', selSub: '字幕与包装', selAudio: '音频与调色' };
+      showToast(`已将 [${code}] 填入「${labelMap[selectId]}」`);
+    }
+  }
   function showToast(msg) {
     const t = document.getElementById('toast');
     t.textContent = msg;
