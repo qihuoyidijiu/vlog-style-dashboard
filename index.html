@@ -3,249 +3,204 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>旅行 Vlog 风格库与四维混搭看板</title>
+<title>旅行 Vlog 风格库 · 开源特效与高阶转场中心</title>
 <style>
   :root {
-    --bg: #0b0e14;
-    --surface: #141923;
-    --surface-2: #1b2230;
+    --bg: #0a0d13;
+    --surface: #131823;
+    --surface-2: #1b2232;
     --border: rgba(255,255,255,0.09);
     --text: #eef2f8;
     --muted: #98a4b8;
     --accent: #38bdf8;
     --accent-2: #818cf8;
     --green: #34d399;
+    --amber: #f59e0b;
+    --purple: #c084fc;
     --radius: 14px;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
-    background: radial-gradient(circle at top right, #162033 0%, var(--bg) 52%);
-    color: var(--text);
-    line-height: 1.55;
-    min-height: 100vh;
-    padding-bottom: 64px;
+    background: radial-gradient(circle at top right, #191d36 0%, var(--bg) 52%);
+    color: var(--text); line-height: 1.55; min-height: 100vh; padding-bottom: 72px;
   }
-  .wrap { max-width: 1220px; margin: 0 auto; padding: 0 18px; }
+  .wrap { max-width: 1240px; margin: 0 auto; padding: 0 18px; }
   header {
-    padding: 28px 0 18px;
-    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px;
+    padding: 26px 0 16px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px;
   }
   header h1 {
-    font-size: clamp(22px, 3vw, 30px); font-weight: 700; letter-spacing: 0.3px;
-    background: linear-gradient(90deg, #e0f2fe, #38bdf8, #a5b4fc);
+    font-size: clamp(22px, 3vw, 30px); font-weight: 700;
+    background: linear-gradient(90deg, #e0f2fe, #38bdf8, #c084fc);
     -webkit-background-clip: text; -webkit-text-fill-color: transparent;
   }
   .header-stats { color: var(--muted); font-size: 13px; }
   .header-stats b { color: var(--text); }
 
-  /* Mix Generator Bar */
+  /* Parallel Top-Level Pillar Switcher */
+  .pillar-nav {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; margin-bottom: 20px;
+  }
+  .pillar-btn {
+    text-align: left; padding: 15px 18px; border-radius: var(--radius); cursor: pointer;
+    background: var(--surface); border: 1px solid var(--border); color: var(--muted);
+    transition: all .18s;
+  }
+  .pillar-btn strong { display: block; font-size: 16px; color: var(--text); margin-bottom: 3px; }
+  .pillar-btn span { font-size: 12.5px; }
+  .pillar-btn.active {
+    background: linear-gradient(135deg, rgba(56,189,248,0.16), rgba(192,132,252,0.15));
+    border-color: var(--accent); box-shadow: 0 8px 26px rgba(56,189,248,0.14);
+  }
+  .pillar-panel { display: none; }
+  .pillar-panel.active { display: block; }
+
+  /* Mixer Bar */
   .mixer-bar {
-    background: linear-gradient(135deg, rgba(56,189,248,0.12), rgba(129,140,248,0.12));
-    border: 1px solid rgba(56,189,248,0.32);
-    border-radius: var(--radius);
-    padding: 18px;
-    margin-bottom: 22px;
-    backdrop-filter: blur(10px);
+    background: linear-gradient(135deg, rgba(56,189,248,0.11), rgba(129,140,248,0.11));
+    border: 1px solid rgba(56,189,248,0.3); border-radius: var(--radius);
+    padding: 16px 18px; margin-bottom: 20px;
   }
-  .mixer-head {
-    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
-    margin-bottom: 14px;
-  }
-  .mixer-head h2 { font-size: 16px; font-weight: 600; color: #e0f2fe; }
-  .mixer-preview {
-    font-size: 12px; color: var(--muted); background: rgba(0,0,0,0.28);
-    padding: 6px 10px; border-radius: 8px; word-break: break-all;
-  }
-  .mixer-grid {
-    display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-    gap: 12px; align-items: end;
-  }
-  .mixer-field label {
-    display: block; font-size: 12px; color: var(--muted); margin-bottom: 5px; font-weight: 500;
-  }
+  .mixer-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+  .mixer-head h2 { font-size: 15.5px; font-weight: 600; color: #e0f2fe; }
+  .mixer-preview { font-size: 12px; color: var(--muted); background: rgba(0,0,0,0.3); padding: 6px 10px; border-radius: 8px; word-break: break-all; }
+  .mixer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; align-items: end; }
+  .mixer-field label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 5px; font-weight: 500; }
   .mixer-field select {
-    width: 100%; padding: 9px 10px; border-radius: 9px;
-    background: var(--surface); color: var(--text); border: 1px solid var(--border);
-    font-size: 13px; outline: none;
+    width: 100%; padding: 9px 10px; border-radius: 9px; background: var(--surface); color: var(--text);
+    border: 1px solid var(--border); font-size: 12.5px; outline: none;
   }
   .mixer-field select:focus { border-color: var(--accent); }
   .btn-primary {
-    width: 100%; padding: 10px 16px; border: none; border-radius: 9px; cursor: pointer;
-    background: linear-gradient(90deg, #0ea5e9, #6366f1); color: #fff;
-    font-weight: 600; font-size: 13.5px; transition: transform .12s, opacity .15s;
+    width: 100%; padding: 10px 14px; border: none; border-radius: 9px; cursor: pointer;
+    background: linear-gradient(90deg, #0ea5e9, #6366f1); color: #fff; font-weight: 600; font-size: 13px;
   }
-  .btn-primary:hover { opacity: 0.92; transform: translateY(-1px); }
+  .btn-primary:hover { opacity: 0.92; }
 
-  /* Tabs */
-  .tabs {
-    display: flex; gap: 10px; margin-bottom: 20px; border-bottom: 1px solid var(--border); padding-bottom: 10px;
-  }
-  .tab-btn {
-    background: var(--surface); color: var(--muted); border: 1px solid var(--border);
-    padding: 9px 18px; border-radius: 999px; cursor: pointer; font-size: 14px; font-weight: 600;
-    transition: all .15s;
-  }
-  .tab-btn.active {
-    background: rgba(56,189,248,0.16); color: #e0f2fe; border-color: var(--accent);
-  }
-  .cat-bar {
-    display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; align-items: center;
-  }
-  .cat-bar-label { font-size: 12.5px; color: var(--muted); font-weight: 600; margin-right: 4px; }
+  /* Sub-tabs & Category Pills */
+  .cat-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; align-items: center; }
+  .cat-bar-label { font-size: 12.5px; color: var(--muted); font-weight: 600; }
   .cat-pill {
     background: var(--surface); color: var(--muted); border: 1px solid var(--border);
     padding: 6px 14px; border-radius: 999px; cursor: pointer; font-size: 13px; font-weight: 600;
-    transition: all .15s;
   }
   .cat-pill.active {
     background: linear-gradient(90deg, rgba(245,158,11,0.22), rgba(236,72,153,0.22));
-    color: #fef3c7; border-color: #f59e0b;
+    color: #fef3c7; border-color: var(--amber);
   }
-  .badge-cat {
-    display: inline-block; font-size: 12px; font-weight: 700; padding: 3px 9px;
-    border-radius: 6px; margin-right: 6px;
+  .tabs { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; border-bottom: 1px solid var(--border); padding-bottom: 10px; }
+  .tab-btn {
+    background: var(--surface); color: var(--muted); border: 1px solid var(--border);
+    padding: 8px 16px; border-radius: 999px; cursor: pointer; font-size: 13.5px; font-weight: 600;
   }
-  .cat-vlog { background: rgba(56,189,248,0.16); color: #7dd3fc; border: 1px solid rgba(56,189,248,0.35); }
-  .cat-annual { background: rgba(245,158,11,0.2); color: #fcd34d; border: 1px solid rgba(245,158,11,0.45); }
-  .deep-notes {
-    background: rgba(255,255,255,0.03); border: 1px solid var(--border); border-radius: 8px;
-    padding: 8px 10px; font-size: 12px; color: #cbd5e1; display: flex; flex-direction: column; gap: 4px;
-  }
-  .deep-notes b { color: #fcd34d; }
+  .tab-btn.active { background: rgba(56,189,248,0.16); color: #e0f2fe; border-color: var(--accent); }
   .tab-panel { display: none; }
   .tab-panel.active { display: block; }
 
-  /* Preset Cards */
-  .preset-list { display: grid; grid-template-columns: 1fr; gap: 22px; }
-  .preset-card {
-    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
-    padding: 20px; box-shadow: 0 12px 32px rgba(0,0,0,0.28);
-  }
-  .card-head {
-    display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 10px;
-    margin-bottom: 14px;
-  }
-  .badge-id {
-    display: inline-block; background: linear-gradient(90deg, #0ea5e9, #6366f1); color: #fff;
-    font-weight: 700; font-size: 13px; padding: 3px 10px; border-radius: 6px; margin-right: 6px;
-  }
-  .badge-ver {
-    display: inline-block; background: var(--surface-2); color: var(--green);
-    font-size: 12px; padding: 3px 8px; border-radius: 6px; border: 1px solid rgba(52,211,153,0.3);
-  }
-  .card-title { font-size: 20px; margin-top: 8px; }
+  /* Badges & Tags */
+  .badge-id { display: inline-block; background: linear-gradient(90deg, #0ea5e9, #6366f1); color: #fff; font-weight: 700; font-size: 12.5px; padding: 3px 10px; border-radius: 6px; margin-right: 6px; }
+  .badge-tech { display: inline-block; background: linear-gradient(90deg, #ec4899, #8b5cf6); color: #fff; font-weight: 700; font-size: 12.5px; padding: 3px 10px; border-radius: 6px; margin-right: 6px; }
+  .badge-fx { display: inline-block; background: linear-gradient(90deg, #10b981, #0ea5e9); color: #04130d; font-weight: 800; font-size: 12.5px; padding: 3px 10px; border-radius: 6px; margin-right: 6px; }
+  .badge-ver { display: inline-block; background: var(--surface-2); color: var(--green); font-size: 12px; padding: 3px 8px; border-radius: 6px; border: 1px solid rgba(52,211,153,0.3); }
+  .badge-cat { display: inline-block; font-size: 11.5px; font-weight: 700; padding: 3px 9px; border-radius: 6px; margin-right: 6px; }
+  .cat-vlog { background: rgba(56,189,248,0.16); color: #7dd3fc; border: 1px solid rgba(56,189,248,0.35); }
+  .cat-annual { background: rgba(245,158,11,0.2); color: #fcd34d; border: 1px solid rgba(245,158,11,0.45); }
+  .cat-fx { background: rgba(192,132,252,0.18); color: #e9d5ff; border: 1px solid rgba(192,132,252,0.4); }
   .tags { display: flex; flex-wrap: wrap; gap: 6px; }
-  .tag {
-    font-size: 12px; padding: 3px 9px; border-radius: 999px;
-    background: rgba(129,140,248,0.14); color: #c7d2fe; border: 1px solid rgba(129,140,248,0.25);
-  }
+  .tag { font-size: 12px; padding: 3px 9px; border-radius: 999px; background: rgba(129,140,248,0.14); color: #c7d2fe; border: 1px solid rgba(129,140,248,0.25); }
   .tag-sm { font-size: 11px; padding: 2px 7px; }
-  .card-cover {
+
+  /* Preset Cards */
+  .preset-list { display: grid; grid-template-columns: 1fr; gap: 20px; }
+  .preset-card, .tech-card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 18px 20px; box-shadow: 0 10px 28px rgba(0,0,0,0.28);
+  }
+  .card-head, .tech-head { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; }
+  .card-title, .tech-title { font-size: 19px; margin-top: 7px; }
+  .card-cover, .strip-box {
     position: relative; border-radius: 10px; overflow: hidden; margin-bottom: 14px; cursor: zoom-in;
-    max-height: 360px; border: 1px solid var(--border);
+    border: 1px solid var(--border); background: #090c10;
   }
-  .card-cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
-  .zoom-hint {
-    position: absolute; right: 10px; bottom: 10px; font-size: 11px;
-    background: rgba(0,0,0,0.68); color: #fff; padding: 4px 9px; border-radius: 6px;
-  }
+  .card-cover { max-height: 360px; }
+  .card-cover img, .strip-box img { width: 100%; height: auto; display: block; }
+  .zoom-hint { position: absolute; right: 10px; bottom: 8px; font-size: 11px; background: rgba(0,0,0,0.72); color: #fff; padding: 3px 8px; border-radius: 6px; }
   .card-summary { font-size: 14px; color: #dbe5f4; margin-bottom: 6px; }
-  .card-sources { font-size: 12px; color: var(--muted); margin-bottom: 16px; }
-  .dim-grid {
-    display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 12px;
-    margin-bottom: 16px;
-  }
-  .dim-box {
-    background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px;
-  }
-  .dim-title {
-    font-size: 13px; font-weight: 700; color: var(--accent); margin-bottom: 8px;
-    border-left: 3px solid var(--accent); padding-left: 8px;
-  }
+  .card-sources { font-size: 12px; color: var(--muted); margin-bottom: 14px; }
+  .dim-grid, .tech-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 12px; margin-bottom: 14px; }
+  .dim-box, .tech-box { background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 11px 13px; }
+  .dim-title { font-size: 13px; font-weight: 700; color: var(--accent); margin-bottom: 7px; border-left: 3px solid var(--accent); padding-left: 8px; }
+  .tech-box b { display: block; font-size: 12.5px; color: var(--purple); margin-bottom: 5px; }
+  .tech-box p { font-size: 12.5px; color: #cbd5e1; }
   .dim-box ul { padding-left: 16px; font-size: 12.5px; color: #cbd5e1; }
-  .dim-box li { margin-bottom: 5px; }
-  .dim-box code {
-    background: rgba(255,255,255,0.08); padding: 1px 5px; border-radius: 4px; font-size: 11.5px; color: #7dd3fc;
-  }
-  .card-footer {
-    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
-    border-top: 1px solid var(--border); padding-top: 12px;
-  }
-  .meta-date { font-size: 12px; color: var(--muted); }
+  .dim-box li { margin-bottom: 4px; }
+  code { background: rgba(255,255,255,0.08); padding: 1px 5px; border-radius: 4px; font-size: 11.5px; color: #7dd3fc; }
+  .card-footer { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; border-top: 1px solid var(--border); padding-top: 12px; }
+  .meta-date, .tech-src { font-size: 12px; color: var(--muted); }
+  .tech-level { font-size: 12px; color: #fcd34d; font-weight: 600; }
   .btn-copy-single {
-    padding: 8px 15px; border-radius: 8px; border: 1px solid var(--accent); cursor: pointer;
-    background: rgba(56,189,248,0.12); color: #e0f2fe; font-size: 13px; font-weight: 600;
-    transition: all .15s;
+    padding: 8px 14px; border-radius: 8px; border: 1px solid var(--accent); cursor: pointer;
+    background: rgba(56,189,248,0.12); color: #e0f2fe; font-size: 12.5px; font-weight: 600;
   }
   .btn-copy-single:hover { background: var(--accent); color: #081018; }
 
-  /* Record Grid */
-  .record-grid {
-    display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 16px;
-  }
-  .record-card {
+  /* Record & Repo Grids */
+  .record-grid, .repo-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(335px, 1fr)); gap: 16px; }
+  .record-card, .repo-card {
     background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
     overflow: hidden; display: flex; flex-direction: column;
   }
+  .repo-card { padding: 16px; gap: 10px; }
+  .repo-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .repo-stars { font-size: 13px; font-weight: 700; color: #fcd34d; }
+  .repo-lang { font-size: 11.5px; color: var(--muted); }
+  .repo-title a { color: var(--text); text-decoration: none; font-size: 16px; }
+  .repo-title a:hover { color: var(--accent); }
+  .repo-slug { font-size: 12px; color: var(--muted); }
+  .status-ok { color: var(--green); font-weight: 600; }
+  .repo-desc { font-size: 13px; color: #cbd5e1; }
+  .repo-int { font-size: 12px; color: #94a3b8; background: var(--surface-2); padding: 8px 10px; border-radius: 8px; margin-top: auto; }
+  .shader-banner {
+    background: var(--surface); border: 1px solid rgba(16,185,129,0.3); border-radius: var(--radius);
+    padding: 14px 16px; margin-bottom: 18px;
+  }
+  .shader-banner h3 { font-size: 14px; color: var(--green); margin-bottom: 8px; }
+  .shader-list { display: flex; flex-wrap: wrap; gap: 6px; }
+  .shader-chip { font-size: 11.5px; padding: 3px 9px; border-radius: 6px; background: rgba(16,185,129,0.12); color: #6ee7b7; border: 1px solid rgba(16,185,129,0.28); font-family: monospace; }
+
   .rec-thumb { position: relative; aspect-ratio: 16/9; overflow: hidden; cursor: zoom-in; background: #090c10; }
   .rec-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
-  .plat-badge {
-    position: absolute; top: 8px; left: 8px; font-size: 11px; font-weight: 700;
-    padding: 3px 8px; border-radius: 6px; color: #fff;
-  }
+  .plat-badge { position: absolute; top: 8px; left: 8px; font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 6px; color: #fff; }
   .plat-bili { background: #fb7299; }
   .plat-dy { background: #111827; border: 1px solid rgba(255,255,255,0.3); }
-  .code-badge {
-    position: absolute; top: 8px; left: 54px; font-size: 11px; font-weight: 700;
-    padding: 3px 8px; border-radius: 6px; background: linear-gradient(90deg, #0ea5e9, #6366f1); color: #fff;
-  }
-  .preset-ref {
-    position: absolute; top: 8px; right: 8px; font-size: 11px; font-weight: 600;
-    padding: 3px 8px; border-radius: 6px; background: rgba(15,23,42,0.82); color: #7dd3fc;
-  }
-  .rec-actions {
-    margin-top: 8px; padding-top: 10px; border-top: 1px solid var(--border);
-    display: flex; flex-direction: column; gap: 8px;
-  }
-  .dim-picks {
-    display: flex; align-items: center; flex-wrap: wrap; gap: 5px; font-size: 11.5px; color: var(--muted);
-  }
-  .btn-mini {
-    background: var(--surface-2); color: #cbd5e1; border: 1px solid var(--border);
-    padding: 3px 8px; border-radius: 6px; font-size: 11.5px; cursor: pointer; transition: all .12s;
-  }
-  .btn-mini:hover { border-color: var(--accent); color: #fff; background: rgba(56,189,248,0.18); }
-  .btn-rec-copy { width: 100%; text-align: center; padding: 7px 10px; font-size: 12.5px; }
+  .code-badge { position: absolute; top: 8px; left: 54px; font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 6px; background: linear-gradient(90deg, #0ea5e9, #6366f1); color: #fff; }
+  .preset-ref { position: absolute; top: 8px; right: 8px; font-size: 11px; font-weight: 600; padding: 3px 8px; border-radius: 6px; background: rgba(15,23,42,0.85); color: #7dd3fc; }
   .rec-body { padding: 14px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
-  .rec-title {
-    color: var(--text); text-decoration: none; font-weight: 600; font-size: 14px;
-    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
-  }
+  .rec-title { color: var(--text); text-decoration: none; font-weight: 600; font-size: 14px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
   .rec-title:hover { color: var(--accent); }
   .rec-meta { font-size: 12px; color: var(--muted); }
   .metric-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
-  .metric-chip {
-    background: var(--surface-2); border-radius: 8px; padding: 6px 8px; text-align: center;
-    border: 1px solid var(--border);
-  }
+  .metric-chip { background: var(--surface-2); border-radius: 8px; padding: 6px 8px; text-align: center; border: 1px solid var(--border); }
   .metric-chip span { display: block; font-size: 10.5px; color: var(--muted); }
   .metric-chip b { font-size: 13px; color: #e0f2fe; }
   .rec-takeaway { font-size: 12.5px; color: #cbd5e1; margin-top: auto; }
+  .deep-notes { background: rgba(255,255,255,0.03); border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; font-size: 12px; color: #cbd5e1; display: flex; flex-direction: column; gap: 4px; }
+  .deep-notes b { color: #fcd34d; }
+  .rec-actions { margin-top: 8px; padding-top: 10px; border-top: 1px solid var(--border); display: flex; flex-direction: column; gap: 8px; }
+  .dim-picks { display: flex; align-items: center; flex-wrap: wrap; gap: 5px; font-size: 11.5px; color: var(--muted); }
+  .btn-mini { background: var(--surface-2); color: #cbd5e1; border: 1px solid var(--border); padding: 4px 9px; border-radius: 6px; font-size: 11.5px; cursor: pointer; }
+  .btn-mini:hover { border-color: var(--accent); color: #fff; background: rgba(56,189,248,0.18); }
+  .btn-rec-copy { width: 100%; text-align: center; padding: 7px 10px; font-size: 12.5px; }
 
   /* Lightbox & Toast */
-  .lightbox {
-    display: none; position: fixed; inset: 0; z-index: 999; background: rgba(0,0,0,0.88);
-    align-items: center; justify-content: center; flex-direction: column; padding: 20px;
-  }
+  .lightbox { display: none; position: fixed; inset: 0; z-index: 999; background: rgba(0,0,0,0.9); align-items: center; justify-content: center; flex-direction: column; padding: 20px; }
   .lightbox.open { display: flex; }
-  .lightbox img { max-width: 94vw; max-height: 82vh; border-radius: 10px; border: 1px solid var(--border); }
+  .lightbox img { max-width: 95vw; max-height: 82vh; border-radius: 10px; border: 1px solid var(--border); }
   .lightbox-cap { color: #e2e8f0; margin-top: 10px; font-size: 13px; text-align: center; }
   .toast {
     position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(20px);
     background: #10b981; color: #04130d; font-weight: 700; font-size: 13.5px;
-    padding: 10px 20px; border-radius: 999px; opacity: 0; pointer-events: none;
-    transition: all .22s; z-index: 1000; box-shadow: 0 8px 24px rgba(16,185,129,0.35);
+    padding: 10px 20px; border-radius: 999px; opacity: 0; pointer-events: none; transition: all .22s; z-index: 1000;
   }
   .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 </style>
@@ -254,23 +209,21 @@
 <div class="wrap">
   <header>
     <div>
-      <h1>旅行 Vlog 风格库与四维混搭看板</h1>
+      <h1>旅行 Vlog 风格库 · 开源特效与高阶转场中心</h1>
       <div class="header-stats">
-        精选风格预设：<b>2</b> 套 ｜ 拉片原料库：<b>21</b> 条 ｜ 最近编译：<b>2026-12-26 18:16</b>
+        风格预设 <b>2</b> 套 ｜ 拉片原料 <b>21</b> 条 ｜ 开源特效项目 <b>10</b> 个 ｜ 高阶连贯技法 <b>10</b> 套 ｜ 更新 <b>2026-12-26 19:33</b>
       </div>
     </div>
   </header>
 
-  <!-- 顶部风格混搭生成器 -->
+  <!-- 顶部风格混搭生成器（支持 S 预设 + R 原料 + T 高阶转场技法） -->
   <section class="mixer-bar">
     <div class="mixer-head">
-      <h2>风格混搭生成器（Base + Override 四维自由组合）</h2>
+      <h2>四维风格混搭生成器（S 预设 + R 原料 + T 高阶转场自由组合）</h2>
       <div class="mixer-preview" id="mixPreview"></div>
     </div>
     <div class="mixer-grid">
-      <div class="mixer-field">
-        <label for="selRhythm">节奏与叙事</label>
-        <select id="selRhythm" onchange="updateMixPreview()"><optgroup label="精选风格预设（S 系列）">
+      <div class="mixer-field"><label for="selRhythm">节奏与叙事</label><select id="selRhythm" onchange="updateMixPreview()"><optgroup label="精选风格预设（S 系列）">
 <option value="S01">[旅行Vlog] S01 · 默认旅行纯景多屏蒙太奇 (v1.3)</option>
 <option value="S02">[年度总结] S02 · 年度总结高燃回忆混剪 (v1.3)</option>
 </optgroup>
@@ -298,11 +251,8 @@
 <option value="R19">R19 · vivi · 18秒，让我的2026具象化了 </option>
 <option value="R20">R20 · 凛冬有志 · 自由从不是想去哪就去哪，而是拥有</option>
 <option value="R21">R21 · J.毅毅子 · 世界那么大，不一起去看看吗 #爱</option>
-</optgroup></select>
-      </div>
-      <div class="mixer-field">
-        <label for="selTrans">转场与运镜</label>
-        <select id="selTrans" onchange="updateMixPreview()"><optgroup label="精选风格预设（S 系列）">
+</optgroup></select></div>
+      <div class="mixer-field"><label for="selTrans">转场与运镜（含 T01–T10 高阶技法）</label><select id="selTrans" onchange="updateMixPreview()"><optgroup label="精选风格预设（S 系列）">
 <option value="S01">[旅行Vlog] S01 · 默认旅行纯景多屏蒙太奇 (v1.3)</option>
 <option value="S02">[年度总结] S02 · 年度总结高燃回忆混剪 (v1.3)</option>
 </optgroup>
@@ -330,11 +280,20 @@
 <option value="R19">R19 · vivi · 18秒，让我的2026具象化了 </option>
 <option value="R20">R20 · 凛冬有志 · 自由从不是想去哪就去哪，而是拥有</option>
 <option value="R21">R21 · J.毅毅子 · 世界那么大，不一起去看看吗 #爱</option>
-</optgroup></select>
-      </div>
-      <div class="mixer-field">
-        <label for="selSub">字幕与包装</label>
-        <select id="selSub" onchange="updateMixPreview()"><optgroup label="精选风格预设（S 系列）">
+</optgroup>
+<optgroup label="高阶连贯转场技法（T 系列 · 实拍提炼）">
+<option value="T01">T01 · 门窗画框同构转场（Frame-in-Frame </option>
+<option value="T02">T02 · 几何线条与动势匹配（Leading-Line &amp;</option>
+<option value="T03">T03 · 居中锚点快切 + 斜线翻页清屏（Anchored</option>
+<option value="T04">T04 · 斜切发光光条扫描分屏（Diagonal Lumi</option>
+<option value="T05">T05 · 中央撕纸揭晓 + 黑白相框定格甩镜（Paper-</option>
+<option value="T06">T06 · 白色虚线抠像桥接 + 斜向多条拼贴（Dashed</option>
+<option value="T07">T07 · 3D 悬浮画廊吸镜入实景（3D Gallery </option>
+<option value="T08">T08 · 阳光漏光与鼓点爆闪衔接（Sun-Glint Li</option>
+<option value="T09">T09 · 前景遮罩 Match Cut + 剪辑时间轴戏中</option>
+<option value="T10">T10 · 动态地图三分屏 &amp; 无限嵌套缩放隧道（Map S</option>
+</optgroup></select></div>
+      <div class="mixer-field"><label for="selSub">字幕与包装</label><select id="selSub" onchange="updateMixPreview()"><optgroup label="精选风格预设（S 系列）">
 <option value="S01">[旅行Vlog] S01 · 默认旅行纯景多屏蒙太奇 (v1.3)</option>
 <option value="S02">[年度总结] S02 · 年度总结高燃回忆混剪 (v1.3)</option>
 </optgroup>
@@ -362,11 +321,8 @@
 <option value="R19">R19 · vivi · 18秒，让我的2026具象化了 </option>
 <option value="R20">R20 · 凛冬有志 · 自由从不是想去哪就去哪，而是拥有</option>
 <option value="R21">R21 · J.毅毅子 · 世界那么大，不一起去看看吗 #爱</option>
-</optgroup></select>
-      </div>
-      <div class="mixer-field">
-        <label for="selAudio">音频与调色</label>
-        <select id="selAudio" onchange="updateMixPreview()"><optgroup label="精选风格预设（S 系列）">
+</optgroup></select></div>
+      <div class="mixer-field"><label for="selAudio">音频与调色</label><select id="selAudio" onchange="updateMixPreview()"><optgroup label="精选风格预设（S 系列）">
 <option value="S01">[旅行Vlog] S01 · 默认旅行纯景多屏蒙太奇 (v1.3)</option>
 <option value="S02">[年度总结] S02 · 年度总结高燃回忆混剪 (v1.3)</option>
 </optgroup>
@@ -394,31 +350,37 @@
 <option value="R19">R19 · vivi · 18秒，让我的2026具象化了 </option>
 <option value="R20">R20 · 凛冬有志 · 自由从不是想去哪就去哪，而是拥有</option>
 <option value="R21">R21 · J.毅毅子 · 世界那么大，不一起去看看吗 #爱</option>
-</optgroup></select>
-      </div>
-      <div class="mixer-field">
-        <button class="btn-primary" onclick="copyMixCmd()">一键复制混搭剪辑指令</button>
-      </div>
+</optgroup></select></div>
+      <div class="mixer-field"><button class="btn-primary" onclick="copyMixCmd()">一键复制混搭剪辑指令</button></div>
     </div>
   </section>
 
-  <!-- 分类筛选栏（旅行Vlog / 年度总结） -->
-  <div class="cat-bar">
-    <span class="cat-bar-label">内容分类：</span>
-    <button class="cat-pill active" data-cat="ALL" onclick="filterCategory('ALL', this)">全部分类</button>
-<button class="cat-pill" data-cat="旅行Vlog" onclick="filterCategory('旅行Vlog', this)">旅行Vlog（1 预设 / 9 原料）</button>
-<button class="cat-pill" data-cat="年度总结" onclick="filterCategory('年度总结', this)">年度总结（1 预设 / 12 原料）</button>
-  </div>
-
-  <!-- 双视图切换 -->
-  <nav class="tabs">
-    <button class="tab-btn active" onclick="switchTab('presets', this)">【精选风格预设】（2）</button>
-    <button class="tab-btn" onclick="switchTab('records', this)">【拉片原料库】（21）</button>
+  <!-- 平行大模块导航 -->
+  <nav class="pillar-nav">
+    <button class="pillar-btn active" onclick="switchPillar('video', this)">
+      <strong>模块一 · 视频风格与拉片学习库</strong>
+      <span>精选预设 S01–S02（旅行Vlog / 年度总结） + 拉片原料库 R01–R21</span>
+    </button>
+    <button class="pillar-btn" onclick="switchPillar('fx', this)">
+      <strong>模块二 · 开源特效与高阶连贯转场库</strong>
+      <span>实拍提炼 5 帧转场技法 T01–T10 + GitHub 开源 VFX/转场引擎 FX01–FX10</span>
+    </button>
   </nav>
 
-  <section id="tab-presets" class="tab-panel active">
-    <div class="preset-list">
-      
+  <!-- ================= 模块一：视频学习库 ================= -->
+  <div id="pillar-video" class="pillar-panel active">
+    <div class="cat-bar">
+      <span class="cat-bar-label">内容分类：</span>
+      <button class="cat-pill active" data-cat="ALL" onclick="filterCategory('ALL', this)">全部分类</button>
+<button class="cat-pill" data-cat="旅行Vlog" onclick="filterCategory('旅行Vlog', this)">旅行Vlog（1 预设 / 9 原料）</button>
+<button class="cat-pill" data-cat="年度总结" onclick="filterCategory('年度总结', this)">年度总结（1 预设 / 12 原料）</button>
+    </div>
+    <nav class="tabs">
+      <button class="tab-btn active" onclick="switchSubTab('video', 'presets', this)">【精选风格预设】（2）</button>
+      <button class="tab-btn" onclick="switchSubTab('video', 'records', this)">【拉片原料库】（21）</button>
+    </nav>
+    <section id="tab-presets" class="tab-panel active">
+      <div class="preset-list">
         <article class="preset-card" data-category="旅行Vlog">
           <div class="card-head">
             <div>
@@ -432,32 +394,10 @@
           <div class="card-cover" onclick="openLightbox('assets/thumbnails/S01_cover.jpg', 'S01 · 默认旅行纯景多屏蒙太奇 (v1.3)')"><img src="assets/thumbnails/S01_cover.jpg" alt="S01" loading="lazy" /><span class="zoom-hint">点击放大关键帧</span></div>
           <p class="card-summary">融合 8 位旅行 UP 主节奏 DNA 与北京实战定稿偏好：1~2 分钟高饱和纯景蒙太奇、一景一区聚类、2×2 四宫格动态入画、单镜零缩放、默认静音无字幕、原生 4K 画布。</p>
           <div class="card-sources">融合来源：抖音《东京塔蓝调时刻》 · B站旅游收藏夹 8 位 UP 主（中位镜长 2.88s） · 北京旅行 Vlog 实战定稿 (v11)</div>
-          <div class="dim-grid">
-              <div class="dim-box">
-                <div class="dim-title">节奏与叙事</div>
-                <ul><li><strong>成片时长</strong>：控制在 <strong>1～2 分钟</strong>（优先 <strong>60～90 秒</strong> 高饱和精简版），只保留最精彩片段。</li><li><strong>开场 3 秒钩子</strong>：出发机票 / 抵达引子（<code>1.5 ~ 2.0s</code>）→ 纯黑底居中极简动画地点字卡（如 <code>北 京 · BEIJING</code>，<code>2.0 ~ 2.2s</code>）→ <code>推近</code> 转场直入首个代表性地标；<strong>严禁用 AI 生成假实景开场图</strong>，并删除出发地/机场前序冗余素材。</li><li><strong>平均镜头时长（ASL）</strong>：参考 8 位 B 站 UP 主实测中位镜长 <strong><code>2.88s</code></strong>（<code>12.7 cuts/min</code>）进行快慢张弛控制：</li><li>紧凑推进段 / 细节特写 / 动作高能瞬间：<strong><code>2.0 ~ 3.5 秒</code></strong>（演艺/游乐项目可结合音频能量峰值抓取最直观的正视与高潮镜头）；</li><li>大远景 / 地标全景 / 蓝调时刻呼吸段：<strong><code>3.5 ~ 5.0 秒</code></strong>，制造快慢对比。</li></ul>
-              </div>
-            
-              <div class="dim-box">
-                <div class="dim-title">转场与运镜</div>
-                <ul><li><strong>硬切 / 叠化 / 动感转场比例</strong>：</li><li>同一景点区块内部以 <strong>干净硬切（约 80%）</strong> 为主，保持利落呼吸感；</li><li><strong>每个景点区块之间必须添加转场动效（约 20%）</strong>，优先选用：<code>叠化</code>、<code>推近</code>、<code>模糊放大</code>、<code>向左擦除</code>、<code>闪白</code>。</li><li><strong>转场时长</strong>：统一 <strong><code>0.5 秒</code></strong>。</li><li><strong>运镜与变速规则</strong>：</li></ul>
-              </div>
-            
-              <div class="dim-box">
-                <div class="dim-title">字幕与包装</div>
-                <ul><li><strong>字幕策略（默认纯享无字幕）</strong>：<strong>默认不添加叙事字幕</strong>，保持纯画面电影感，避免生硬文字遮挡画面。</li><li><strong>按需启用字幕规范</strong>：仅当用户明确要求加字幕时启用——白色细黑边、底部居中、<strong>每屏严格不超过 12 个字</strong>，开场定场镜与收尾氛围镜留白不加字。</li><li><strong>地点转场包装</strong>：开篇使用 <strong>纯黑底居中极简动画地点字卡</strong>（中英双语，如 <code>北 京 · BEIJING</code>，<code>2.0 ~ 2.2s</code>），无多余花字贴纸。</li><li><strong>文案调性</strong>：克制、留白、去说教，仅在章节切换时以极简地名锚定空间。</li></ul>
-              </div>
-            
-              <div class="dim-box">
-                <div class="dim-title">音频与调色</div>
-                <ul><li><strong>原声与 BGM 规则（默认纯画面静音）</strong>：</li><li><strong>默认不配 BGM、不保留原始音轨（<code>volume = 0</code>）</strong>，避免突兀配乐与杂乱环境人声，便于用户在剪映中按需自选配乐或纯享画面；</li><li>若用户明确指定 BGM 与环境底噪：原声保留 <strong><code>20%</code>（<code>volume = 0.2</code>）</strong>，BGM 综合响度对齐 <strong><code>-14.5 LUFS</code></strong>，人声/重要环境声处 BGM 自动闪避（Ducking <code>-6 ~ -8 dB</code>），尾声 <code>-2 ~ -3 dB</code> 柔和衰减收尾。</li><li><strong>调色与画质红线</strong>：</li><li><strong>原生 4K 色彩优先</strong>：保持大疆 / 相机原生 4K（<code>3840×2160</code>）自然通透色彩与锐度，不强行套用重度失真滤镜；收尾幕优先挑选 <strong>蓝调时刻（冷蓝暮空 + 暖色灯光）</strong> 高冷暖对比镜头。</li></ul>
-              </div>
-            </div>
+          <div class="dim-grid"><div class="dim-box"><div class="dim-title">节奏与叙事</div><ul><li><strong>成片时长</strong>：控制在 <strong>1～2 分钟</strong>（优先 <strong>60～90 秒</strong> 高饱和精简版），只保留最精彩片段。</li><li><strong>开场 3 秒钩子</strong>：出发机票 / 抵达引子（<code>1.5 ~ 2.0s</code>）→ 纯黑底居中极简动画地点字卡（如 <code>北 京 · BEIJING</code>，<code>2.0 ~ 2.2s</code>）→ <code>推近</code> 转场直入首个代表性地标；<strong>严禁用 AI 生成假实景开场图</strong>，并删除出发地/机场前序冗余素材。</li><li><strong>平均镜头时长（ASL）</strong>：参考 8 位 B 站 UP 主实测中位镜长 <strong><code>2.88s</code></strong>（<code>12.7 cuts/min</code>）进行快慢张弛控制：</li><li>紧凑推进段 / 细节特写 / 动作高能瞬间：<strong><code>2.0 ~ 3.5 秒</code></strong>（演艺/游乐项目可结合音频能量峰值抓取最直观的正视与高潮镜头）；</li></ul></div><div class="dim-box"><div class="dim-title">转场与运镜</div><ul><li><strong>硬切 / 叠化 / 动感转场比例</strong>：</li><li>同一景点区块内部以 <strong>干净硬切（约 80%）</strong> 为主，保持利落呼吸感；</li><li><strong>每个景点区块之间必须添加转场动效（约 20%）</strong>，优先选用：<code>叠化</code>、<code>推近</code>、<code>模糊放大</code>、<code>向左擦除</code>、<code>闪白</code>。</li><li><strong>转场时长</strong>：统一 <strong><code>0.5 秒</code></strong>。</li></ul></div><div class="dim-box"><div class="dim-title">字幕与包装</div><ul><li><strong>字幕策略（默认纯享无字幕）</strong>：<strong>默认不添加叙事字幕</strong>，保持纯画面电影感，避免生硬文字遮挡画面。</li><li><strong>按需启用字幕规范</strong>：仅当用户明确要求加字幕时启用——白色细黑边、底部居中、<strong>每屏严格不超过 12 个字</strong>，开场定场镜与收尾氛围镜留白不加字。</li><li><strong>地点转场包装</strong>：开篇使用 <strong>纯黑底居中极简动画地点字卡</strong>（中英双语，如 <code>北 京 · BEIJING</code>，<code>2.0 ~ 2.2s</code>），无多余花字贴纸。</li><li><strong>文案调性</strong>：克制、留白、去说教，仅在章节切换时以极简地名锚定空间。</li></ul></div><div class="dim-box"><div class="dim-title">音频与调色</div><ul><li><strong>原声与 BGM 规则（默认纯画面静音）</strong>：</li><li><strong>默认不配 BGM、不保留原始音轨（<code>volume = 0</code>）</strong>，避免突兀配乐与杂乱环境人声，便于用户在剪映中按需自选配乐或纯享画面；</li><li>若用户明确指定 BGM 与环境底噪：原声保留 <strong><code>20%</code>（<code>volume = 0.2</code>）</strong>，BGM 综合响度对齐 <strong><code>-14.5 LUFS</code></strong>，人声/重要环境声处 BGM 自动闪避（Ducking <code>-6 ~ -8 dB</code>），尾声 <code>-2 ~ -3 dB</code> 柔和衰减收尾。</li><li><strong>调色与画质红线</strong>：</li></ul></div></div>
           <div class="card-footer">
             <span class="meta-date">更新于 2026-12-13</span>
-            <button class="btn-copy-single" data-cmd="使用 travel-vlog-editor，套用风格 [S01] 剪辑我的本地素材：[粘贴路径]" onclick="copyCmd(this)">
-              一键复制单风格指令
-            </button>
+            <button class="btn-copy-single" data-cmd="使用 travel-vlog-editor，套用风格 [S01] 剪辑我的本地素材：[粘贴路径]" onclick="copyCmd(this)">一键复制单风格指令</button>
           </div>
         </article>
         
@@ -474,41 +414,16 @@
           <div class="card-cover" onclick="openLightbox('assets/thumbnails/S02_cover.jpg', 'S02 · 年度总结高燃回忆混剪 (v1.3)')"><img src="assets/thumbnails/S02_cover.jpg" alt="S02" loading="lazy" /><span class="zoom-hint">点击放大关键帧</span></div>
           <p class="card-summary">专为年度总结/年终回顾提炼的可执行高完成度范式：内置本地纯音乐 BGM 节拍库、明确「起→承→转→合」四幕节奏曲线、剪映已验证特效/转场/关键帧枚举与多轨分屏高潮模板，杜绝无配乐无特效的素材堆砌。</p>
           <div class="card-sources">融合来源：抖音「年度总结」收藏夹全部 12 条精选视频（bo.throughmylens / YuZi / 阿燚 / 小姜 / LINLIN / 阿文_ / vivi / 凛冬有志 / J.毅毅子 等）</div>
-          <div class="dim-grid">
-              <div class="dim-box">
-                <div class="dim-title">节奏与叙事</div>
-                <ul><li><strong>清晰度第一 &amp; 严禁素材平铺堆砌</strong>：在构建完整的 <strong>「起 → 承 → 转 → 合」四幕节奏弧线</strong> 的同时，必须保障每个景点/主体有足够的清晰阅读时长，既杜绝全程扁平 <code>0.4s</code> 堆砌，也杜绝特效/快闪过密导致看不清画面。</li><li><strong>成片弹性时长</strong>：轻量单城/精简版 <strong><code>20 ~ 30 秒</code></strong>；多城（4–5 城）丰富素材版 <strong><code>42 ~ 60 秒</code></strong>（可保留 <code>R14</code> 经典独白蓄力 + Drop 后无缝拼接该原曲的完整网络延续段，确保内容充分表达且不腰斩音乐）。</li><li><strong>四幕精准节奏曲线与镜长对比</strong>：</li><li><strong>起 · 独白/声效钩子引入（约占 10%~15%）</strong>：如 <code>R14</code> 经典开篇独白（<code>0–5s</code> 暗调/出发镜头 + 缓慢推进），或 <code>R10</code> 快门连闪直入；</li><li><strong>承 · 情绪与旅程铺垫（约占 30%~35%）</strong>：紧跟旁白意境与鼓点铺垫（如 <code>R14</code> <code>5–15.5s</code> 独白递进），镜长保持 <strong><code>1.5 ~ 2.8 秒</code></strong>，远景与精致美食/人文细节交替，清晰交代旅程起点；</li></ul>
-              </div>
-            
-              <div class="dim-box">
-                <div class="dim-title">转场与运镜</div>
-                <ul><li><strong>画面主体零遮挡红线（Clarity First）</strong>：</li><li><strong>严禁重度遮挡特效刷屏</strong>：禁止大面积叠加会压暗、变色、起雾或覆盖画面的重特效（如 <code>胶片连拍</code>、<code>胶片漏光</code>、<code>炫光变焦</code>、<code>高光瞬间</code>、<code>撕纸拉屏</code>、<code>暗角</code> 等）；</li><li><strong>场景特效极简上限（<code>add_effect</code>）</strong>：全片场景特效严格控制在 <strong><code>1 ~ 3</code> 处极短、极克制的点缀</strong>（仅在 Drop 爆发瞬间给 <code>0.25–0.35s</code> 轻 <code>震动</code> 或结尾微弱 <code>柔和辉光</code>），<strong>90%+ 播放时长保持原生 4K 画面通透清晰</strong>；</li><li><strong>转场克制比例（<code>add_video(transition=...)</code>）</strong>：还原 <code>R14</code>/<code>R15</code> 高赞原片的清爽质感——<strong>75%~85% 采用精准踩拍干净硬切</strong>，仅在 <strong>Drop 爆点</strong> 和 <strong>跨城市/跨幕次大转折</strong> 使用清爽无遮挡转场（<code>闪白</code>、<code>推近</code>、<code>叠化</code>、<code>模糊放大</code>，<code>0.25–0.35s</code>），绝不每切一刀都塞花哨转场；</li><li><strong>关键帧微动势（<code>add_video_keyframe</code>）</strong>：对静态大景长镜施加克制顺滑的 <code>uniform_scale</code> 呼吸慢推（<code>1.00 → 1.06</code>），提升电影高级感而不干扰构图。</li></ul>
-              </div>
-            
-              <div class="dim-box">
-                <div class="dim-title">字幕与包装</div>
-                <ul><li><strong>纯净视觉优先原则</strong>：若用户明确偏好「去掉底部景点名介绍、仅保留画面」，严格遵循 <code>texts = 0</code>（不添加任何底部景点地名条），仅在开场/转折/结尾按需使用极简无遮挡电影字卡（如结尾 <code>2026 THANK YOU</code>）。</li><li><strong>可选情绪字卡与旁白模式（仅在用户要求字幕/独白时开启）</strong>：</li><li><strong>月份编年体字卡</strong>（<code>R10</code>）：极简衬线体左右对称（<code>March | Beijing</code>）；</li><li><strong>居中英文金句</strong>（<code>R13</code>/<code>R19</code>）：白色斜体衬线体（<code>2026 THANK YOU</code>、<code>A YEAR in a blink</code>）；</li><li><strong>经典中英独白模板</strong>（<code>R14</code>/<code>R15</code>/<code>R17</code>/<code>R20</code>/<code>R21</code>）：底部居中细体中英双语字幕（每屏 ≤ 12 字），有旁白时 BGM 自动闪避 <code>-6 ~ -8 dB</code>。</li></ul>
-              </div>
-            
-              <div class="dim-box">
-                <div class="dim-title">音频与调色</div>
-                <ul><li><strong>持久化学习 BGM 资产库（<code>..\vlog-styles\audio\bgm_library.json</code>）</strong>：</li><li><strong>首选纯音乐零人声主轨（<code>clean_usable_for_direct_bgm = true</code>，可直接 <code>add_audio</code> 落地）</strong>：</li><li><strong><code>R10</code>（<code>audio/R10_7582135709499133233.mp3</code>）</strong>：<code>26.15s</code>｜<code>BPM 126.1</code>（每拍 <code>0.476s</code>）｜<code>0–2.66s</code> 真实快门连拍开场 → <code>2.66–10.16s</code> 轻快打击乐 → <code>10.16–17.75s</code> 温暖和弦爬升 → <strong><code>17.752s</code> 全低音 Drop 爆发</strong> → <code>24.42s</code> 干净收尾。最适合「多城市欢快高燃年度旅行回忆」；</li><li><strong><code>R13</code> / <code>R19</code>（<code>audio/R13_7721219462770950131.mp3</code>）</strong>：<code>17.81s</code>｜<code>BPM 131.9</code>｜<code>0–6.30s</code> 史诗交响弦乐蓄力 → <strong><code>6.304s</code> 铜管弦乐炸裂 Drop</strong> → <code>14.20s</code> 二次升华落幕。最适合「催泪史诗大片感精剪」。</li><li><strong>人声/独白参考轨（<code>clean_usable_for_direct_bgm = false</code>）</strong>：<code>R14</code>/<code>R15</code>（中文独白）、<code>R17</code>/<code>R20</code>（英文电影独白）、<code>R21</code>（双段走心独白）、<code>R11</code>/<code>R12</code>/<code>R16</code>/<code>R18</code>（含主唱人声/歌词）——仅作结构与节拍参考，<strong>严禁未经用户要求直接把陌生人原声或显性英文歌词混入成片</strong>。</li></ul>
-              </div>
-            </div>
+          <div class="dim-grid"><div class="dim-box"><div class="dim-title">节奏与叙事</div><ul><li><strong>清晰度第一 &amp; 严禁素材平铺堆砌</strong>：在构建完整的 <strong>「起 → 承 → 转 → 合」四幕节奏弧线</strong> 的同时，必须保障每个景点/主体有足够的清晰阅读时长，既杜绝全程扁平 <code>0.4s</code> 堆砌，也杜绝特效/快闪过密导致看不清画面。</li><li><strong>成片弹性时长</strong>：轻量单城/精简版 <strong><code>20 ~ 30 秒</code></strong>；多城（4–5 城）丰富素材版 <strong><code>42 ~ 60 秒</code></strong>（可保留 <code>R14</code> 经典独白蓄力 + Drop 后无缝拼接该原曲的完整网络延续段，确保内容充分表达且不腰斩音乐）。</li><li><strong>四幕精准节奏曲线与镜长对比</strong>：</li><li><strong>起 · 独白/声效钩子引入（约占 10%~15%）</strong>：如 <code>R14</code> 经典开篇独白（<code>0–5s</code> 暗调/出发镜头 + 缓慢推进），或 <code>R10</code> 快门连闪直入；</li></ul></div><div class="dim-box"><div class="dim-title">转场与运镜</div><ul><li><strong>画面主体零遮挡红线（Clarity First）</strong>：</li><li><strong>严禁重度遮挡特效刷屏</strong>：禁止大面积叠加会压暗、变色、起雾或覆盖画面的重特效（如 <code>胶片连拍</code>、<code>胶片漏光</code>、<code>炫光变焦</code>、<code>高光瞬间</code>、<code>撕纸拉屏</code>、<code>暗角</code> 等）；</li><li><strong>场景特效极简上限（<code>add_effect</code>）</strong>：全片场景特效严格控制在 <strong><code>1 ~ 3</code> 处极短、极克制的点缀</strong>（仅在 Drop 爆发瞬间给 <code>0.25–0.35s</code> 轻 <code>震动</code> 或结尾微弱 <code>柔和辉光</code>），<strong>90%+ 播放时长保持原生 4K 画面通透清晰</strong>；</li><li><strong>转场克制比例（<code>add_video(transition=...)</code>）</strong>：还原 <code>R14</code>/<code>R15</code> 高赞原片的清爽质感——<strong>75%~85% 采用精准踩拍干净硬切</strong>，仅在 <strong>Drop 爆点</strong> 和 <strong>跨城市/跨幕次大转折</strong> 使用清爽无遮挡转场（<code>闪白</code>、<code>推近</code>、<code>叠化</code>、<code>模糊放大</code>，<code>0.25–0.35s</code>），绝不每切一刀都塞花哨转场；</li></ul></div><div class="dim-box"><div class="dim-title">字幕与包装</div><ul><li><strong>纯净视觉优先原则</strong>：若用户明确偏好「去掉底部景点名介绍、仅保留画面」，严格遵循 <code>texts = 0</code>（不添加任何底部景点地名条），仅在开场/转折/结尾按需使用极简无遮挡电影字卡（如结尾 <code>2026 THANK YOU</code>）。</li><li><strong>可选情绪字卡与旁白模式（仅在用户要求字幕/独白时开启）</strong>：</li><li><strong>月份编年体字卡</strong>（<code>R10</code>）：极简衬线体左右对称（<code>March | Beijing</code>）；</li><li><strong>居中英文金句</strong>（<code>R13</code>/<code>R19</code>）：白色斜体衬线体（<code>2026 THANK YOU</code>、<code>A YEAR in a blink</code>）；</li></ul></div><div class="dim-box"><div class="dim-title">音频与调色</div><ul><li><strong>持久化学习 BGM 资产库（<code>..\vlog-styles\audio\bgm_library.json</code>）</strong>：</li><li><strong>首选纯音乐零人声主轨（<code>clean_usable_for_direct_bgm = true</code>，可直接 <code>add_audio</code> 落地）</strong>：</li><li><strong><code>R10</code>（<code>audio/R10_7582135709499133233.mp3</code>）</strong>：<code>26.15s</code>｜<code>BPM 126.1</code>（每拍 <code>0.476s</code>）｜<code>0–2.66s</code> 真实快门连拍开场 → <code>2.66–10.16s</code> 轻快打击乐 → <code>10.16–17.75s</code> 温暖和弦爬升 → <strong><code>17.752s</code> 全低音 Drop 爆发</strong> → <code>24.42s</code> 干净收尾。最适合「多城市欢快高燃年度旅行回忆」；</li><li><strong><code>R13</code> / <code>R19</code>（<code>audio/R13_7721219462770950131.mp3</code>）</strong>：<code>17.81s</code>｜<code>BPM 131.9</code>｜<code>0–6.30s</code> 史诗交响弦乐蓄力 → <strong><code>6.304s</code> 铜管弦乐炸裂 Drop</strong> → <code>14.20s</code> 二次升华落幕。最适合「催泪史诗大片感精剪」。</li></ul></div></div>
           <div class="card-footer">
             <span class="meta-date">更新于 2026-12-26</span>
-            <button class="btn-copy-single" data-cmd="使用 travel-vlog-editor，套用风格 [S02] 剪辑我的本地素材：[粘贴路径]" onclick="copyCmd(this)">
-              一键复制单风格指令
-            </button>
+            <button class="btn-copy-single" data-cmd="使用 travel-vlog-editor，套用风格 [S02] 剪辑我的本地素材：[粘贴路径]" onclick="copyCmd(this)">一键复制单风格指令</button>
           </div>
         </article>
-        
-    </div>
-  </section>
-
-  <section id="tab-records" class="tab-panel">
-    <div class="record-grid">
-      
+        </div>
+    </section>
+    <section id="tab-records" class="tab-panel">
+      <div class="record-grid">
         <article class="record-card" data-category="旅行Vlog">
           <div class="rec-thumb" onclick="openLightbox('assets/thumbnails/BV15yXGBxE9U.jpg', 'R01 · 自驾1400公里去云南最南边境县城，探索热带雨林里的独特风物')">
             <img src="assets/thumbnails/BV15yXGBxE9U.jpg" alt="BV15yXGBxE9U" loading="lazy" />
@@ -534,9 +449,7 @@
                 <button class="btn-mini" onclick="pickDim('selSub','R01')">字幕</button>
                 <button class="btn-mini" onclick="pickDim('selAudio','R01')">调色</button>
               </div>
-              <button class="btn-copy-single btn-rec-copy" data-cmd="使用 travel-vlog-editor，套用风格 [R01] 剪辑我的本地素材：[粘贴路径]" onclick="copyCmd(this)">
-                一键复制 [R01] 指令
-              </button>
+              <button class="btn-copy-single btn-rec-copy" data-cmd="使用 travel-vlog-editor，套用风格 [R01] 剪辑我的本地素材：[粘贴路径]" onclick="copyCmd(this)">一键复制 [R01] 指令</button>
             </div>
           </div>
         </article>
@@ -566,9 +479,7 @@
                 <button class="btn-mini" onclick="pickDim('selSub','R02')">字幕</button>
                 <button class="btn-mini" onclick="pickDim('selAudio','R02')">调色</button>
               </div>
-              <button class="btn-copy-single btn-rec-copy" data-cmd="使用 travel-vlog-editor，套用风格 [R02] 剪辑我的本地素材：[粘贴路径]" onclick="copyCmd(this)">
-                一键复制 [R02] 指令
-              </button>
+              <button class="btn-copy-single btn-rec-copy" data-cmd="使用 travel-vlog-editor，套用风格 [R02] 剪辑我的本地素材：[粘贴路径]" onclick="copyCmd(this)">一键复制 [R02] 指令</button>
             </div>
           </div>
         </article>
@@ -598,9 +509,7 @@
                 <button class="btn-mini" onclick="pickDim('selSub','R03')">字幕</button>
                 <button class="btn-mini" onclick="pickDim('selAudio','R03')">调色</button>
               </div>
-              <button class="btn-copy-single btn-rec-copy" data-cmd="使用 travel-vlog-editor，套用风格 [R03] 剪辑我的本地素材：[粘贴路径]" onclick="copyCmd(this)">
-                一键复制 [R03] 指令
-              </button>
+              <button class="btn-copy-single btn-rec-copy" data-cmd="使用 travel-vlog-editor，套用风格 [R03] 剪辑我的本地素材：[粘贴路径]" onclick="copyCmd(this)">一键复制 [R03] 指令</button>
             </div>
           </div>
         </article>
@@ -630,9 +539,7 @@
                 <button class="btn-mini" onclick="pickDim('selSub','R04')">字幕</button>
                 <button class="btn-mini" onclick="pickDim('selAudio','R04')">调色</button>
               </div>
-              <button class="btn-copy-single btn-rec-copy" data-cmd="使用 travel-vlog-editor，套用风格 [R04] 剪辑我的本地素材：[粘贴路径]" onclick="copyCmd(this)">
-                一键复制 [R04] 指令
-              </button>
+              <button class="btn-copy-single btn-rec-copy" data-cmd="使用 travel-vlog-editor，套用风格 [R04] 剪辑我的本地素材：[粘贴路径]" onclick="copyCmd(this)">一键复制 [R04] 指令</button>
             </div>
           </div>
         </article>
@@ -662,9 +569,7 @@
                 <button class="btn-mini" onclick="pickDim('selSub','R05')">字幕</button>
                 <button class="btn-mini" onclick="pickDim('selAudio','R05')">调色</button>
               </div>
-              <button class="btn-copy-single btn-rec-copy" data-cmd="使用 travel-vlog-editor，套用风格 [R05] 剪辑我的本地素材：[粘贴路径]" onclick="copyCmd(this)">
-                一键复制 [R05] 指令
-              </button>
+              <button class="btn-copy-single btn-rec-copy" data-cmd="使用 travel-vlog-editor，套用风格 [R05] 剪辑我的本地素材：[粘贴路径]" onclick="copyCmd(this)">一键复制 [R05] 指令</button>
             </div>
           </div>
         </article>
@@ -694,9 +599,7 @@
                 <button class="btn-mini" onclick="pickDim('selSub','R06')">字幕</button>
                 <button class="btn-mini" onclick="pickDim('selAudio','R06')">调色</button>
               </div>
-              <button class="btn-copy-single btn-rec-copy" data-cmd="使用 travel-vlog-editor，套用风格 [R06] 剪辑我的本地素材：[粘贴路径]" onclick="copyCmd(this)">
-                一键复制 [R06] 指令
-              </button>
+              <button class="btn-copy-single btn-rec-copy" data-cmd="使用 travel-vlog-editor，套用风格 [R06] 剪辑我的本地素材：[粘贴路径]" onclick="copyCmd(this)">一键复制 [R06] 指令</button>
             </div>
           </div>
         </article>
@@ -726,9 +629,7 @@
                 <button class="btn-mini" onclick="pickDim('selSub','R07')">字幕</button>
                 <button class="btn-mini" onclick="pickDim('selAudio','R07')">调色</button>
               </div>
-              <button class="btn-copy-single btn-rec-copy" data-cmd="使用 travel-vlog-editor，套用风格 [R07] 剪辑我的本地素材：[粘贴路径]" onclick="copyCmd(this)">
-                一键复制 [R07] 指令
-              </button>
+              <button class="btn-copy-single btn-rec-copy" data-cmd="使用 travel-vlog-editor，套用风格 [R07] 剪辑我的本地素材：[粘贴路径]" onclick="copyCmd(this)">一键复制 [R07] 指令</button>
             </div>
           </div>
         </article>
@@ -758,9 +659,7 @@
                 <button class="btn-mini" onclick="pickDim('selSub','R08')">字幕</button>
                 <button class="btn-mini" onclick="pickDim('selAudio','R08')">调色</button>
               </div>
-              <button class="btn-copy-single btn-rec-copy" data-cmd="使用 travel-vlog-editor，套用风格 [R08] 剪辑我的本地素材：[粘贴路径]" onclick="copyCmd(this)">
-                一键复制 [R08] 指令
-              </button>
+              <button class="btn-copy-single btn-rec-copy" data-cmd="使用 travel-vlog-editor，套用风格 [R08] 剪辑我的本地素材：[粘贴路径]" onclick="copyCmd(this)">一键复制 [R08] 指令</button>
             </div>
           </div>
         </article>
@@ -790,9 +689,7 @@
                 <button class="btn-mini" onclick="pickDim('selSub','R09')">字幕</button>
                 <button class="btn-mini" onclick="pickDim('selAudio','R09')">调色</button>
               </div>
-              <button class="btn-copy-single btn-rec-copy" data-cmd="使用 travel-vlog-editor，套用风格 [R09] 剪辑我的本地素材：[粘贴路径]" onclick="copyCmd(this)">
-                一键复制 [R09] 指令
-              </button>
+              <button class="btn-copy-single btn-rec-copy" data-cmd="使用 travel-vlog-editor，套用风格 [R09] 剪辑我的本地素材：[粘贴路径]" onclick="copyCmd(this)">一键复制 [R09] 指令</button>
             </div>
           </div>
         </article>
@@ -815,15 +712,12 @@
             <div class="tags"><span class="tag tag-sm">月份时间轴</span><span class="tag tag-sm">快门卡点</span><span class="tag tag-sm">横屏电影感</span></div>
             
             <div class="deep-notes">
-              <div><b>BGM：</b>开头2s相机快门连拍SFX + 轻快热带打击乐/电音节拍（纯音乐无旁白）<b> [🎵 纯音乐直用 · BPM 126.1 · Drop 17.752s]</b></div>
+              <div><b>BGM：</b>开头2s相机快门连拍SFX + 轻快热带打击乐/电音节拍（纯音乐无旁白）</div>
               <div><b>旁白：</b>无口播旁白；靠画面中线左右对称衬线字卡叙事（月份｜地名）</div>
               <div><b>特效/呈现：</b>横屏电影构图 + 极速卡点硬切（0.47s/镜）+ 左右对称月份/地名排版</div>
               <div><b>叙事顺序：</b>严格按 1月→12月 编年体时间轴推进（英国白崖/伦敦→苏州→北京北海）</div>
               <div><b>转场特效：</b>100% 踩鼓点干净硬切（零花哨转场）</div>
-              <div><b>剪映转场枚举：</b><code>快门 / 闪白 / 模糊放大 / 推近 / 胶片闪光 / 叠化</code></div><div><b>剪映特效枚举：</b><code>电影感画幅 / 胶片连拍 / 胶片漏光 / 动感推镜 / 炫光变焦 / 柔和辉光</code></div>
-              <div><b>起承转合：</b>起(0–2.66s：胶片快门9连闪切钩子，瞬时抓住注意力) → 承(2.66–17.75s：按时间轴/季节舒展推进，2–4拍) → 转(17.75–24.42s：重低音Drop爆发，切至单拍快) → 合(24.42–26.15s+：节奏瞬间打开，留白烟火/夜景)</div>
             </div>
-            
             <div class="rec-actions">
               <div class="dim-picks">
                 <span>填入混搭：</span>
@@ -832,9 +726,7 @@
                 <button class="btn-mini" onclick="pickDim('selSub','R10')">字幕</button>
                 <button class="btn-mini" onclick="pickDim('selAudio','R10')">调色</button>
               </div>
-              <button class="btn-copy-single btn-rec-copy" data-cmd="使用 travel-vlog-editor，套用风格 [R10] 剪辑我的本地素材：[粘贴路径]" onclick="copyCmd(this)">
-                一键复制 [R10] 指令
-              </button>
+              <button class="btn-copy-single btn-rec-copy" data-cmd="使用 travel-vlog-editor，套用风格 [R10] 剪辑我的本地素材：[粘贴路径]" onclick="copyCmd(this)">一键复制 [R10] 指令</button>
             </div>
           </div>
         </article>
@@ -857,15 +749,12 @@
             <div class="tags"><span class="tag tag-sm">无限缩放</span><span class="tag tag-sm">照片隧道</span><span class="tag tag-sm">GAP年度回顾</span></div>
             
             <div class="deep-notes">
-              <div><b>BGM：</b>高律动强节拍BGM卡点（无旁白）<b> [🎙️ 含人声/独白参考 · BPM 130.4 · Drop 23.68s]</b></div>
+              <div><b>BGM：</b>高律动强节拍BGM卡点（无旁白）</div>
               <div><b>旁白：</b>无旁白、无字幕，纯照片视觉流动</div>
               <div><b>特效/呈现：</b>无限缩放嵌套照片隧道（Infinite Zoom），3:4 竖屏连续向前穿越</div>
               <div><b>叙事顺序：</b>按全年 Gap 旅行足迹（雪景→东京塔→环球→海边→美术馆）连续推进</div>
               <div><b>转场特效：</b>无限画中画嵌套缩放穿越（0.17s 极速层叠）</div>
-              <div><b>剪映转场枚举：</b><code>快速缩放 / 模糊放大 / 时光穿梭 / 推近</code></div><div><b>剪映特效枚举：</b><code>炫光变焦 / 变焦推镜 / 快闪运镜 / 高光瞬间</code></div>
-              <div><b>起承转合：</b>起(强拍开场直接拉入旅行足迹) → 承(按地理站点高频嵌套穿越) → 转(中段音乐回落留白后二次Drop推高) → 合(持续高能收束于最具代表性的全景)</div>
             </div>
-            
             <div class="rec-actions">
               <div class="dim-picks">
                 <span>填入混搭：</span>
@@ -874,9 +763,7 @@
                 <button class="btn-mini" onclick="pickDim('selSub','R11')">字幕</button>
                 <button class="btn-mini" onclick="pickDim('selAudio','R11')">调色</button>
               </div>
-              <button class="btn-copy-single btn-rec-copy" data-cmd="使用 travel-vlog-editor，套用风格 [R11] 剪辑我的本地素材：[粘贴路径]" onclick="copyCmd(this)">
-                一键复制 [R11] 指令
-              </button>
+              <button class="btn-copy-single btn-rec-copy" data-cmd="使用 travel-vlog-editor，套用风格 [R11] 剪辑我的本地素材：[粘贴路径]" onclick="copyCmd(this)">一键复制 [R11] 指令</button>
             </div>
           </div>
         </article>
@@ -899,15 +786,12 @@
             <div class="tags"><span class="tag tag-sm">无限缩放</span><span class="tag tag-sm">拍立得穿插</span><span class="tag tag-sm">13秒快闪</span></div>
             
             <div class="deep-notes">
-              <div><b>BGM：</b>轻快踩点流行电音BGM（无旁白）<b> [🎙️ 含人声/独白参考 · BPM 130.4 · Drop 4.5s]</b></div>
+              <div><b>BGM：</b>轻快踩点流行电音BGM（无旁白）</div>
               <div><b>旁白：</b>无旁白、无字幕，纯人像与生活切片</div>
               <div><b>特效/呈现：</b>4:3 横屏无限缩放嵌套画中画 + 拍立得实体照片穿插</div>
               <div><b>叙事顺序：</b>冬日雪地→日常撸猫→夜景→暖阳人像→拍立得回忆，情绪轻快跳跃</div>
               <div><b>转场特效：</b>无限缩放嵌套穿越（285 cuts/min 高密视觉冲击）</div>
-              <div><b>剪映转场枚举：</b><code>快速缩放 / 闪白 / 胶片定格</code></div><div><b>剪映特效枚举：</b><code>变焦推镜 / 胶片连拍 / 柔和辉光</code></div>
-              <div><b>起承转合：</b>起(雪景强视觉起手) → 承(四季与生活切片轻快跳跃) → 转(拍立得定格+密集缩放高潮) → 合(温暖光影收尾)</div>
             </div>
-            
             <div class="rec-actions">
               <div class="dim-picks">
                 <span>填入混搭：</span>
@@ -916,9 +800,7 @@
                 <button class="btn-mini" onclick="pickDim('selSub','R12')">字幕</button>
                 <button class="btn-mini" onclick="pickDim('selAudio','R12')">调色</button>
               </div>
-              <button class="btn-copy-single btn-rec-copy" data-cmd="使用 travel-vlog-editor，套用风格 [R12] 剪辑我的本地素材：[粘贴路径]" onclick="copyCmd(this)">
-                一键复制 [R12] 指令
-              </button>
+              <button class="btn-copy-single btn-rec-copy" data-cmd="使用 travel-vlog-editor，套用风格 [R12] 剪辑我的本地素材：[粘贴路径]" onclick="copyCmd(this)">一键复制 [R12] 指令</button>
             </div>
           </div>
         </article>
@@ -941,15 +823,12 @@
             <div class="tags"><span class="tag tag-sm">3D记忆环绕</span><span class="tag tag-sm">交响弦乐爆发</span><span class="tag tag-sm">英文情绪字卡</span></div>
             
             <div class="deep-notes">
-              <div><b>BGM：</b>史诗交响弦乐渐强（0–6s 蓄力铺垫 → 6s 弦乐高潮炸裂，无旁白）<b> [🎵 纯音乐直用 · BPM 131.9 · Drop 6.304s]</b></div>
+              <div><b>BGM：</b>史诗交响弦乐渐强（0–6s 蓄力铺垫 → 6s 弦乐高潮炸裂，无旁白）</div>
               <div><b>旁白：</b>无口播旁白；居中英文情绪字卡（2026 THANK YOU / A YEAR in a blink / I STILL remember）</div>
               <div><b>特效/呈现：</b>暗室面对发光电脑 3D 记忆卡片环绕 + 居中斜体衬线字叠加</div>
               <div><b>叙事顺序：</b>暗室回忆蓄力（0–6s）→ 6s 瞬间切入全年旅行高光 0.2s 极速闪切爆发</div>
               <div><b>转场特效：</b>暗室蓄力一镜到底 → 音乐高潮硬切极速闪剪</div>
-              <div><b>剪映转场枚举：</b><code>闪白 / 模糊放大 / 叠化 / 时光穿梭 / 胶片闪光</code></div><div><b>剪映特效枚举：</b><code>电影感画幅 / 梦幻辉光 / 高光瞬间 / 震动 / 暗角 / 胶片漏光</code></div>
-              <div><b>起承转合：</b>起(0–3.1s：低饱和/蓝调单镜静谧入场，建立宏大史诗基调) → 承(3.1–6.3s：2–3个缓慢递进的高期待镜头叠加暗角与) → 转(6.3–14.2s：交响Drop瞬间闪白炸开，高频高光卡) → 合(14.2–17.8s：弦乐二次托举，落在大景烟火/万家灯)</div>
             </div>
-            
             <div class="rec-actions">
               <div class="dim-picks">
                 <span>填入混搭：</span>
@@ -958,9 +837,7 @@
                 <button class="btn-mini" onclick="pickDim('selSub','R13')">字幕</button>
                 <button class="btn-mini" onclick="pickDim('selAudio','R13')">调色</button>
               </div>
-              <button class="btn-copy-single btn-rec-copy" data-cmd="使用 travel-vlog-editor，套用风格 [R13] 剪辑我的本地素材：[粘贴路径]" onclick="copyCmd(this)">
-                一键复制 [R13] 指令
-              </button>
+              <button class="btn-copy-single btn-rec-copy" data-cmd="使用 travel-vlog-editor，套用风格 [R13] 剪辑我的本地素材：[粘贴路径]" onclick="copyCmd(this)">一键复制 [R13] 指令</button>
             </div>
           </div>
         </article>
@@ -983,15 +860,12 @@
             <div class="tags"><span class="tag tag-sm">AHUA燃剪</span><span class="tag tag-sm">中文独白旁白</span><span class="tag tag-sm">4:3复古电影</span></div>
             
             <div class="deep-notes">
-              <div><b>BGM：</b>前15s强鼓点铜管铺垫 + 15s Drop 高燃电音爆发（含现场欢呼声）<b> [🎙️ 含人声/独白参考 · BPM 124.0 · Drop 14.9s]</b></div>
+              <div><b>BGM：</b>前15s强鼓点铜管铺垫 + 15s Drop 高燃电音爆发（含现场欢呼声）</div>
               <div><b>旁白：</b>中文独白（实听）：“我太喜欢这种感觉了…就像重新变回了小孩子，对什么都感到好奇，看什么都让人兴奋，这便是初到一个地方时的新鲜感。”（配底部中英双语字幕）</div>
               <div><b>特效/呈现：</b>4:3 复古电影画幅 + 高反差冷暖撞色（孔明灯/火把节暖红 vs 冰川雪山冷青）</div>
               <div><b>叙事顺序：</b>暗调头灯引入 → 独白铺垫（烟火/人文/冰川/撸猫）→ 15s「新鲜感」落地高燃爆发</div>
               <div><b>转场特效：</b>前段节奏硬切 + 15s 强鼓点 Drop 极速蒙太奇（0.33s/镜）</div>
-              <div><b>剪映转场枚举：</b><code>闪黑 / 闪白 / 推近 / 胶片闪光 / 震动</code></div><div><b>剪映特效枚举：</b><code>电影感画幅 / 胶片 / 微震闪黑 / 动感推镜 / 高光瞬间</code></div>
-              <div><b>起承转合：</b>起(暗调/冷色调引入制造悬念) → 承(中速情绪铺垫，冷暖交替升温) → 转(Drop点强鼓点爆发，极速蒙太奇释放) → 合(暖色烟火/人群余韵定格)</div>
             </div>
-            
             <div class="rec-actions">
               <div class="dim-picks">
                 <span>填入混搭：</span>
@@ -1000,9 +874,7 @@
                 <button class="btn-mini" onclick="pickDim('selSub','R14')">字幕</button>
                 <button class="btn-mini" onclick="pickDim('selAudio','R14')">调色</button>
               </div>
-              <button class="btn-copy-single btn-rec-copy" data-cmd="使用 travel-vlog-editor，套用风格 [R14] 剪辑我的本地素材：[粘贴路径]" onclick="copyCmd(this)">
-                一键复制 [R14] 指令
-              </button>
+              <button class="btn-copy-single btn-rec-copy" data-cmd="使用 travel-vlog-editor，套用风格 [R14] 剪辑我的本地素材：[粘贴路径]" onclick="copyCmd(this)">一键复制 [R14] 指令</button>
             </div>
           </div>
         </article>
@@ -1025,15 +897,12 @@
             <div class="tags"><span class="tag tag-sm">AHUA燃剪</span><span class="tag tag-sm">双语字幕</span><span class="tag tag-sm">强动势衔接</span></div>
             
             <div class="deep-notes">
-              <div><b>BGM：</b>同款 AHUA 燃向电音 Drop 模板（前15s独白铺垫→15s高潮爆发+现场原声欢呼）<b> [🎙️ 含人声/独白参考 · BPM 124.0 · Drop 15.0s]</b></div>
+              <div><b>BGM：</b>同款 AHUA 燃向电音 Drop 模板（前15s独白铺垫→15s高潮爆发+现场原声欢呼）</div>
               <div><b>旁白：</b>中文独白：“就像重新变回了小孩子…新鲜感”（底部中英双语细体字幕）</div>
               <div><b>特效/呈现：</b>4:3 复古电影画幅 + 车窗剪影/伸手入水/花海仰拍高情绪景别</div>
               <div><b>叙事顺序：</b>列车车窗启程 → 拥抱大海/奔跑旷野 → 15s「新鲜感」转折入水/登山/花海高潮</div>
               <div><b>转场特效：</b>强动势动作衔接硬切 + 鼓点爆发快剪（0.37s/镜）</div>
-              <div><b>剪映转场枚举：</b><code>推近 / 拉远 / 模糊放大 / 闪白 / 震动</code></div><div><b>剪映特效枚举：</b><code>电影感画幅 / 胶片漏光 / 动感推镜 / 丁达尔光线</code></div>
-              <div><b>起承转合：</b>起(出发在路上（车窗/云端）) → 承(动势递增探索自然) → 转(Drop高能大景连续冲击) → 合(旷野/落日舒展落幕)</div>
             </div>
-            
             <div class="rec-actions">
               <div class="dim-picks">
                 <span>填入混搭：</span>
@@ -1042,9 +911,7 @@
                 <button class="btn-mini" onclick="pickDim('selSub','R15')">字幕</button>
                 <button class="btn-mini" onclick="pickDim('selAudio','R15')">调色</button>
               </div>
-              <button class="btn-copy-single btn-rec-copy" data-cmd="使用 travel-vlog-editor，套用风格 [R15] 剪辑我的本地素材：[粘贴路径]" onclick="copyCmd(this)">
-                一键复制 [R15] 指令
-              </button>
+              <button class="btn-copy-single btn-rec-copy" data-cmd="使用 travel-vlog-editor，套用风格 [R15] 剪辑我的本地素材：[粘贴路径]" onclick="copyCmd(this)">一键复制 [R15] 指令</button>
             </div>
           </div>
         </article>
@@ -1067,15 +934,12 @@
             <div class="tags"><span class="tag tag-sm">ODD创意剪辑</span><span class="tag tag-sm">剪映PC戏中戏</span><span class="tag tag-sm">3D年份卡片</span></div>
             
             <div class="deep-notes">
-              <div><b>BGM：</b>抒情流行摇滚人声副歌（画面同步居中呈现歌词）<b> [🎙️ 含人声/独白参考 · BPM 128.0 · Drop 4.8s]</b></div>
+              <div><b>BGM：</b>抒情流行摇滚人声副歌（画面同步居中呈现歌词）</div>
               <div><b>旁白：</b>无额外旁白，以歌曲歌词居中叠加叙事</div>
               <div><b>特效/呈现：</b>4K 剪映 PC 3D 旋转年份卡片（2021–2026）+ 手持玩偶/咖啡杯遮罩 + 结尾拉回剪映时间轴界面（运动轨迹+故障退出）</div>
               <div><b>叙事顺序：</b>剪映电脑前3D年份卡片展开 → 日常治愈碎片（玩偶/萌宠/咖啡）→ 拉回剪映界面戏中戏收尾</div>
               <div><b>转场特效：</b>3D卡片旋转 + 主体遮罩 Match Cut + 故障退出（Glitch Out）</div>
-              <div><b>剪映转场枚举：</b><code>信号故障 / 模糊放大 / 闪白 / 推近</code></div><div><b>剪映特效枚举：</b><code>色差故障 / 故障 / 胶片漏光 / 柔和辉光</code></div>
-              <div><b>起承转合：</b>起(年份标志卡片展开入场) → 承(治愈碎片中速串联) → 转(主体遮罩与动感转场衔接高光) → 合(故障抽离回望全年)</div>
             </div>
-            
             <div class="rec-actions">
               <div class="dim-picks">
                 <span>填入混搭：</span>
@@ -1084,9 +948,7 @@
                 <button class="btn-mini" onclick="pickDim('selSub','R16')">字幕</button>
                 <button class="btn-mini" onclick="pickDim('selAudio','R16')">调色</button>
               </div>
-              <button class="btn-copy-single btn-rec-copy" data-cmd="使用 travel-vlog-editor，套用风格 [R16] 剪辑我的本地素材：[粘贴路径]" onclick="copyCmd(this)">
-                一键复制 [R16] 指令
-              </button>
+              <button class="btn-copy-single btn-rec-copy" data-cmd="使用 travel-vlog-editor，套用风格 [R16] 剪辑我的本地素材：[粘贴路径]" onclick="copyCmd(this)">一键复制 [R16] 指令</button>
             </div>
           </div>
         </article>
@@ -1109,15 +971,12 @@
             <div class="tags"><span class="tag tag-sm">3D推门画廊</span><span class="tag tag-sm">英文电影旁白</span><span class="tag tag-sm">蓝调实景收尾</span></div>
             
             <div class="deep-notes">
-              <div><b>BGM：</b>Chill Lo-Fi 节拍 + 经典英文电影励志台词采样混音<b> [🎙️ 含人声/独白参考 · BPM 96.0 · Drop 16.5s]</b></div>
+              <div><b>BGM：</b>Chill Lo-Fi 节拍 + 经典英文电影励志台词采样混音</div>
               <div><b>旁白：</b>英文电影旁白（实听）：You can do anything, you can go anywhere... Why act now? The world will wait no longer. Life was like a box of chocolates...（配底部中英双语字幕）</div>
               <div><b>特效/呈现：</b>纯黑空间 3D 悬浮照片画廊 + 推开发光木门穿越效应</div>
               <div><b>叙事顺序：</b>推门进入黑空间回忆画廊（0–16s）→ 无缝切入川西蓝调黄昏背影实景（17–23s）→ 灰黑渐变居中极简字收尾</div>
               <div><b>转场特效：</b>3D 推门空间穿越转场 + 悬浮照片吸镜切入实景</div>
-              <div><b>剪映转场枚举：</b><code>时光穿梭 / 溶解推进 / 叠化 / 闪黑</code></div><div><b>剪映特效枚举：</b><code>暗角 / 梦幻辉光 / 柔和辉光 / 电影感画幅</code></div>
-              <div><b>起承转合：</b>起(静谧抽离，打开记忆之门) → 承(慢镜画廊逐一呈现记忆碎片) → 转(破壁进入宏大蓝调实景) → 合(安静淡出与极简字卡收尾)</div>
             </div>
-            
             <div class="rec-actions">
               <div class="dim-picks">
                 <span>填入混搭：</span>
@@ -1126,9 +985,7 @@
                 <button class="btn-mini" onclick="pickDim('selSub','R17')">字幕</button>
                 <button class="btn-mini" onclick="pickDim('selAudio','R17')">调色</button>
               </div>
-              <button class="btn-copy-single btn-rec-copy" data-cmd="使用 travel-vlog-editor，套用风格 [R17] 剪辑我的本地素材：[粘贴路径]" onclick="copyCmd(this)">
-                一键复制 [R17] 指令
-              </button>
+              <button class="btn-copy-single btn-rec-copy" data-cmd="使用 travel-vlog-editor，套用风格 [R17] 剪辑我的本地素材：[粘贴路径]" onclick="copyCmd(this)">一键复制 [R17] 指令</button>
             </div>
           </div>
         </article>
@@ -1151,15 +1008,12 @@
             <div class="tags"><span class="tag tag-sm">无限缩放</span><span class="tag tag-sm">拍立得起手</span><span class="tag tag-sm">跨地标快闪</span></div>
             
             <div class="deep-notes">
-              <div><b>BGM：</b>13秒快节奏卡点热歌BGM（无旁白）<b> [🎙️ 含人声/独白参考 · BPM 130.4 · Drop 4.5s]</b></div>
+              <div><b>BGM：</b>13秒快节奏卡点热歌BGM（无旁白）</div>
               <div><b>旁白：</b>无旁白、无字幕</div>
               <div><b>特效/呈现：</b>3:4 竖屏拍立得开场 + 无限缩放嵌套照片隧道（阿勒泰/埃及/山西/大连）</div>
               <div><b>叙事顺序：</b>双联拍立得起手 → 仙女棒夜景 → 雪山/古建/沙漠/海滩跨地域快闪</div>
               <div><b>转场特效：</b>无限缩放嵌套穿越（0.17s/镜，241 cuts/min）</div>
-              <div><b>剪映转场枚举：</b><code>快速缩放 / 模糊放大 / 闪光灯</code></div><div><b>剪映特效枚举：</b><code>炫光变焦 / 胶片定格 / 高光瞬间</code></div>
-              <div><b>起承转合：</b>起(拍立得定格记忆切片) → 承(跨地貌快闪对比) → 转(极速缩放冲击) → 合(开阔海景收尾)</div>
             </div>
-            
             <div class="rec-actions">
               <div class="dim-picks">
                 <span>填入混搭：</span>
@@ -1168,9 +1022,7 @@
                 <button class="btn-mini" onclick="pickDim('selSub','R18')">字幕</button>
                 <button class="btn-mini" onclick="pickDim('selAudio','R18')">调色</button>
               </div>
-              <button class="btn-copy-single btn-rec-copy" data-cmd="使用 travel-vlog-editor，套用风格 [R18] 剪辑我的本地素材：[粘贴路径]" onclick="copyCmd(this)">
-                一键复制 [R18] 指令
-              </button>
+              <button class="btn-copy-single btn-rec-copy" data-cmd="使用 travel-vlog-editor，套用风格 [R18] 剪辑我的本地素材：[粘贴路径]" onclick="copyCmd(this)">一键复制 [R18] 指令</button>
             </div>
           </div>
         </article>
@@ -1193,15 +1045,12 @@
             <div class="tags"><span class="tag tag-sm">一镜到底</span><span class="tag tag-sm">3D照片漂浮</span><span class="tag tag-sm">2026致谢收尾</span></div>
             
             <div class="deep-notes">
-              <div><b>BGM：</b>温柔史诗感情绪弦乐/钢琴（无旁白，纯氛围沉浸）<b> [🎵 纯音乐直用 · BPM 131.9 · Drop 6.34s]</b></div>
+              <div><b>BGM：</b>温柔史诗感情绪弦乐/钢琴（无旁白，纯氛围沉浸）</div>
               <div><b>旁白：</b>无口播旁白；居中极简白色年份字卡（2026 → 结尾出现 2026 THANK YOU）</div>
               <div><b>特效/呈现：</b>一镜到底书桌电脑前剪辑背影 + 四周 3D 漂浮全年旅行照片缓慢飘出屏幕</div>
               <div><b>叙事顺序：</b>全片 18 秒零硬切：密集回忆照片环绕飘过 → 照片逐渐散去露出安静书桌与 2026 THANK YOU 致谢</div>
               <div><b>转场特效：</b>一镜到底零硬切，全靠前景 3D 照片图层漂移推进时间感</div>
-              <div><b>剪映转场枚举：</b><code>叠化 / 胶片闪光 / 闪白</code></div><div><b>剪映特效枚举：</b><code>梦幻辉光 / 柔和辉光 / 暗角 / 胶片漏光</code></div>
-              <div><b>起承转合：</b>起(极简安静氛围引入) → 承(回忆画面温柔叠加浮现) → 转(弦乐盛放展现最美光影大景) → 合(渐归平静与致谢字卡)</div>
             </div>
-            
             <div class="rec-actions">
               <div class="dim-picks">
                 <span>填入混搭：</span>
@@ -1210,9 +1059,7 @@
                 <button class="btn-mini" onclick="pickDim('selSub','R19')">字幕</button>
                 <button class="btn-mini" onclick="pickDim('selAudio','R19')">调色</button>
               </div>
-              <button class="btn-copy-single btn-rec-copy" data-cmd="使用 travel-vlog-editor，套用风格 [R19] 剪辑我的本地素材：[粘贴路径]" onclick="copyCmd(this)">
-                一键复制 [R19] 指令
-              </button>
+              <button class="btn-copy-single btn-rec-copy" data-cmd="使用 travel-vlog-editor，套用风格 [R19] 剪辑我的本地素材：[粘贴路径]" onclick="copyCmd(this)">一键复制 [R19] 指令</button>
             </div>
           </div>
         </article>
@@ -1235,15 +1082,12 @@
             <div class="tags"><span class="tag tag-sm">斜切分屏</span><span class="tag tag-sm">撕纸转场</span><span class="tag tag-sm">心灵奇旅旁白</span></div>
             
             <div class="deep-notes">
-              <div><b>BGM：</b>《心灵奇旅》英文对白采样 + 强节拍电音 Drop（0–6s 对白蓄力 → 7s 鼓点爆发）<b> [🎙️ 含人声/独白参考 · BPM 128.0 · Drop 6.66s]</b></div>
+              <div><b>BGM：</b>《心灵奇旅》英文对白采样 + 强节拍电音 Drop（0–6s 对白蓄力 → 7s 鼓点爆发）</div>
               <div><b>旁白：</b>英文电影旁白（实听）：&quot;So, what do you think you&#x27;ll do? How are you going to spend your life?&quot; / &quot;I&#x27;m not sure... I do know, I&#x27;m gonna live every minute of it.&quot;（居中四字中文金句：放弃拖延/拒绝焦虑/意气飞扬 + 底部英文字幕）</div>
               <div><b>特效/呈现：</b>4K 机场廊桥斜切白色光条分屏 + 撕纸边缘转场 + 黑白相框定格闪现</div>
               <div><b>叙事顺序：</b>廊桥奔跑出发（3连斜切分屏）→ 萌犬定格反差 → 藏地五彩经幡穿行 → 雨中草原远行收尾</div>
               <div><b>转场特效：</b>斜切光条分屏切换 + 撕纸遮罩转场（Paper Tear）+ 拍立得黑白定格</div>
-              <div><b>剪映转场枚举：</b><code>撕纸 / 撕纸拉屏 / 三屏闪切 / 闪白 / 胶片定格</code></div><div><b>剪映特效枚举：</b><code>扫描光条 / 撕纸特写 / 三屏 / 分屏开幕 / 震动</code></div>
-              <div><b>起承转合：</b>起(3连分屏出发引入) → 承(反差定格与撕纸蓄势) → 转(Drop点释放彩色经幡/大景高潮) → 合(雨中旷野悠远收尾)</div>
             </div>
-            
             <div class="rec-actions">
               <div class="dim-picks">
                 <span>填入混搭：</span>
@@ -1252,9 +1096,7 @@
                 <button class="btn-mini" onclick="pickDim('selSub','R20')">字幕</button>
                 <button class="btn-mini" onclick="pickDim('selAudio','R20')">调色</button>
               </div>
-              <button class="btn-copy-single btn-rec-copy" data-cmd="使用 travel-vlog-editor，套用风格 [R20] 剪辑我的本地素材：[粘贴路径]" onclick="copyCmd(this)">
-                一键复制 [R20] 指令
-              </button>
+              <button class="btn-copy-single btn-rec-copy" data-cmd="使用 travel-vlog-editor，套用风格 [R20] 剪辑我的本地素材：[粘贴路径]" onclick="copyCmd(this)">一键复制 [R20] 指令</button>
             </div>
           </div>
         </article>
@@ -1277,15 +1119,12 @@
             <div class="tags"><span class="tag tag-sm">戏中戏引入</span><span class="tag tag-sm">走心中文独白</span><span class="tag tag-sm">斜向多屏抠像</span></div>
             
             <div class="deep-notes">
-              <div><b>BGM：</b>前20s温柔钢琴弦乐 + 中段留白走心独白 + 38s 高燃节奏与欢呼声爆发<b> [🎙️ 含人声/独白参考 · BPM 126.0 · Drop 37.8s]</b></div>
+              <div><b>BGM：</b>前20s温柔钢琴弦乐 + 中段留白走心独白 + 38s 高燃节奏与欢呼声爆发</div>
               <div><b>旁白：</b>双段中文独白（实听）：开头电脑视频原声「世界那么大，不想去看看吗？我可以，你也一定可以的」→ 中段走心独白「人生真的有很多种选择，只是很多时候不知道怎么选…所以我的选择是：世界那么大，看看再决定也不迟。你呢？」</div>
               <div><b>特效/呈现：</b>书桌电脑屏幕戏中戏引入 + 3D空间透视字/书法手写体 + 结尾斜向4条分屏与白色虚线人物抠像（Paper-Cut Outline）</div>
               <div><b>叙事顺序：</b>室内看他人视频种草（0–20s）→ 抽离走心独白+高原湖泊/经幡空镜（20–38s）→「你呢？」反问引爆斜向多屏高燃蒙太奇（38–44s）</div>
               <div><b>转场特效：</b>屏幕画面拉近切入实景 + 音乐爆点切入斜向多条拼贴抠像</div>
-              <div><b>剪映转场枚举：</b><code>叠化 / 撕纸拉屏 / 三屏闪切 / 闪白 / 推近</code></div><div><b>剪映特效枚举：</b><code>电影感画幅 / 分屏开幕 / 两屏分割 / 三屏 / 高光瞬间 / 柔和辉光</code></div>
-              <div><b>起承转合：</b>起(安静开场，抛出发起旅行的初心) → 承(大景空镜舒缓推进，建立强烈呼吸感) → 转(临界点情绪引爆，切入多屏高燃拼贴) → 合(高能欢呼余韵与留白反问收尾)</div>
             </div>
-            
             <div class="rec-actions">
               <div class="dim-picks">
                 <span>填入混搭：</span>
@@ -1294,15 +1133,493 @@
                 <button class="btn-mini" onclick="pickDim('selSub','R21')">字幕</button>
                 <button class="btn-mini" onclick="pickDim('selAudio','R21')">调色</button>
               </div>
-              <button class="btn-copy-single btn-rec-copy" data-cmd="使用 travel-vlog-editor，套用风格 [R21] 剪辑我的本地素材：[粘贴路径]" onclick="copyCmd(this)">
-                一键复制 [R21] 指令
-              </button>
+              <button class="btn-copy-single btn-rec-copy" data-cmd="使用 travel-vlog-editor，套用风格 [R21] 剪辑我的本地素材：[粘贴路径]" onclick="copyCmd(this)">一键复制 [R21] 指令</button>
             </div>
           </div>
         </article>
+        </div>
+    </section>
+  </div>
+
+  <!-- ================= 模块二：平行大模块（开源特效 & 高阶转场技法） ================= -->
+  <div id="pillar-fx" class="pillar-panel">
+    <nav class="tabs">
+      <button class="tab-btn active" onclick="switchSubTab('fx', 'techs', this)">【高阶连贯转场与剪辑技法】（10）</button>
+      <button class="tab-btn" onclick="switchSubTab('fx', 'repos', this)">【GitHub 开源特效与转场项目】（10）</button>
+    </nav>
+
+    <section id="tab-techs" class="tab-panel active">
+      <div class="preset-list">
+        <article class="tech-card">
+          <div class="tech-head">
+            <div>
+              <span class="badge-tech">T01</span>
+              <span class="badge-cat cat-fx">镜头连贯</span>
+              <span class="tech-level">电影高级感 ★★★★★</span>
+              <h3 class="tech-title">门窗画框同构转场（Frame-in-Frame Match Cut）</h3>
+            </div>
+            <div class="tech-src">出处：R08 · Linksphotograph《北海道》@10.28s / @68.14s</div>
+          </div>
+          <div class="strip-box" onclick="openLightbox('assets/fx-thumbnails/T01_strip.jpg', 'T01 · 门窗画框同构转场（Frame-in-Frame Match Cut）（-0.36s ~ +0.36s 逐帧连拍）')">
+            <img src="assets/fx-thumbnails/T01_strip.jpg" alt="T01" loading="lazy" />
+            <span class="zoom-hint">真实 5 帧切点微拆解 · 点击放大</span>
+          </div>
+          <div class="tech-grid">
+            <div class="tech-box"><b>为什么有高级感</b><p>前镜暗色木门框住雪景汽车，切点后无缝落入同构深蓝车窗框住温暖车厢——左右暗框视觉锚点完全重合，零特效却产生极强空间穿越感。</p></div>
+            <div class="tech-box"><b>适用场景</b><p>室内→室外、车站→车厢、走廊→展馆、门洞→广场等空间切换。</p></div>
+            <div class="tech-box"><b>剪映 / FFmpeg 执行配方</b><p>优先挑选前后构图对称的框式镜头；切点用硬切或 0.25s <code>溶解推进</code>，配合提前 0.5s 渐入下镜环境音（J-Cut）。</p></div>
+            <div class="tech-box"><b>关联开源引擎</b><p>FX02 (剪映原生 <code>溶解推进</code> / <code>叠化</code>) + 构图筛选</p></div>
+          </div>
+          <div class="card-footer">
+            <button class="btn-mini" onclick="pickTransFromFx('T01')">填入顶部「转场与运镜」混搭框</button>
+            <button class="btn-copy-single" data-cmd="使用 travel-vlog-editor，执行混搭剪辑：节奏与叙事[S01] + 转场与运镜[T01] + 字幕与包装[S01] + 音频与调色[S01]，本地素材路径：[粘贴路径]" onclick="copyCmd(this)">一键复制应用 [T01] 剪辑指令</button>
+          </div>
+        </article>
         
-    </div>
-  </section>
+        <article class="tech-card">
+          <div class="tech-head">
+            <div>
+              <span class="badge-tech">T02</span>
+              <span class="badge-cat cat-fx">镜头连贯</span>
+              <span class="tech-level">电影高级感 ★★★★★</span>
+              <h3 class="tech-title">几何线条与动势匹配（Leading-Line &amp; Direction Match）</h3>
+            </div>
+            <div class="tech-src">出处：R06 · Amisusu《北京》@33.13s / R10 · bo.throughmylens @8.20s</div>
+          </div>
+          <div class="strip-box" onclick="openLightbox('assets/fx-thumbnails/T02_strip.jpg', 'T02 · 几何线条与动势匹配（Leading-Line &amp; Direction Match）（-0.36s ~ +0.36s 逐帧连拍）')">
+            <img src="assets/fx-thumbnails/T02_strip.jpg" alt="T02" loading="lazy" />
+            <span class="zoom-hint">真实 5 帧切点微拆解 · 点击放大</span>
+          </div>
+          <div class="tech-grid">
+            <div class="tech-box"><b>为什么有高级感</b><p>石桥栏杆斜线直接承接下一镜弧形白桥走势，或垂直建筑线条承接下一镜钢构竖线——观众视线沿同一条几何轨迹滑过切点，彻底消除跳切生硬感。</p></div>
+            <div class="tech-box"><b>适用场景</b><p>同城市/同景区多地标连续推进、建筑群与街道蒙太奇。</p></div>
+            <div class="tech-box"><b>剪映 / FFmpeg 执行配方</b><p>分镜排序时将同方向运镜（左摇接左摇、前推接前推）与同走势线条相邻排布；切点叠加 0.25s <code>横移模糊</code> 或 <code>斜向模糊</code> + <code>快门</code> 音效。</p></div>
+            <div class="tech-box"><b>关联开源引擎</b><p>FX02 (<code>横移模糊</code>/<code>斜向模糊</code>) + FX01 (<code>WhipPan</code> / <code>TangentMotionBlur</code>)</p></div>
+          </div>
+          <div class="card-footer">
+            <button class="btn-mini" onclick="pickTransFromFx('T02')">填入顶部「转场与运镜」混搭框</button>
+            <button class="btn-copy-single" data-cmd="使用 travel-vlog-editor，执行混搭剪辑：节奏与叙事[S01] + 转场与运镜[T02] + 字幕与包装[S01] + 音频与调色[S01]，本地素材路径：[粘贴路径]" onclick="copyCmd(this)">一键复制应用 [T02] 剪辑指令</button>
+          </div>
+        </article>
+        
+        <article class="tech-card">
+          <div class="tech-head">
+            <div>
+              <span class="badge-tech">T03</span>
+              <span class="badge-cat cat-fx">动势转场</span>
+              <span class="tech-level">高密节奏 ★★★★★</span>
+              <h3 class="tech-title">居中锚点快切 + 斜线翻页清屏（Anchored-Title Flash → Wipe）</h3>
+            </div>
+            <div class="tech-src">出处：R04 · 进局子《关西》@5.77s &amp; @22.00s / R13 · YuZi @7.80s</div>
+          </div>
+          <div class="strip-box" onclick="openLightbox('assets/fx-thumbnails/T03_strip.jpg', 'T03 · 居中锚点快切 + 斜线翻页清屏（Anchored-Title Flash → Wipe）（-0.36s ~ +0.36s 逐帧连拍）')">
+            <img src="assets/fx-thumbnails/T03_strip.jpg" alt="T03" loading="lazy" />
+            <span class="zoom-hint">真实 5 帧切点微拆解 · 点击放大</span>
+          </div>
+          <div class="tech-grid">
+            <div class="tech-box"><b>为什么有高级感</b><p>底轨画面 0.3~0.6s 极速闪切，但画面正中央的标题（如 `JAPAN - SOLO TRIP` / `I STILL remember`）或手持道具绝对锁定不动，制造强烈稳定视觉锚点，尾帧用白色斜线翻页利落清屏切入正片。</p></div>
+            <div class="tech-box"><b>适用场景</b><p>旅行开场 5~8 秒高能预告片头、年度总结副歌爆发段。</p></div>
+            <div class="tech-box"><b>剪映 / FFmpeg 执行配方</b><p>上轨独立放置居中定格大字覆盖 6~8 个短镜头（每镜 0.35~0.55s），段尾接入剪映原生 <code>斜线翻页</code> 或 <code>撕纸拉屏</code>（0.4s）。</p></div>
+            <div class="tech-box"><b>关联开源引擎</b><p>FX02 (<code>斜线翻页</code>/<code>撕纸拉屏</code>) + FX04 (Remotion 动效字卡)</p></div>
+          </div>
+          <div class="card-footer">
+            <button class="btn-mini" onclick="pickTransFromFx('T03')">填入顶部「转场与运镜」混搭框</button>
+            <button class="btn-copy-single" data-cmd="使用 travel-vlog-editor，执行混搭剪辑：节奏与叙事[S01] + 转场与运镜[T03] + 字幕与包装[S01] + 音频与调色[S01]，本地素材路径：[粘贴路径]" onclick="copyCmd(this)">一键复制应用 [T03] 剪辑指令</button>
+          </div>
+        </article>
+        
+        <article class="tech-card">
+          <div class="tech-head">
+            <div>
+              <span class="badge-tech">T04</span>
+              <span class="badge-cat cat-fx">视觉特效</span>
+              <span class="tech-level">创意转场 ★★★★★</span>
+              <h3 class="tech-title">斜切发光光条扫描分屏（Diagonal Luminous Slash Wipe）</h3>
+            </div>
+            <div class="tech-src">出处：R20 · 凛冬有志《奔赴远方》@2.80s</div>
+          </div>
+          <div class="strip-box" onclick="openLightbox('assets/fx-thumbnails/T04_strip.jpg', 'T04 · 斜切发光光条扫描分屏（Diagonal Luminous Slash Wipe）（-0.36s ~ +0.36s 逐帧连拍）')">
+            <img src="assets/fx-thumbnails/T04_strip.jpg" alt="T04" loading="lazy" />
+            <span class="zoom-hint">真实 5 帧切点微拆解 · 点击放大</span>
+          </div>
+          <div class="tech-grid">
+            <div class="tech-box"><b>为什么有高级感</b><p>人物在机场廊桥一路向前奔跑，一条发光白色斜线高速旋转扫过画面，把左右背景逐次替换为不同目的地风光，同时中央人物保持连贯行走动作。</p></div>
+            <div class="tech-box"><b>适用场景</b><p>出发奔跑镜头、多目的地串联、年度总结开场前 6 秒。</p></div>
+            <div class="tech-box"><b>剪映 / FFmpeg 执行配方</b><p>用 <code>cinematic_fx.py slash_wipe</code> 渲染 0.4s 4K 发光斜切过渡桥段（或剪映 <code>斜向闪光</code> + <code>斜向擦除</code>），居中叠加四字粗体金句。</p></div>
+            <div class="tech-box"><b>关联开源引擎</b><p>FX03 (<code>cinematic_fx.py slash_wipe</code>) + FX01 (<code>SlashSplit.glsl</code>)</p></div>
+          </div>
+          <div class="card-footer">
+            <button class="btn-mini" onclick="pickTransFromFx('T04')">填入顶部「转场与运镜」混搭框</button>
+            <button class="btn-copy-single" data-cmd="使用 travel-vlog-editor，执行混搭剪辑：节奏与叙事[S01] + 转场与运镜[T04] + 字幕与包装[S01] + 音频与调色[S01]，本地素材路径：[粘贴路径]" onclick="copyCmd(this)">一键复制应用 [T04] 剪辑指令</button>
+          </div>
+        </article>
+        
+        <article class="tech-card">
+          <div class="tech-head">
+            <div>
+              <span class="badge-tech">T05</span>
+              <span class="badge-cat cat-fx">动势转场</span>
+              <span class="tech-level">高级质感 ★★★★★</span>
+              <h3 class="tech-title">中央撕纸揭晓 + 黑白相框定格甩镜（Paper-Tear → B&amp;W Freeze → Whip-Spin）</h3>
+            </div>
+            <div class="tech-src">出处：R20 · 凛冬有志《奔赴远方》@6.70s &amp; @8.80s</div>
+          </div>
+          <div class="strip-box" onclick="openLightbox('assets/fx-thumbnails/T05_strip.jpg', 'T05 · 中央撕纸揭晓 + 黑白相框定格甩镜（Paper-Tear → B&amp;W Freeze → Whip-Spin）（-0.36s ~ +0.36s 逐帧连拍）')">
+            <img src="assets/fx-thumbnails/T05_strip.jpg" alt="T05" loading="lazy" />
+            <span class="zoom-hint">真实 5 帧切点微拆解 · 点击放大</span>
+          </div>
+          <div class="tech-grid">
+            <div class="tech-box"><b>为什么有高级感</b><p>撕纸边缘从画面中央裂开，露出黑白定格瞬间后 0.12s 瞬间晕染回全彩，紧接倾斜黑白相框弹出并配合强烈旋转模糊（Whip-Spin）轰然炸入彩色大场景。</p></div>
+            <div class="tech-box"><b>适用场景</b><p>静态细节/人物特写切入宏大风光的强反差转折点、音乐 Drop 爆发点。</p></div>
+            <div class="tech-box"><b>剪映 / FFmpeg 执行配方</b><p>前半段用 <code>cinematic_fx.py paper_tear</code> 或剪映原生 <code>撕纸</code> / <code>胶片定格</code>（0.35s），紧接 <code>旋转模糊</code> / <code>旋焦</code>（0.3s）甩入下一镜。</p></div>
+            <div class="tech-box"><b>关联开源引擎</b><p>FX02 (<code>撕纸</code>/<code>胶片定格</code>/<code>旋焦</code>) + FX03 (<code>cinematic_fx.py paper_tear</code>) + FX01 (<code>PaperTear</code>/<code>WhipSpin</code>)</p></div>
+          </div>
+          <div class="card-footer">
+            <button class="btn-mini" onclick="pickTransFromFx('T05')">填入顶部「转场与运镜」混搭框</button>
+            <button class="btn-copy-single" data-cmd="使用 travel-vlog-editor，执行混搭剪辑：节奏与叙事[S01] + 转场与运镜[T05] + 字幕与包装[S01] + 音频与调色[S01]，本地素材路径：[粘贴路径]" onclick="copyCmd(this)">一键复制应用 [T05] 剪辑指令</button>
+          </div>
+        </article>
+        
+        <article class="tech-card">
+          <div class="tech-head">
+            <div>
+              <span class="badge-tech">T06</span>
+              <span class="badge-cat cat-fx">视觉特效</span>
+              <span class="tech-level">氛围高潮 ★★★★★</span>
+              <h3 class="tech-title">白色虚线抠像桥接 + 斜向多条拼贴（Dashed-Cutout Diagonal Collage）</h3>
+            </div>
+            <div class="tech-src">出处：R21 · J.毅毅子《世界那么大》@39.50s</div>
+          </div>
+          <div class="strip-box" onclick="openLightbox('assets/fx-thumbnails/T06_strip.jpg', 'T06 · 白色虚线抠像桥接 + 斜向多条拼贴（Dashed-Cutout Diagonal Collage）（-0.36s ~ +0.36s 逐帧连拍）')">
+            <img src="assets/fx-thumbnails/T06_strip.jpg" alt="T06" loading="lazy" />
+            <span class="zoom-hint">真实 5 帧切点微拆解 · 点击放大</span>
+          </div>
+          <div class="tech-grid">
+            <div class="tech-box"><b>为什么有高级感</b><p>前景人物背影以手绘白色虚线描边抠像保持连续走动，背景被切分为 3~4 条斜向画幅同步闪现雪山、湖泊、经幡与森林——人物成为串联多重时空的灵魂桥梁。</p></div>
+            <div class="tech-box"><b>适用场景</b><p>年度总结或长途旅行片尾高潮 5 秒收束、多地貌瞬间回放。</p></div>
+            <div class="tech-box"><b>剪映 / FFmpeg 执行配方</b><p>上轨人物层启用剪映抠像 + <code>碎闪边缘</code>/<code>流光描边</code> 人物特效，下轨多风景片用 <code>斜向擦除</code> / <code>倾斜拉伸</code> 与 <code>三屏闪切</code> 叠加。</p></div>
+            <div class="tech-box"><b>关联开源引擎</b><p>FX02 (<code>流光描边</code>/<code>倾斜拉伸</code>/<code>三屏闪切</code>) + FX07 (Motion Canvas)</p></div>
+          </div>
+          <div class="card-footer">
+            <button class="btn-mini" onclick="pickTransFromFx('T06')">填入顶部「转场与运镜」混搭框</button>
+            <button class="btn-copy-single" data-cmd="使用 travel-vlog-editor，执行混搭剪辑：节奏与叙事[S01] + 转场与运镜[T06] + 字幕与包装[S01] + 音频与调色[S01]，本地素材路径：[粘贴路径]" onclick="copyCmd(this)">一键复制应用 [T06] 剪辑指令</button>
+          </div>
+        </article>
+        
+        <article class="tech-card">
+          <div class="tech-head">
+            <div>
+              <span class="badge-tech">T07</span>
+              <span class="badge-cat cat-fx">视觉特效</span>
+              <span class="tech-level">沉浸开场 ★★★★★</span>
+              <h3 class="tech-title">3D 悬浮画廊吸镜入实景（3D Gallery → Lens-Pull Into Reality）</h3>
+            </div>
+            <div class="tech-src">出处：R17 · 阿文_《川西》@16.20s / R13 · YuZi @5.80s</div>
+          </div>
+          <div class="strip-box" onclick="openLightbox('assets/fx-thumbnails/T07_strip.jpg', 'T07 · 3D 悬浮画廊吸镜入实景（3D Gallery → Lens-Pull Into Reality）（-0.36s ~ +0.36s 逐帧连拍）')">
+            <img src="assets/fx-thumbnails/T07_strip.jpg" alt="T07" loading="lazy" />
+            <span class="zoom-hint">真实 5 帧切点微拆解 · 点击放大</span>
+          </div>
+          <div class="tech-grid">
+            <div class="tech-box"><b>为什么有高级感</b><p>纯黑空间内多张悬浮照片向镜头两侧飞速掠过，正中央目标照片丝滑放大至全屏直接接通真实动态视频——从「看回忆」无缝跌入「身临其境」。</p></div>
+            <div class="tech-box"><b>适用场景</b><p>旅行 Vlog 序幕切入正片、年度总结从回忆书桌切入实景高潮。</p></div>
+            <div class="tech-box"><b>剪映 / FFmpeg 执行配方</b><p>用剪映 <code>_3D空间</code> / <code>时光穿梭</code> / <code>模糊放大</code>（0.45s）配合 <code>add_video_keyframe</code> 缩放曲线（<code>uniform_scale: 0.4 -&gt; 1.0</code>）或 Remotion 渲染 3D 悬浮片头。</p></div>
+            <div class="tech-box"><b>关联开源引擎</b><p>FX02 (<code>_3D空间</code>/<code>时光穿梭</code>/<code>模糊放大</code>) + FX04 (Remotion 3D) + FX01 (<code>Doorway</code>/<code>ParallaxPush</code>)</p></div>
+          </div>
+          <div class="card-footer">
+            <button class="btn-mini" onclick="pickTransFromFx('T07')">填入顶部「转场与运镜」混搭框</button>
+            <button class="btn-copy-single" data-cmd="使用 travel-vlog-editor，执行混搭剪辑：节奏与叙事[S01] + 转场与运镜[T07] + 字幕与包装[S01] + 音频与调色[S01]，本地素材路径：[粘贴路径]" onclick="copyCmd(this)">一键复制应用 [T07] 剪辑指令</button>
+          </div>
+        </article>
+        
+        <article class="tech-card">
+          <div class="tech-head">
+            <div>
+              <span class="badge-tech">T08</span>
+              <span class="badge-cat cat-fx">动势转场</span>
+              <span class="tech-level">电影高级感 ★★★★☆</span>
+              <h3 class="tech-title">阳光漏光与鼓点爆闪衔接（Sun-Glint Light-Leak Drop Cut）</h3>
+            </div>
+            <div class="tech-src">出处：R14 · 阿燚《AHUA 燃剪》@16.50s</div>
+          </div>
+          <div class="strip-box" onclick="openLightbox('assets/fx-thumbnails/T08_strip.jpg', 'T08 · 阳光漏光与鼓点爆闪衔接（Sun-Glint Light-Leak Drop Cut）（-0.36s ~ +0.36s 逐帧连拍）')">
+            <img src="assets/fx-thumbnails/T08_strip.jpg" alt="T08" loading="lazy" />
+            <span class="zoom-hint">真实 5 帧切点微拆解 · 点击放大</span>
+          </div>
+          <div class="tech-grid">
+            <div class="tech-box"><b>为什么有高级感</b><p>高燃 Drop 切点精准落在逆光太阳光晕/镜头眩光帧上，利用画面自然高光溢出完成转场——每一下 0.3s 极速硬切都像被阳光或胶片漏光柔化过，高级且不刺眼。</p></div>
+            <div class="tech-box"><b>适用场景</b><p>户外日出/雪山/夜景烟花高潮蒙太奇、音乐副歌强鼓点卡点。</p></div>
+            <div class="tech-box"><b>剪映 / FFmpeg 执行配方</b><p>切点穿插剪映原生 <code>复古漏光</code> / <code>胶片闪光</code> / <code>曝光摇镜</code>（0.25~0.35s）+ 画面特效 <code>哈苏胶片</code>/<code>丁达尔光线</code>，或调用 <code>cinematic_fx.py light_leak</code>。</p></div>
+            <div class="tech-box"><b>关联开源引擎</b><p>FX02 (<code>复古漏光</code>/<code>胶片闪光</code>/<code>哈苏胶片</code>) + FX03 (<code>cinematic_fx.py light_leak</code>) + FX01 (<code>FilmBurn</code>/<code>LensFlare</code>)</p></div>
+          </div>
+          <div class="card-footer">
+            <button class="btn-mini" onclick="pickTransFromFx('T08')">填入顶部「转场与运镜」混搭框</button>
+            <button class="btn-copy-single" data-cmd="使用 travel-vlog-editor，执行混搭剪辑：节奏与叙事[S01] + 转场与运镜[T08] + 字幕与包装[S01] + 音频与调色[S01]，本地素材路径：[粘贴路径]" onclick="copyCmd(this)">一键复制应用 [T08] 剪辑指令</button>
+          </div>
+        </article>
+        
+        <article class="tech-card">
+          <div class="tech-head">
+            <div>
+              <span class="badge-tech">T09</span>
+              <span class="badge-cat cat-fx">视觉特效</span>
+              <span class="tech-level">创意转场 ★★★★☆</span>
+              <h3 class="tech-title">前景遮罩 Match Cut + 剪辑时间轴戏中戏（Object Occlusion + Meta-Timeline）</h3>
+            </div>
+            <div class="tech-src">出处：R16 · LINLIN《ODD 年度混剪》@13.00s &amp; @17.80s</div>
+          </div>
+          <div class="strip-box" onclick="openLightbox('assets/fx-thumbnails/T09_strip.jpg', 'T09 · 前景遮罩 Match Cut + 剪辑时间轴戏中戏（Object Occlusion + Meta-Timeline）（-0.36s ~ +0.36s 逐帧连拍）')">
+            <img src="assets/fx-thumbnails/T09_strip.jpg" alt="T09" loading="lazy" />
+            <span class="zoom-hint">真实 5 帧切点微拆解 · 点击放大</span>
+          </div>
+          <div class="tech-grid">
+            <div class="tech-box"><b>为什么有高级感</b><p>手持咖啡杯/玩偶快速掠过镜头做物理遮挡切换场景，再叠加环绕动态文字与结尾拉回剪映时间轴界面（`运动轨迹` + `故障退出`），形成极强记忆点与酷炫闭环。</p></div>
+            <div class="tech-box"><b>适用场景</b><p>城市漫步转场、日常治愈碎片串联、创意片尾收束。</p></div>
+            <div class="tech-box"><b>剪映 / FFmpeg 执行配方</b><p>抓取素材中手/物体/柱子扫过镜头的瞬间做硬切或 0.25s <code>快速缩放</code>/<code>色散晃镜</code>，创意结尾叠加 <code>运动轨迹</code> 人物特效 + <code>信号故障</code>/<code>闪屏故障</code>。</p></div>
+            <div class="tech-box"><b>关联开源引擎</b><p>FX02 (<code>快速缩放</code>/<code>色散晃镜</code>/<code>运动轨迹</code>/<code>信号故障</code>) + FX01 (<code>CrossZoom</code>/<code>GlitchDisplace</code>)</p></div>
+          </div>
+          <div class="card-footer">
+            <button class="btn-mini" onclick="pickTransFromFx('T09')">填入顶部「转场与运镜」混搭框</button>
+            <button class="btn-copy-single" data-cmd="使用 travel-vlog-editor，执行混搭剪辑：节奏与叙事[S01] + 转场与运镜[T09] + 字幕与包装[S01] + 音频与调色[S01]，本地素材路径：[粘贴路径]" onclick="copyCmd(this)">一键复制应用 [T09] 剪辑指令</button>
+          </div>
+        </article>
+        
+        <article class="tech-card">
+          <div class="tech-head">
+            <div>
+              <span class="badge-tech">T10</span>
+              <span class="badge-cat cat-fx">高级包装</span>
+              <span class="tech-level">高密信息 ★★★★☆</span>
+              <h3 class="tech-title">动态地图三分屏 &amp; 无限嵌套缩放隧道（Map Split &amp; Infinite Zoom Tunnel）</h3>
+            </div>
+            <div class="tech-src">出处：R05 · 稀饭探险 @34.64s / R12 · 一坨二爷 @4.20s</div>
+          </div>
+          <div class="strip-box" onclick="openLightbox('assets/fx-thumbnails/T10_strip.jpg', 'T10 · 动态地图三分屏 &amp; 无限嵌套缩放隧道（Map Split &amp; Infinite Zoom Tunnel）（-0.36s ~ +0.36s 逐帧连拍）')">
+            <img src="assets/fx-thumbnails/T10_strip.jpg" alt="T10" loading="lazy" />
+            <span class="zoom-hint">真实 5 帧切点微拆解 · 点击放大</span>
+          </div>
+          <div class="tech-grid">
+            <div class="tech-box"><b>为什么有高级感</b><p>用左 1/3 地图路线 + 右 2/3 上下双屏同步推进长途行程，或在照片回忆段用 0.17s 嵌套画中画无限缩放隧道高密输出，彻底告别单调的平铺直叙。</p></div>
+            <div class="tech-box"><b>适用场景</b><p>跨城市长途旅行路线交待、海量静态照片/景点高密度浓缩。</p></div>
+            <div class="tech-box"><b>剪映 / FFmpeg 执行配方</b><p>多轨排布非对称三分屏（左轨 <code>x=-0.66</code> 地图 + 右上下两轨 <code>x=0.33, y=±0.5</code>）或 2×2 四宫格错峰入画 + <code>变焦推镜</code>/<code>快速缩放</code> 过渡。</p></div>
+            <div class="tech-box"><b>关联开源引擎</b><p>FX02 (多轨画中画 + <code>变焦推镜</code>) + FX07 (Motion Canvas 地图) + FX01 (<code>SimpleZoom</code>)</p></div>
+          </div>
+          <div class="card-footer">
+            <button class="btn-mini" onclick="pickTransFromFx('T10')">填入顶部「转场与运镜」混搭框</button>
+            <button class="btn-copy-single" data-cmd="使用 travel-vlog-editor，执行混搭剪辑：节奏与叙事[S01] + 转场与运镜[T10] + 字幕与包装[S01] + 音频与调色[S01]，本地素材路径：[粘贴路径]" onclick="copyCmd(this)">一键复制应用 [T10] 剪辑指令</button>
+          </div>
+        </article>
+        </div>
+    </section>
+
+    <section id="tab-repos" class="tab-panel">
+      <div class="shader-banner">
+        <h3>已同步至本地 fx-library/shaders/ 的 GLSL 开源电影转场着色器（12 款，源自 gl-transitions 501 库）</h3>
+        <div class="shader-list"><span class="shader-chip">BokehDissolve.glsl</span><span class="shader-chip">CrossZoom.glsl</span><span class="shader-chip">DirectionalWarp.glsl</span><span class="shader-chip">Doorway.glsl</span><span class="shader-chip">FilmBurn.glsl</span><span class="shader-chip">LensFlare.glsl</span><span class="shader-chip">PaperTear.glsl</span><span class="shader-chip">ParallaxPush.glsl</span><span class="shader-chip">SlashSplit.glsl</span><span class="shader-chip">TangentMotionBlur.glsl</span><span class="shader-chip">WhipPan.glsl</span><span class="shader-chip">WhipSpin.glsl</span></div>
+      </div>
+      <div class="repo-grid">
+        <article class="repo-card">
+          <div class="repo-head">
+            <div>
+              <span class="badge-fx">FX01</span>
+              <span class="badge-cat cat-fx">GLSL 转场着色器</span>
+              <span class="repo-lang">GLSL · NOASSERTION</span>
+            </div>
+            <span class="repo-stars">★ 2,321</span>
+          </div>
+          <h3 class="repo-title"><a href="https://github.com/gl-transitions/gl-transitions" target="_blank" rel="noopener noreferrer">GL Transitions（501 款开源 GPU 转场着色器库）</a></h3>
+          <div class="repo-slug">GitHub: <code>gl-transitions/gl-transitions</code> · 本地状态：<span class="status-ok">已下载 12 款核心电影着色器至 fx-library/shaders/</span></div>
+          <p class="repo-desc">行业最全开源 GLSL 视频转场标准库（实测 501 款着色器），可直接配合 Editly / ffmpeg-gl-transition / FFCreator 渲染电影级无缝转场。</p>
+          <div class="tags"><span class="tag tag-sm">WhipPan 甩镜</span><span class="tag tag-sm">WhipSpin 旋焦甩镜</span><span class="tag tag-sm">CrossZoom 变焦模糊</span><span class="tag tag-sm">FilmBurn 胶片灼烧</span><span class="tag tag-sm">LensFlare 镜头光晕</span><span class="tag tag-sm">PaperTear 撕纸</span><span class="tag tag-sm">SlashSplit 斜切分屏</span><span class="tag tag-sm">BokehDissolve 散景叠化</span></div>
+          <div class="repo-int"><b>接入方式：</b>已内置 12 款精选 .glsl 源码于 vlog-styles/fx-library/shaders/，可配合 FX07/FX08 或 cinematic_fx.py 调用。</div>
+          <div class="card-footer">
+            <a class="btn-mini" href="https://github.com/gl-transitions/gl-transitions" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">访问 GitHub 仓库 ↗</a>
+            <button class="btn-copy-single" data-cmd="使用 travel-vlog-editor，结合开源特效引擎 [FX01]（gl-transitions/gl-transitions）为我的本地素材强化转场与高级特效：[粘贴路径]" onclick="copyCmd(this)">复制调用 [FX01] 指令</button>
+          </div>
+        </article>
+        
+        <article class="repo-card">
+          <div class="repo-head">
+            <div>
+              <span class="badge-fx">FX02</span>
+              <span class="badge-cat cat-fx">剪映原生排轨引擎</span>
+              <span class="repo-lang">Python · Apache-2.0</span>
+            </div>
+            <span class="repo-stars">★ 5,386</span>
+          </div>
+          <h3 class="repo-title"><a href="https://github.com/GuanYixuan/pyJianYingDraft" target="_blank" rel="noopener noreferrer">pyJianYingDraft / VectCutAPI（剪映原生特效与转场接口）</a></h3>
+          <div class="repo-slug">GitHub: <code>GuanYixuan/pyJianYingDraft</code> · 本地状态：<span class="status-ok">本机已安装并接入 MCP（362 转场 / 912 画面特效 / 227 人物特效）</span></div>
+          <p class="repo-desc">直接向剪映专业版草稿写入原生转场、画面特效、人物描边与关键帧动画，零重编码保留大疆原生 4K 10-bit 画质。</p>
+          <div class="tags"><span class="tag tag-sm">362 种原生转场（横移模糊/复古漏光/撕纸拉屏/曝光摇镜/旋焦/胶片闪光）</span><span class="tag tag-sm">912 种画面特效（哈苏胶片/丁达尔光线/变焦推镜/复古DV）</span><span class="tag tag-sm">227 种人物特效（运动轨迹/流光描边）</span><span class="tag tag-sm">468 种滤镜 + 关键帧曲线</span></div>
+          <div class="repo-int"><b>接入方式：</b>travel-vlog-editor 通过 jianying MCP（add_video transition + add_effect + add_video_keyframe）原生直调。</div>
+          <div class="card-footer">
+            <a class="btn-mini" href="https://github.com/GuanYixuan/pyJianYingDraft" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">访问 GitHub 仓库 ↗</a>
+            <button class="btn-copy-single" data-cmd="使用 travel-vlog-editor，结合开源特效引擎 [FX02]（GuanYixuan/pyJianYingDraft）为我的本地素材强化转场与高级特效：[粘贴路径]" onclick="copyCmd(this)">复制调用 [FX02] 指令</button>
+          </div>
+        </article>
+        
+        <article class="repo-card">
+          <div class="repo-head">
+            <div>
+              <span class="badge-fx">FX03</span>
+              <span class="badge-cat cat-fx">底层音视频渲染</span>
+              <span class="repo-lang">C · NOASSERTION</span>
+            </div>
+            <span class="repo-stars">★ 70,549</span>
+          </div>
+          <h3 class="repo-title"><a href="https://github.com/FFmpeg/FFmpeg" target="_blank" rel="noopener noreferrer">FFmpeg xfade &amp; Filtergraph（本机 58 款高速转场引擎）</a></h3>
+          <div class="repo-slug">GitHub: <code>FFmpeg/FFmpeg</code> · 本地状态：<span class="status-ok">本机已安装 FFmpeg 9.0.2（58 款 xfade 实时可用）</span></div>
+          <p class="repo-desc">本地零依赖高速渲染自定义转场过渡桥段（如斜切光条、撕纸、胶片漏光、速度曲线甩镜），直接无缝接入剪映时间线。</p>
+          <div class="tags"><span class="tag tag-sm">58 种原生 xfade（smoothleft/zoomin/hblur/hlwind/diagtl/squeezeh）</span><span class="tag tag-sm">自定义 GLSL/数学表达式转场</span><span class="tag tag-sm">4K 高码率局部合成与速度曲线渲染</span></div>
+          <div class="repo-int"><b>接入方式：</b>已封装为 travel-vlog-editor/scripts/cinematic_fx.py，一条命令生成 4K 59.94fps 过渡桥段。</div>
+          <div class="card-footer">
+            <a class="btn-mini" href="https://github.com/FFmpeg/FFmpeg" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">访问 GitHub 仓库 ↗</a>
+            <button class="btn-copy-single" data-cmd="使用 travel-vlog-editor，结合开源特效引擎 [FX03]（FFmpeg/FFmpeg）为我的本地素材强化转场与高级特效：[粘贴路径]" onclick="copyCmd(this)">复制调用 [FX03] 指令</button>
+          </div>
+        </article>
+        
+        <article class="repo-card">
+          <div class="repo-head">
+            <div>
+              <span class="badge-fx">FX04</span>
+              <span class="badge-cat cat-fx">编程式 3D 动效</span>
+              <span class="repo-lang">TypeScript · NOASSERTION</span>
+            </div>
+            <span class="repo-stars">★ 81,611</span>
+          </div>
+          <h3 class="repo-title"><a href="https://github.com/remotion-dev/remotion" target="_blank" rel="noopener noreferrer">Remotion（React 编程式 3D 动效与年度总结引擎）</a></h3>
+          <div class="repo-slug">GitHub: <code>remotion-dev/remotion</code> · 本地状态：<span class="status-ok">按需 npx 调用（本机已安装 Node v22）</span></div>
+          <p class="repo-desc">最适合制作高阶年度总结片头、3D 悬浮画廊、月份时间轴与高级动态字体排版，彻底摆脱廉价模板感。</p>
+          <div class="tags"><span class="tag tag-sm">3D 漂浮记忆照片墙（复刻 YuZi / vivi 暗室环绕）</span><span class="tag tag-sm">Spring 物理弹性字幕与片头字卡</span><span class="tag tag-sm">数据驱动地图轨迹与时间轴动画</span><span class="tag tag-sm">4K 60fps 无损 MP4/ProRes 渲染</span></div>
+          <div class="repo-int"><b>接入方式：</b>npx create-video@latest 初始化模板项目，输出透明通道 MOV 或 4K MP4 叠加至剪映上层轨道。</div>
+          <div class="card-footer">
+            <a class="btn-mini" href="https://github.com/remotion-dev/remotion" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">访问 GitHub 仓库 ↗</a>
+            <button class="btn-copy-single" data-cmd="使用 travel-vlog-editor，结合开源特效引擎 [FX04]（remotion-dev/remotion）为我的本地素材强化转场与高级特效：[粘贴路径]" onclick="copyCmd(this)">复制调用 [FX04] 指令</button>
+          </div>
+        </article>
+        
+        <article class="repo-card">
+          <div class="repo-head">
+            <div>
+              <span class="badge-fx">FX05</span>
+              <span class="badge-cat cat-fx">GLSL 批量混剪</span>
+              <span class="repo-lang">TypeScript · MIT</span>
+            </div>
+            <span class="repo-stars">★ 5,692</span>
+          </div>
+          <h3 class="repo-title"><a href="https://github.com/mifi/editly" target="_blank" rel="noopener noreferrer">Editly（声明式 JSON + GLSL 自动化混剪引擎）</a></h3>
+          <div class="repo-slug">GitHub: <code>mifi/editly</code> · 本地状态：<span class="status-ok">Node CLI 可一键安装</span></div>
+          <p class="repo-desc">用一份 JSON 清单批量把多个片段用 GLSL 高级转场（DirectionalWarp / CrossZoom / Dreamy）自动串联渲染。</p>
+          <div class="tags"><span class="tag tag-sm">原生直跑 gl-transitions 全部 GLSL 转场</span><span class="tag tag-sm">支持音频闪避（Audio Ducking）与踩点</span><span class="tag tag-sm">Ken Burns 缓动运镜与动态字幕覆盖</span></div>
+          <div class="repo-int"><b>接入方式：</b>npm i -g editly 后可直接读取 gl-transitions 着色器生成过渡成片。</div>
+          <div class="card-footer">
+            <a class="btn-mini" href="https://github.com/mifi/editly" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">访问 GitHub 仓库 ↗</a>
+            <button class="btn-copy-single" data-cmd="使用 travel-vlog-editor，结合开源特效引擎 [FX05]（mifi/editly）为我的本地素材强化转场与高级特效：[粘贴路径]" onclick="copyCmd(this)">复制调用 [FX05] 指令</button>
+          </div>
+        </article>
+        
+        <article class="repo-card">
+          <div class="repo-head">
+            <div>
+              <span class="badge-fx">FX06</span>
+              <span class="badge-cat cat-fx">OpenGL 特效合成</span>
+              <span class="repo-lang">JavaScript · MIT</span>
+            </div>
+            <span class="repo-stars">★ 3,160</span>
+          </div>
+          <h3 class="repo-title"><a href="https://github.com/tnfe/FFCreator" target="_blank" rel="noopener noreferrer">FFCreator（腾讯开源 OpenGL 高速特效合成引擎）</a></h3>
+          <div class="repo-slug">GitHub: <code>tnfe/FFCreator</code> · 本地状态：<span class="status-ok">Node.js 可选接入</span></div>
+          <p class="repo-desc">适合快速生成带光斑粒子、3D 翻页卡片、多图动效拼贴的短视频过渡段或片头。</p>
+          <div class="tags"><span class="tag tag-sm">内置数十款 GLSL 炫酷转场（WaterWave/Magnifier/GridFlip/Lens）</span><span class="tag tag-sm">粒子光斑/雪花/胶片氛围层</span><span class="tag tag-sm">高帧率轻量渲染</span></div>
+          <div class="repo-int"><b>接入方式：</b>通过 Node.js 脚本编排场景与转场，输出透明/4K 视频供剪映调用。</div>
+          <div class="card-footer">
+            <a class="btn-mini" href="https://github.com/tnfe/FFCreator" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">访问 GitHub 仓库 ↗</a>
+            <button class="btn-copy-single" data-cmd="使用 travel-vlog-editor，结合开源特效引擎 [FX06]（tnfe/FFCreator）为我的本地素材强化转场与高级特效：[粘贴路径]" onclick="copyCmd(this)">复制调用 [FX06] 指令</button>
+          </div>
+        </article>
+        
+        <article class="repo-card">
+          <div class="repo-head">
+            <div>
+              <span class="badge-fx">FX07</span>
+              <span class="badge-cat cat-fx">矢量动效与地图</span>
+              <span class="repo-lang">TypeScript · MIT</span>
+            </div>
+            <span class="repo-stars">★ 21,670</span>
+          </div>
+          <h3 class="repo-title"><a href="https://github.com/motion-canvas/motion-canvas" target="_blank" rel="noopener noreferrer">Motion Canvas（代码驱动电影级动态图形引擎）</a></h3>
+          <div class="repo-slug">GitHub: <code>motion-canvas/motion-canvas</code> · 本地状态：<span class="status-ok">Node.js 可选接入</span></div>
+          <p class="repo-desc">制作极简高级的旅行航线地图、章节字卡、几何遮罩擦除与动态信息图表。</p>
+          <div class="tags"><span class="tag tag-sm">精准贝塞尔速度曲线</span><span class="tag tag-sm">手绘虚线抠像描边与斜切光条动画</span><span class="tag tag-sm">旅行路线动画地图（复刻稀饭探险三分屏）</span></div>
+          <div class="repo-int"><b>接入方式：</b>npm init @motion-canvas@latest 渲染序列帧/MP4 叠入剪映。</div>
+          <div class="card-footer">
+            <a class="btn-mini" href="https://github.com/motion-canvas/motion-canvas" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">访问 GitHub 仓库 ↗</a>
+            <button class="btn-copy-single" data-cmd="使用 travel-vlog-editor，结合开源特效引擎 [FX07]（motion-canvas/motion-canvas）为我的本地素材强化转场与高级特效：[粘贴路径]" onclick="copyCmd(this)">复制调用 [FX07] 指令</button>
+          </div>
+        </article>
+        
+        <article class="repo-card">
+          <div class="repo-head">
+            <div>
+              <span class="badge-fx">FX08</span>
+              <span class="badge-cat cat-fx">FFmpeg GLSL 插件</span>
+              <span class="repo-lang">JavaScript · Custom</span>
+            </div>
+            <span class="repo-stars">★ 997</span>
+          </div>
+          <h3 class="repo-title"><a href="https://github.com/transitive-bullshit/ffmpeg-concat" target="_blank" rel="noopener noreferrer">ffmpeg-gl-transition &amp; ffmpeg-concat（FFmpeg GLSL 桥接器）</a></h3>
+          <div class="repo-slug">GitHub: <code>transitive-bullshit/ffmpeg-concat</code> · 本地状态：<span class="status-ok">开源参考与 Shader 桥接方案</span></div>
+          <p class="repo-desc">在纯命令行工作流中把两个本地视频无缝套用 gl-transitions 着色器合并。</p>
+          <div class="tags"><span class="tag tag-sm">将任意 GLSL Shader 直接嵌入 FFmpeg 拼接流</span><span class="tag tag-sm">支持自定义转场时长与参数调节</span><span class="tag tag-sm">跨平台自动化命令行调用</span></div>
+          <div class="repo-int"><b>接入方式：</b>配合 FX01 着色器源码库，适用于全自动批处理转场渲染。</div>
+          <div class="card-footer">
+            <a class="btn-mini" href="https://github.com/transitive-bullshit/ffmpeg-concat" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">访问 GitHub 仓库 ↗</a>
+            <button class="btn-copy-single" data-cmd="使用 travel-vlog-editor，结合开源特效引擎 [FX08]（transitive-bullshit/ffmpeg-concat）为我的本地素材强化转场与高级特效：[粘贴路径]" onclick="copyCmd(this)">复制调用 [FX08] 指令</button>
+          </div>
+        </article>
+        
+        <article class="repo-card">
+          <div class="repo-head">
+            <div>
+              <span class="badge-fx">FX09</span>
+              <span class="badge-cat cat-fx">AE 模板渲染</span>
+              <span class="repo-lang">C++ · NOASSERTION</span>
+            </div>
+            <span class="repo-stars">★ 5,844</span>
+          </div>
+          <h3 class="repo-title"><a href="https://github.com/Tencent/libpag" target="_blank" rel="noopener noreferrer">Tencent libpag（AE 动效模板实时渲染引擎）</a></h3>
+          <div class="repo-slug">GitHub: <code>Tencent/libpag</code> · 本地状态：<span class="status-ok">开源参考引擎</span></div>
+          <p class="repo-desc">把设计师在 AE 中做好的高级年度总结/3D 记忆画廊模板转化为可程序化替换素材的动态组件。</p>
+          <div class="tags"><span class="tag tag-sm">直接渲染 After Effects 导出的 .pag 高级特效</span><span class="tag tag-sm">支持动态替换照片/视频占位符</span><span class="tag tag-sm">3D 空间推门/翻书/光效零失真</span></div>
+          <div class="repo-int"><b>接入方式：</b>导出 AE 模板为 .pag 后由 PAGExporter / Python 绑定批量替换旅行素材。</div>
+          <div class="card-footer">
+            <a class="btn-mini" href="https://github.com/Tencent/libpag" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">访问 GitHub 仓库 ↗</a>
+            <button class="btn-copy-single" data-cmd="使用 travel-vlog-editor，结合开源特效引擎 [FX09]（Tencent/libpag）为我的本地素材强化转场与高级特效：[粘贴路径]" onclick="copyCmd(this)">复制调用 [FX09] 指令</button>
+          </div>
+        </article>
+        
+        <article class="repo-card">
+          <div class="repo-head">
+            <div>
+              <span class="badge-fx">FX10</span>
+              <span class="badge-cat cat-fx">Python 动效编程</span>
+              <span class="repo-lang">Python · MIT</span>
+            </div>
+            <span class="repo-stars">★ 15,432</span>
+          </div>
+          <h3 class="repo-title"><a href="https://github.com/Zulko/moviepy" target="_blank" rel="noopener noreferrer">MoviePy &amp; Manim（Python 合成与数学动效引擎）</a></h3>
+          <div class="repo-slug">GitHub: <code>Zulko/moviepy</code> · 本地状态：<span class="status-ok">Python 生态可直接 pip 安装</span></div>
+          <p class="repo-desc">适合在 Python 流水线中快速生成自定义文字入场、时间轴刻度、多屏动态布局与遮罩动画。</p>
+          <div class="tags"><span class="tag tag-sm">纯 Python 自定义遮罩擦除与复合轨道</span><span class="tag tag-sm">配合 Manim 生成丝滑几何线条/坐标轴/时间刻度动画</span><span class="tag tag-sm">与现有 Python 剪辑脚本零缝集成</span></div>
+          <div class="repo-int"><b>接入方式：</b>pip install moviepy / manim，直接接入 travel-vlog-editor 脚本。</div>
+          <div class="card-footer">
+            <a class="btn-mini" href="https://github.com/Zulko/moviepy" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">访问 GitHub 仓库 ↗</a>
+            <button class="btn-copy-single" data-cmd="使用 travel-vlog-editor，结合开源特效引擎 [FX10]（Zulko/moviepy）为我的本地素材强化转场与高级特效：[粘贴路径]" onclick="copyCmd(this)">复制调用 [FX10] 指令</button>
+          </div>
+        </article>
+        </div>
+    </section>
+  </div>
 </div>
 
 <div class="lightbox" id="lightbox" onclick="closeLightbox()">
@@ -1327,11 +1644,7 @@
       navigator.clipboard.writeText(text).then(() => showToast('已复制指令到剪贴板！'));
     } else {
       const ta = document.createElement('textarea');
-      ta.value = text;
-      document.body.appendChild(ta);
-      ta.select();
-      document.execCommand('copy');
-      document.body.removeChild(ta);
+      ta.value = text; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta);
       showToast('已复制指令到剪贴板！');
     }
   }
@@ -1340,30 +1653,38 @@
   function pickDim(selectId, code) {
     const el = document.getElementById(selectId);
     if (el) {
-      el.value = code;
-      updateMixPreview();
+      el.value = code; updateMixPreview();
       const labelMap = { selRhythm: '节奏与叙事', selTrans: '转场与运镜', selSub: '字幕与包装', selAudio: '音频与调色' };
       showToast(`已将 [${code}] 填入「${labelMap[selectId]}」`);
     }
   }
+  function pickTransFromFx(code) {
+    pickDim('selTrans', code);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
   function showToast(msg) {
     const t = document.getElementById('toast');
-    t.textContent = msg;
-    t.classList.add('show');
-    setTimeout(() => t.classList.remove('show'), 2000);
+    t.textContent = msg; t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 2200);
   }
-  function switchTab(name, btn) {
-    document.querySelectorAll('.tab-panel').forEach(el => el.classList.remove('active'));
-    document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
-    document.getElementById('tab-' + name).classList.add('active');
+  function switchPillar(name, btn) {
+    document.querySelectorAll('.pillar-panel').forEach(el => el.classList.remove('active'));
+    document.querySelectorAll('.pillar-btn').forEach(el => el.classList.remove('active'));
+    document.getElementById('pillar-' + name).classList.add('active');
+    btn.classList.add('active');
+  }
+  function switchSubTab(pillar, tabName, btn) {
+    const scope = document.getElementById('pillar-' + pillar);
+    scope.querySelectorAll('.tab-panel').forEach(el => el.classList.remove('active'));
+    scope.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+    document.getElementById('tab-' + tabName).classList.add('active');
     btn.classList.add('active');
   }
   function filterCategory(cat, btn) {
     document.querySelectorAll('.cat-pill').forEach(el => el.classList.remove('active'));
     btn.classList.add('active');
-    document.querySelectorAll('[data-category]').forEach(card => {
-      const match = (cat === 'ALL' || card.getAttribute('data-category') === cat);
-      card.style.display = match ? '' : 'none';
+    document.querySelectorAll('#pillar-video [data-category]').forEach(card => {
+      card.style.display = (cat === 'ALL' || card.getAttribute('data-category') === cat) ? '' : 'none';
     });
   }
   function openLightbox(src, cap) {
@@ -1371,9 +1692,7 @@
     document.getElementById('lbCap').textContent = cap;
     document.getElementById('lightbox').classList.add('open');
   }
-  function closeLightbox() {
-    document.getElementById('lightbox').classList.remove('open');
-  }
+  function closeLightbox() { document.getElementById('lightbox').classList.remove('open'); }
   updateMixPreview();
 </script>
 </body>
