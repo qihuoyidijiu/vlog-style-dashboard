@@ -1,12 +1,17 @@
 {
-  "built_at": "2026-12-26T14:35:58.531865",
-  "preset_count": 1,
-  "record_count": 9,
+  "built_at": "2026-12-26T16:58:25.647386",
+  "preset_count": 2,
+  "record_count": 19,
   "presets": [
     {
       "id": "S01",
       "name": "默认旅行纯景多屏蒙太奇 (v1.3)",
       "version": "v1.3"
+    },
+    {
+      "id": "S02",
+      "name": "年度总结高燃回忆混剪 (v1.0)",
+      "version": "v1.0"
     }
   ]
 }

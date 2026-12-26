@@ -89,6 +89,30 @@
   .tab-btn.active {
     background: rgba(56,189,248,0.16); color: #e0f2fe; border-color: var(--accent);
   }
+  .cat-bar {
+    display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; align-items: center;
+  }
+  .cat-bar-label { font-size: 12.5px; color: var(--muted); font-weight: 600; margin-right: 4px; }
+  .cat-pill {
+    background: var(--surface); color: var(--muted); border: 1px solid var(--border);
+    padding: 6px 14px; border-radius: 999px; cursor: pointer; font-size: 13px; font-weight: 600;
+    transition: all .15s;
+  }
+  .cat-pill.active {
+    background: linear-gradient(90deg, rgba(245,158,11,0.22), rgba(236,72,153,0.22));
+    color: #fef3c7; border-color: #f59e0b;
+  }
+  .badge-cat {
+    display: inline-block; font-size: 12px; font-weight: 700; padding: 3px 9px;
+    border-radius: 6px; margin-right: 6px;
+  }
+  .cat-vlog { background: rgba(56,189,248,0.16); color: #7dd3fc; border: 1px solid rgba(56,189,248,0.35); }
+  .cat-annual { background: rgba(245,158,11,0.2); color: #fcd34d; border: 1px solid rgba(245,158,11,0.45); }
+  .deep-notes {
+    background: rgba(255,255,255,0.03); border: 1px solid var(--border); border-radius: 8px;
+    padding: 8px 10px; font-size: 12px; color: #cbd5e1; display: flex; flex-direction: column; gap: 4px;
+  }
+  .deep-notes b { color: #fcd34d; }
   .tab-panel { display: none; }
   .tab-panel.active { display: block; }
 
@@ -232,7 +256,7 @@
     <div>
       <h1>旅行 Vlog 风格库与四维混搭看板</h1>
       <div class="header-stats">
-        精选风格预设：<b>1</b> 套 ｜ 拉片原料库：<b>9</b> 条 ｜ 最近编译：<b>2026-12-26 14:35</b>
+        精选风格预设：<b>2</b> 套 ｜ 拉片原料库：<b>19</b> 条 ｜ 最近编译：<b>2026-12-26 16:58</b>
       </div>
     </div>
   </header>
@@ -247,69 +271,121 @@
       <div class="mixer-field">
         <label for="selRhythm">节奏与叙事</label>
         <select id="selRhythm" onchange="updateMixPreview()"><optgroup label="精选风格预设（S 系列）">
-<option value="S01">S01 · 默认旅行纯景多屏蒙太奇 (v1.3)</option>
+<option value="S01">[旅行Vlog] S01 · 默认旅行纯景多屏蒙太奇 (v1.3)</option>
+<option value="S02">[年度总结] S02 · 年度总结高燃回忆混剪 (v1.0)</option>
 </optgroup>
-<optgroup label="拉片原料库模板（R 系列 · 可分段混搭）">
-<option value="R01">R01 · 赖导AboutLai · 自驾1400公里去云南最南边境县城，</option>
-<option value="R02">R02 · Linksphotograph · 我买下了北极的船票，踏上了前往世界尽</option>
-<option value="R03">R03 · 小费费费费费费 · vlog23# 一个人的日本之旅｜大</option>
-<option value="R04">R04 · 进局子 · 一个人在关西玩8天是一种什么体验.e</option>
-<option value="R05">R05 · 稀饭探险online · 从北京坐12天火车到俄罗斯摩尔曼斯克</option>
-<option value="R06">R06 · Amisusu · 北京Vlog｜反复爱上这里的原因找到</option>
-<option value="R07">R07 · 赖导AboutLai · 去新疆阿勒泰，来一次漫无目的的旅行</option>
-<option value="R08">R08 · Linksphotograph · Vlog｜在北海道做了一场不愿醒来的</option>
-<option value="R09">R09 · 绪圆 · 那里的天气好不好 #东京塔 #晴天 </option>
+<optgroup label="旅行Vlog 原料库（R 系列）">
+<option value="R01">R01 · 赖导AboutLai · 自驾1400公里去云南最南边境县</option>
+<option value="R02">R02 · Linksphotograph · 我买下了北极的船票，踏上了前往世</option>
+<option value="R03">R03 · 小费费费费费费 · vlog23# 一个人的日本之旅</option>
+<option value="R04">R04 · 进局子 · 一个人在关西玩8天是一种什么体验</option>
+<option value="R05">R05 · 稀饭探险online · 从北京坐12天火车到俄罗斯摩尔曼</option>
+<option value="R06">R06 · Amisusu · 北京Vlog｜反复爱上这里的原因</option>
+<option value="R07">R07 · 赖导AboutLai · 去新疆阿勒泰，来一次漫无目的的旅</option>
+<option value="R08">R08 · Linksphotograph · Vlog｜在北海道做了一场不愿醒</option>
+<option value="R09">R09 · 绪圆 · 那里的天气好不好 #东京塔 #晴</option>
+</optgroup>
+<optgroup label="年度总结 原料库（R 系列）">
+<option value="R10">R10 · bo.throughmylens · 2025throughmylen</option>
+<option value="R11">R11 · GCG · 我的2026 GAP的一年 在2</option>
+<option value="R12">R12 · 一坨二爷 · 2026Wrapped memo</option>
+<option value="R13">R13 · YuZi · 这一年，快到要一帧一帧的怀念 #</option>
+<option value="R14">R14 · 阿燚不是焱 · “脚下走过的每一步，便是我的旅途</option>
+<option value="R15">R15 · 小姜/ · 每天都是不一样的 #2026旅途</option>
+<option value="R16">R16 · LINLIN · 用Odd的方式回顾我的2026 </option>
+<option value="R17">R17 · 阿文_ · “每次旅行完就像做了一场梦 看着</option>
+<option value="R18">R18 · 十五小丙 · 2026小小回顾 #阿勒泰 #埃</option>
+<option value="R19">R19 · vivi · 18秒，让我的2026具象化了 </option>
 </optgroup></select>
       </div>
       <div class="mixer-field">
         <label for="selTrans">转场与运镜</label>
         <select id="selTrans" onchange="updateMixPreview()"><optgroup label="精选风格预设（S 系列）">
-<option value="S01">S01 · 默认旅行纯景多屏蒙太奇 (v1.3)</option>
+<option value="S01">[旅行Vlog] S01 · 默认旅行纯景多屏蒙太奇 (v1.3)</option>
+<option value="S02">[年度总结] S02 · 年度总结高燃回忆混剪 (v1.0)</option>
 </optgroup>
-<optgroup label="拉片原料库模板（R 系列 · 可分段混搭）">
-<option value="R01">R01 · 赖导AboutLai · 自驾1400公里去云南最南边境县城，</option>
-<option value="R02">R02 · Linksphotograph · 我买下了北极的船票，踏上了前往世界尽</option>
-<option value="R03">R03 · 小费费费费费费 · vlog23# 一个人的日本之旅｜大</option>
-<option value="R04">R04 · 进局子 · 一个人在关西玩8天是一种什么体验.e</option>
-<option value="R05">R05 · 稀饭探险online · 从北京坐12天火车到俄罗斯摩尔曼斯克</option>
-<option value="R06">R06 · Amisusu · 北京Vlog｜反复爱上这里的原因找到</option>
-<option value="R07">R07 · 赖导AboutLai · 去新疆阿勒泰，来一次漫无目的的旅行</option>
-<option value="R08">R08 · Linksphotograph · Vlog｜在北海道做了一场不愿醒来的</option>
-<option value="R09">R09 · 绪圆 · 那里的天气好不好 #东京塔 #晴天 </option>
+<optgroup label="旅行Vlog 原料库（R 系列）">
+<option value="R01">R01 · 赖导AboutLai · 自驾1400公里去云南最南边境县</option>
+<option value="R02">R02 · Linksphotograph · 我买下了北极的船票，踏上了前往世</option>
+<option value="R03">R03 · 小费费费费费费 · vlog23# 一个人的日本之旅</option>
+<option value="R04">R04 · 进局子 · 一个人在关西玩8天是一种什么体验</option>
+<option value="R05">R05 · 稀饭探险online · 从北京坐12天火车到俄罗斯摩尔曼</option>
+<option value="R06">R06 · Amisusu · 北京Vlog｜反复爱上这里的原因</option>
+<option value="R07">R07 · 赖导AboutLai · 去新疆阿勒泰，来一次漫无目的的旅</option>
+<option value="R08">R08 · Linksphotograph · Vlog｜在北海道做了一场不愿醒</option>
+<option value="R09">R09 · 绪圆 · 那里的天气好不好 #东京塔 #晴</option>
+</optgroup>
+<optgroup label="年度总结 原料库（R 系列）">
+<option value="R10">R10 · bo.throughmylens · 2025throughmylen</option>
+<option value="R11">R11 · GCG · 我的2026 GAP的一年 在2</option>
+<option value="R12">R12 · 一坨二爷 · 2026Wrapped memo</option>
+<option value="R13">R13 · YuZi · 这一年，快到要一帧一帧的怀念 #</option>
+<option value="R14">R14 · 阿燚不是焱 · “脚下走过的每一步，便是我的旅途</option>
+<option value="R15">R15 · 小姜/ · 每天都是不一样的 #2026旅途</option>
+<option value="R16">R16 · LINLIN · 用Odd的方式回顾我的2026 </option>
+<option value="R17">R17 · 阿文_ · “每次旅行完就像做了一场梦 看着</option>
+<option value="R18">R18 · 十五小丙 · 2026小小回顾 #阿勒泰 #埃</option>
+<option value="R19">R19 · vivi · 18秒，让我的2026具象化了 </option>
 </optgroup></select>
       </div>
       <div class="mixer-field">
         <label for="selSub">字幕与包装</label>
         <select id="selSub" onchange="updateMixPreview()"><optgroup label="精选风格预设（S 系列）">
-<option value="S01">S01 · 默认旅行纯景多屏蒙太奇 (v1.3)</option>
+<option value="S01">[旅行Vlog] S01 · 默认旅行纯景多屏蒙太奇 (v1.3)</option>
+<option value="S02">[年度总结] S02 · 年度总结高燃回忆混剪 (v1.0)</option>
 </optgroup>
-<optgroup label="拉片原料库模板（R 系列 · 可分段混搭）">
-<option value="R01">R01 · 赖导AboutLai · 自驾1400公里去云南最南边境县城，</option>
-<option value="R02">R02 · Linksphotograph · 我买下了北极的船票，踏上了前往世界尽</option>
-<option value="R03">R03 · 小费费费费费费 · vlog23# 一个人的日本之旅｜大</option>
-<option value="R04">R04 · 进局子 · 一个人在关西玩8天是一种什么体验.e</option>
-<option value="R05">R05 · 稀饭探险online · 从北京坐12天火车到俄罗斯摩尔曼斯克</option>
-<option value="R06">R06 · Amisusu · 北京Vlog｜反复爱上这里的原因找到</option>
-<option value="R07">R07 · 赖导AboutLai · 去新疆阿勒泰，来一次漫无目的的旅行</option>
-<option value="R08">R08 · Linksphotograph · Vlog｜在北海道做了一场不愿醒来的</option>
-<option value="R09">R09 · 绪圆 · 那里的天气好不好 #东京塔 #晴天 </option>
+<optgroup label="旅行Vlog 原料库（R 系列）">
+<option value="R01">R01 · 赖导AboutLai · 自驾1400公里去云南最南边境县</option>
+<option value="R02">R02 · Linksphotograph · 我买下了北极的船票，踏上了前往世</option>
+<option value="R03">R03 · 小费费费费费费 · vlog23# 一个人的日本之旅</option>
+<option value="R04">R04 · 进局子 · 一个人在关西玩8天是一种什么体验</option>
+<option value="R05">R05 · 稀饭探险online · 从北京坐12天火车到俄罗斯摩尔曼</option>
+<option value="R06">R06 · Amisusu · 北京Vlog｜反复爱上这里的原因</option>
+<option value="R07">R07 · 赖导AboutLai · 去新疆阿勒泰，来一次漫无目的的旅</option>
+<option value="R08">R08 · Linksphotograph · Vlog｜在北海道做了一场不愿醒</option>
+<option value="R09">R09 · 绪圆 · 那里的天气好不好 #东京塔 #晴</option>
+</optgroup>
+<optgroup label="年度总结 原料库（R 系列）">
+<option value="R10">R10 · bo.throughmylens · 2025throughmylen</option>
+<option value="R11">R11 · GCG · 我的2026 GAP的一年 在2</option>
+<option value="R12">R12 · 一坨二爷 · 2026Wrapped memo</option>
+<option value="R13">R13 · YuZi · 这一年，快到要一帧一帧的怀念 #</option>
+<option value="R14">R14 · 阿燚不是焱 · “脚下走过的每一步，便是我的旅途</option>
+<option value="R15">R15 · 小姜/ · 每天都是不一样的 #2026旅途</option>
+<option value="R16">R16 · LINLIN · 用Odd的方式回顾我的2026 </option>
+<option value="R17">R17 · 阿文_ · “每次旅行完就像做了一场梦 看着</option>
+<option value="R18">R18 · 十五小丙 · 2026小小回顾 #阿勒泰 #埃</option>
+<option value="R19">R19 · vivi · 18秒，让我的2026具象化了 </option>
 </optgroup></select>
       </div>
       <div class="mixer-field">
         <label for="selAudio">音频与调色</label>
         <select id="selAudio" onchange="updateMixPreview()"><optgroup label="精选风格预设（S 系列）">
-<option value="S01">S01 · 默认旅行纯景多屏蒙太奇 (v1.3)</option>
+<option value="S01">[旅行Vlog] S01 · 默认旅行纯景多屏蒙太奇 (v1.3)</option>
+<option value="S02">[年度总结] S02 · 年度总结高燃回忆混剪 (v1.0)</option>
 </optgroup>
-<optgroup label="拉片原料库模板（R 系列 · 可分段混搭）">
-<option value="R01">R01 · 赖导AboutLai · 自驾1400公里去云南最南边境县城，</option>
-<option value="R02">R02 · Linksphotograph · 我买下了北极的船票，踏上了前往世界尽</option>
-<option value="R03">R03 · 小费费费费费费 · vlog23# 一个人的日本之旅｜大</option>
-<option value="R04">R04 · 进局子 · 一个人在关西玩8天是一种什么体验.e</option>
-<option value="R05">R05 · 稀饭探险online · 从北京坐12天火车到俄罗斯摩尔曼斯克</option>
-<option value="R06">R06 · Amisusu · 北京Vlog｜反复爱上这里的原因找到</option>
-<option value="R07">R07 · 赖导AboutLai · 去新疆阿勒泰，来一次漫无目的的旅行</option>
-<option value="R08">R08 · Linksphotograph · Vlog｜在北海道做了一场不愿醒来的</option>
-<option value="R09">R09 · 绪圆 · 那里的天气好不好 #东京塔 #晴天 </option>
+<optgroup label="旅行Vlog 原料库（R 系列）">
+<option value="R01">R01 · 赖导AboutLai · 自驾1400公里去云南最南边境县</option>
+<option value="R02">R02 · Linksphotograph · 我买下了北极的船票，踏上了前往世</option>
+<option value="R03">R03 · 小费费费费费费 · vlog23# 一个人的日本之旅</option>
+<option value="R04">R04 · 进局子 · 一个人在关西玩8天是一种什么体验</option>
+<option value="R05">R05 · 稀饭探险online · 从北京坐12天火车到俄罗斯摩尔曼</option>
+<option value="R06">R06 · Amisusu · 北京Vlog｜反复爱上这里的原因</option>
+<option value="R07">R07 · 赖导AboutLai · 去新疆阿勒泰，来一次漫无目的的旅</option>
+<option value="R08">R08 · Linksphotograph · Vlog｜在北海道做了一场不愿醒</option>
+<option value="R09">R09 · 绪圆 · 那里的天气好不好 #东京塔 #晴</option>
+</optgroup>
+<optgroup label="年度总结 原料库（R 系列）">
+<option value="R10">R10 · bo.throughmylens · 2025throughmylen</option>
+<option value="R11">R11 · GCG · 我的2026 GAP的一年 在2</option>
+<option value="R12">R12 · 一坨二爷 · 2026Wrapped memo</option>
+<option value="R13">R13 · YuZi · 这一年，快到要一帧一帧的怀念 #</option>
+<option value="R14">R14 · 阿燚不是焱 · “脚下走过的每一步，便是我的旅途</option>
+<option value="R15">R15 · 小姜/ · 每天都是不一样的 #2026旅途</option>
+<option value="R16">R16 · LINLIN · 用Odd的方式回顾我的2026 </option>
+<option value="R17">R17 · 阿文_ · “每次旅行完就像做了一场梦 看着</option>
+<option value="R18">R18 · 十五小丙 · 2026小小回顾 #阿勒泰 #埃</option>
+<option value="R19">R19 · vivi · 18秒，让我的2026具象化了 </option>
 </optgroup></select>
       </div>
       <div class="mixer-field">
@@ -318,19 +394,28 @@
     </div>
   </section>
 
+  <!-- 分类筛选栏（旅行Vlog / 年度总结） -->
+  <div class="cat-bar">
+    <span class="cat-bar-label">内容分类：</span>
+    <button class="cat-pill active" data-cat="ALL" onclick="filterCategory('ALL', this)">全部分类</button>
+<button class="cat-pill" data-cat="旅行Vlog" onclick="filterCategory('旅行Vlog', this)">旅行Vlog（1 预设 / 9 原料）</button>
+<button class="cat-pill" data-cat="年度总结" onclick="filterCategory('年度总结', this)">年度总结（1 预设 / 10 原料）</button>
+  </div>
+
   <!-- 双视图切换 -->
   <nav class="tabs">
-    <button class="tab-btn active" onclick="switchTab('presets', this)">【精选风格预设】（1）</button>
-    <button class="tab-btn" onclick="switchTab('records', this)">【拉片原料库】（9）</button>
+    <button class="tab-btn active" onclick="switchTab('presets', this)">【精选风格预设】（2）</button>
+    <button class="tab-btn" onclick="switchTab('records', this)">【拉片原料库】（19）</button>
   </nav>
 
   <section id="tab-presets" class="tab-panel active">
     <div class="preset-list">
       
-        <article class="preset-card">
+        <article class="preset-card" data-category="旅行Vlog">
           <div class="card-head">
             <div>
               <span class="badge-id">S01</span>
+              <span class="badge-cat cat-vlog">旅行Vlog</span>
               <span class="badge-ver">v1.3</span>
               <h2 class="card-title">默认旅行纯景多屏蒙太奇 (v1.3)</h2>
             </div>
@@ -368,18 +453,60 @@
           </div>
         </article>
         
+        <article class="preset-card" data-category="年度总结">
+          <div class="card-head">
+            <div>
+              <span class="badge-id">S02</span>
+              <span class="badge-cat cat-annual">年度总结</span>
+              <span class="badge-ver">v1.0</span>
+              <h2 class="card-title">年度总结高燃回忆混剪 (v1.0)</h2>
+            </div>
+            <div class="tags"><span class="tag">年度总结</span><span class="tag">情绪蓄力爆发</span><span class="tag">3D记忆环绕</span><span class="tag">无限缩放</span><span class="tag">独白旁白</span></div>
+          </div>
+          <div class="card-cover" onclick="openLightbox('assets/thumbnails/S02_cover.jpg', 'S02 · 年度总结高燃回忆混剪 (v1.0)')"><img src="assets/thumbnails/S02_cover.jpg" alt="S02" loading="lazy" /><span class="zoom-hint">点击放大关键帧</span></div>
+          <p class="card-summary">专为年度总结/年终回顾提炼的高情绪密度范式：融合「蓄力→Drop爆发」叙事结构、4大高频分镜特效（暗室3D环绕/无限缩放/月份时间轴/推门画廊）、经典中英独白旁白与强卡点BGM。</p>
+          <div class="card-sources">融合来源：抖音「年度总结」收藏夹 10 条精选视频（bo.throughmylens / YuZi / 阿燚不是焱 / 小姜 / LINLIN / 阿文_ / vivi 等）</div>
+          <div class="dim-grid">
+              <div class="dim-box">
+                <div class="dim-title">节奏与叙事</div>
+                <ul><li><strong>成片时长</strong>：短视频高完播黄金区间 <strong><code>15 ~ 30 秒</code></strong>（照片墙无限缩放长版可延展至 <code>45 秒</code>）。</li><li><strong>开场 3 秒钩子（三选一）</strong>：</li><li><strong>暗室记忆蓄力开场</strong>（参考 <code>R13 YuZi</code> / <code>R19 vivi</code>）：前 <code>0 ~ 6s</code> 固定机位面对发光电脑屏幕，四周 3D 悬浮全年记忆卡片 + 居中字卡 <code>2026 THANK YOU</code>，零硬切蓄力；</li></ul>
+              </div>
+            
+              <div class="dim-box">
+                <div class="dim-title">转场与运镜</div>
+                <ul><li><strong>核心分镜特效与呈现方式（4 大可复用模板）</strong>：</li><li><strong>转场特效规范</strong>：</li><li>爆发段以 <strong>纯节拍硬切（85%+）</strong> 为主；</li></ul>
+              </div>
+            
+              <div class="dim-box">
+                <div class="dim-title">字幕与包装</div>
+                <ul><li><strong>旁白与双语字幕规范</strong>：</li><li><strong>独白燃剪流（AHUA / 电影台词风）</strong>：底部居中 <strong>中英双语细体字幕</strong>（中上英下，白色或淡黄英文字，无花哨描边），每屏 ≤ 12 字；</li><li><strong>经典实测旁白范本（可直接复刻）</strong>：</li></ul>
+              </div>
+            
+              <div class="dim-box">
+                <div class="dim-title">音频与调色</div>
+                <ul><li><strong>BGM 选曲与结构（年度总结灵魂）</strong>：</li><li><strong>强鼓点电音 Drop（适合独白燃剪）</strong>：前 15 秒人声独白 + 铜管/鼓点铺垫，独白尾字落地瞬间 <strong>Drop 爆发</strong>，人声欢呼/海浪等原声短促穿插制造临场感；</li><li><strong>史诗交响弦乐渐强（适合 3D 记忆环绕）</strong>：前 6 秒弦乐低吟蓄力，第 6 秒弦乐高潮炸开同步切入 0.2s 快闪；</li></ul>
+              </div>
+            </div>
+          <div class="card-footer">
+            <span class="meta-date">更新于 2026-12-26</span>
+            <button class="btn-copy-single" data-cmd="使用 travel-vlog-editor，套用风格 [S02] 剪辑我的本地素材：[粘贴路径]" onclick="copyCmd(this)">
+              一键复制单风格指令
+            </button>
+          </div>
+        </article>
+        
     </div>
   </section>
 
   <section id="tab-records" class="tab-panel">
     <div class="record-grid">
       
-        <article class="record-card">
+        <article class="record-card" data-category="旅行Vlog">
           <div class="rec-thumb" onclick="openLightbox('assets/thumbnails/BV15yXGBxE9U.jpg', 'R01 · 自驾1400公里去云南最南边境县城，探索热带雨林里的独特风物')">
             <img src="assets/thumbnails/BV15yXGBxE9U.jpg" alt="BV15yXGBxE9U" loading="lazy" />
             <span class="plat-badge plat-bili">B站</span>
             <span class="code-badge">R01</span>
-            <span class="preset-ref">融合→S01</span>
+            <span class="preset-ref cat-vlog">旅行Vlog → S01</span>
           </div>
           <div class="rec-body">
             <a class="rec-title" href="https://www.bilibili.com/video/BV15yXGBxE9U/" target="_blank" rel="noopener noreferrer">自驾1400公里去云南最南边境县城，探索热带雨林里的独特风物</a>
@@ -406,12 +533,12 @@
           </div>
         </article>
         
-        <article class="record-card">
+        <article class="record-card" data-category="旅行Vlog">
           <div class="rec-thumb" onclick="openLightbox('assets/thumbnails/BV19naF66Ezb.jpg', 'R02 · 我买下了北极的船票，踏上了前往世界尽头的旅行…..')">
             <img src="assets/thumbnails/BV19naF66Ezb.jpg" alt="BV19naF66Ezb" loading="lazy" />
             <span class="plat-badge plat-bili">B站</span>
             <span class="code-badge">R02</span>
-            <span class="preset-ref">融合→S01</span>
+            <span class="preset-ref cat-vlog">旅行Vlog → S01</span>
           </div>
           <div class="rec-body">
             <a class="rec-title" href="https://www.bilibili.com/video/BV19naF66Ezb/" target="_blank" rel="noopener noreferrer">我买下了北极的船票，踏上了前往世界尽头的旅行…..</a>
@@ -438,12 +565,12 @@
           </div>
         </article>
         
-        <article class="record-card">
+        <article class="record-card" data-category="旅行Vlog">
           <div class="rec-thumb" onclick="openLightbox('assets/thumbnails/BV1FJ91YKEWE.jpg', 'R03 · vlog23# 一个人的日本之旅｜大阪｜奈良｜京都｜神户｜富士山｜东京｜阪进东出')">
             <img src="assets/thumbnails/BV1FJ91YKEWE.jpg" alt="BV1FJ91YKEWE" loading="lazy" />
             <span class="plat-badge plat-bili">B站</span>
             <span class="code-badge">R03</span>
-            <span class="preset-ref">融合→S01</span>
+            <span class="preset-ref cat-vlog">旅行Vlog → S01</span>
           </div>
           <div class="rec-body">
             <a class="rec-title" href="https://www.bilibili.com/video/BV1FJ91YKEWE/" target="_blank" rel="noopener noreferrer">vlog23# 一个人的日本之旅｜大阪｜奈良｜京都｜神户｜富士山｜东京｜阪进东出</a>
@@ -470,12 +597,12 @@
           </div>
         </article>
         
-        <article class="record-card">
+        <article class="record-card" data-category="旅行Vlog">
           <div class="rec-thumb" onclick="openLightbox('assets/thumbnails/BV1JQP4zTEUx.jpg', 'R04 · 一个人在关西玩8天是一种什么体验.ep1｜有马｜神户｜京都｜私汤温泉｜神户牛初体验｜chiikawa买买买｜美食美景｜solo trip')">
             <img src="assets/thumbnails/BV1JQP4zTEUx.jpg" alt="BV1JQP4zTEUx" loading="lazy" />
             <span class="plat-badge plat-bili">B站</span>
             <span class="code-badge">R04</span>
-            <span class="preset-ref">融合→S01</span>
+            <span class="preset-ref cat-vlog">旅行Vlog → S01</span>
           </div>
           <div class="rec-body">
             <a class="rec-title" href="https://www.bilibili.com/video/BV1JQP4zTEUx/" target="_blank" rel="noopener noreferrer">一个人在关西玩8天是一种什么体验.ep1｜有马｜神户｜京都｜私汤温泉｜神户牛初体验｜chiikawa买买买｜美食美景｜solo trip</a>
@@ -502,12 +629,12 @@
           </div>
         </article>
         
-        <article class="record-card">
+        <article class="record-card" data-category="旅行Vlog">
           <div class="rec-thumb" onclick="openLightbox('assets/thumbnails/BV1UU6nBrEQx.jpg', 'R05 · 从北京坐12天火车到俄罗斯摩尔曼斯克看极光。')">
             <img src="assets/thumbnails/BV1UU6nBrEQx.jpg" alt="BV1UU6nBrEQx" loading="lazy" />
             <span class="plat-badge plat-bili">B站</span>
             <span class="code-badge">R05</span>
-            <span class="preset-ref">融合→S01</span>
+            <span class="preset-ref cat-vlog">旅行Vlog → S01</span>
           </div>
           <div class="rec-body">
             <a class="rec-title" href="https://www.bilibili.com/video/BV1UU6nBrEQx/" target="_blank" rel="noopener noreferrer">从北京坐12天火车到俄罗斯摩尔曼斯克看极光。</a>
@@ -534,12 +661,12 @@
           </div>
         </article>
         
-        <article class="record-card">
+        <article class="record-card" data-category="旅行Vlog">
           <div class="rec-thumb" onclick="openLightbox('assets/thumbnails/BV1ZT2AYZE8G.jpg', 'R06 · 北京Vlog｜反复爱上这里的原因找到了')">
             <img src="assets/thumbnails/BV1ZT2AYZE8G.jpg" alt="BV1ZT2AYZE8G" loading="lazy" />
             <span class="plat-badge plat-bili">B站</span>
             <span class="code-badge">R06</span>
-            <span class="preset-ref">融合→S01</span>
+            <span class="preset-ref cat-vlog">旅行Vlog → S01</span>
           </div>
           <div class="rec-body">
             <a class="rec-title" href="https://www.bilibili.com/video/BV1ZT2AYZE8G/" target="_blank" rel="noopener noreferrer">北京Vlog｜反复爱上这里的原因找到了</a>
@@ -566,12 +693,12 @@
           </div>
         </article>
         
-        <article class="record-card">
+        <article class="record-card" data-category="旅行Vlog">
           <div class="rec-thumb" onclick="openLightbox('assets/thumbnails/BV1hKKV6MEHM.jpg', 'R07 · 去新疆阿勒泰，来一次漫无目的的旅行')">
             <img src="assets/thumbnails/BV1hKKV6MEHM.jpg" alt="BV1hKKV6MEHM" loading="lazy" />
             <span class="plat-badge plat-bili">B站</span>
             <span class="code-badge">R07</span>
-            <span class="preset-ref">融合→S01</span>
+            <span class="preset-ref cat-vlog">旅行Vlog → S01</span>
           </div>
           <div class="rec-body">
             <a class="rec-title" href="https://www.bilibili.com/video/BV1hKKV6MEHM/" target="_blank" rel="noopener noreferrer">去新疆阿勒泰，来一次漫无目的的旅行</a>
@@ -598,12 +725,12 @@
           </div>
         </article>
         
-        <article class="record-card">
+        <article class="record-card" data-category="旅行Vlog">
           <div class="rec-thumb" onclick="openLightbox('assets/thumbnails/BV1xF4m1L7Q2.jpg', 'R08 · Vlog｜在北海道做了一场不愿醒来的梦｜4K杜比视界')">
             <img src="assets/thumbnails/BV1xF4m1L7Q2.jpg" alt="BV1xF4m1L7Q2" loading="lazy" />
             <span class="plat-badge plat-bili">B站</span>
             <span class="code-badge">R08</span>
-            <span class="preset-ref">融合→S01</span>
+            <span class="preset-ref cat-vlog">旅行Vlog → S01</span>
           </div>
           <div class="rec-body">
             <a class="rec-title" href="https://www.bilibili.com/video/BV1xF4m1L7Q2/" target="_blank" rel="noopener noreferrer">Vlog｜在北海道做了一场不愿醒来的梦｜4K杜比视界</a>
@@ -630,12 +757,12 @@
           </div>
         </article>
         
-        <article class="record-card">
+        <article class="record-card" data-category="旅行Vlog">
           <div class="rec-thumb" onclick="openLightbox('assets/thumbnails/7677174908866616165.jpg', 'R09 · 那里的天气好不好 #东京塔 #晴天 #动漫 #蓝调时刻 #inmyfeelings')">
             <img src="assets/thumbnails/7677174908866616165.jpg" alt="7677174908866616165" loading="lazy" />
             <span class="plat-badge plat-dy">抖音</span>
             <span class="code-badge">R09</span>
-            <span class="preset-ref">融合→S01</span>
+            <span class="preset-ref cat-vlog">旅行Vlog → S01</span>
           </div>
           <div class="rec-body">
             <a class="rec-title" href="https://v.douyin.com/BJH6-fW4FHg/" target="_blank" rel="noopener noreferrer">那里的天气好不好 #东京塔 #晴天 #动漫 #蓝调时刻 #inmyfeelings</a>
@@ -657,6 +784,406 @@
               </div>
               <button class="btn-copy-single btn-rec-copy" data-cmd="使用 travel-vlog-editor，套用风格 [R09] 剪辑我的本地素材：[粘贴路径]" onclick="copyCmd(this)">
                 一键复制 [R09] 指令
+              </button>
+            </div>
+          </div>
+        </article>
+        
+        <article class="record-card" data-category="年度总结">
+          <div class="rec-thumb" onclick="openLightbox('assets/thumbnails/7582135709499133233.jpg', 'R10 · 2025throughmylens 回望我镜头里的2025 #在拍一种很新的年终回顾 #2025年度总结 #青年创作年终讲 #拍出电影感 #青年创作者成长计划')">
+            <img src="assets/thumbnails/7582135709499133233.jpg" alt="7582135709499133233" loading="lazy" />
+            <span class="plat-badge plat-dy">抖音</span>
+            <span class="code-badge">R10</span>
+            <span class="preset-ref cat-annual">年度总结 → S02</span>
+          </div>
+          <div class="rec-body">
+            <a class="rec-title" href="https://www.douyin.com/video/7582135709499133233" target="_blank" rel="noopener noreferrer">2025throughmylens 回望我镜头里的2025 #在拍一种很新的年终回顾 #2025年度总结 #青年创作年终讲 #拍出电影感 #青年创作者成长计划</a>
+            <div class="rec-meta">UP主 / 作者：bo.throughmylens · ID: <code>7582135709499133233</code></div>
+            <div class="metric-row">
+              <div class="metric-chip"><span>中位镜长</span><b>0.47s</b></div>
+              <div class="metric-chip"><span>切镜密度</span><b>162.9/min</b></div>
+              <div class="metric-chip"><span>前3秒切镜</span><b>26次</b></div>
+            </div>
+            <div class="tags"><span class="tag tag-sm">月份时间轴</span><span class="tag tag-sm">快门卡点</span><span class="tag tag-sm">横屏电影感</span></div>
+            
+            <div class="deep-notes">
+              <div><b>BGM：</b>开头2s相机快门连拍SFX + 轻快热带打击乐/电音节拍（纯音乐无旁白）</div>
+              <div><b>旁白：</b>无口播旁白；靠画面中线左右对称衬线字卡叙事（月份｜地名）</div>
+              <div><b>特效/呈现：</b>横屏电影构图 + 极速卡点硬切（0.47s/镜）+ 左右对称月份/地名排版</div>
+              <div><b>叙事顺序：</b>严格按 1月→12月 编年体时间轴推进（英国白崖/伦敦→苏州→北京北海）</div>
+              <div><b>转场特效：</b>100% 踩鼓点干净硬切（零花哨转场）</div>
+            </div>
+            
+            <div class="rec-actions">
+              <div class="dim-picks">
+                <span>填入混搭：</span>
+                <button class="btn-mini" onclick="pickDim('selRhythm','R10')">节奏</button>
+                <button class="btn-mini" onclick="pickDim('selTrans','R10')">转场</button>
+                <button class="btn-mini" onclick="pickDim('selSub','R10')">字幕</button>
+                <button class="btn-mini" onclick="pickDim('selAudio','R10')">调色</button>
+              </div>
+              <button class="btn-copy-single btn-rec-copy" data-cmd="使用 travel-vlog-editor，套用风格 [R10] 剪辑我的本地素材：[粘贴路径]" onclick="copyCmd(this)">
+                一键复制 [R10] 指令
+              </button>
+            </div>
+          </div>
+        </article>
+        
+        <article class="record-card" data-category="年度总结">
+          <div class="rec-thumb" onclick="openLightbox('assets/thumbnails/7721375874025797503.jpg', 'R11 · 我的2026 GAP的一年 在2026 gap了大半年 去到了很多地方旅行 感知了世界 重塑了自我 #无限回放 #年度总结 #年度旅行总结')">
+            <img src="assets/thumbnails/7721375874025797503.jpg" alt="7721375874025797503" loading="lazy" />
+            <span class="plat-badge plat-dy">抖音</span>
+            <span class="code-badge">R11</span>
+            <span class="preset-ref cat-annual">年度总结 → S02</span>
+          </div>
+          <div class="rec-body">
+            <a class="rec-title" href="https://www.douyin.com/video/7721375874025797503" target="_blank" rel="noopener noreferrer">我的2026 GAP的一年 在2026 gap了大半年 去到了很多地方旅行 感知了世界 重塑了自我 #无限回放 #年度总结 #年度旅行总结</a>
+            <div class="rec-meta">UP主 / 作者：GCG · ID: <code>7721375874025797503</code></div>
+            <div class="metric-row">
+              <div class="metric-chip"><span>中位镜长</span><b>0.17s</b></div>
+              <div class="metric-chip"><span>切镜密度</span><b>216.3/min</b></div>
+              <div class="metric-chip"><span>前3秒切镜</span><b>14次</b></div>
+            </div>
+            <div class="tags"><span class="tag tag-sm">无限缩放</span><span class="tag tag-sm">照片隧道</span><span class="tag tag-sm">GAP年度回顾</span></div>
+            
+            <div class="deep-notes">
+              <div><b>BGM：</b>高律动强节拍BGM卡点（无旁白）</div>
+              <div><b>旁白：</b>无旁白、无字幕，纯照片视觉流动</div>
+              <div><b>特效/呈现：</b>无限缩放嵌套照片隧道（Infinite Zoom），3:4 竖屏连续向前穿越</div>
+              <div><b>叙事顺序：</b>按全年 Gap 旅行足迹（雪景→东京塔→环球→海边→美术馆）连续推进</div>
+              <div><b>转场特效：</b>无限画中画嵌套缩放穿越（0.17s 极速层叠）</div>
+            </div>
+            
+            <div class="rec-actions">
+              <div class="dim-picks">
+                <span>填入混搭：</span>
+                <button class="btn-mini" onclick="pickDim('selRhythm','R11')">节奏</button>
+                <button class="btn-mini" onclick="pickDim('selTrans','R11')">转场</button>
+                <button class="btn-mini" onclick="pickDim('selSub','R11')">字幕</button>
+                <button class="btn-mini" onclick="pickDim('selAudio','R11')">调色</button>
+              </div>
+              <button class="btn-copy-single btn-rec-copy" data-cmd="使用 travel-vlog-editor，套用风格 [R11] 剪辑我的本地素材：[粘贴路径]" onclick="copyCmd(this)">
+                一键复制 [R11] 指令
+              </button>
+            </div>
+          </div>
+        </article>
+        
+        <article class="record-card" data-category="年度总结">
+          <div class="rec-thumb" onclick="openLightbox('assets/thumbnails/7721752253435214073.jpg', 'R12 · 2026Wrapped memories 2026马上过去啦！你的年度照片是哪张！#抖音热点记忆2026 #用无限缩放回忆我的2026 #我的2026')">
+            <img src="assets/thumbnails/7721752253435214073.jpg" alt="7721752253435214073" loading="lazy" />
+            <span class="plat-badge plat-dy">抖音</span>
+            <span class="code-badge">R12</span>
+            <span class="preset-ref cat-annual">年度总结 → S02</span>
+          </div>
+          <div class="rec-body">
+            <a class="rec-title" href="https://www.douyin.com/video/7721752253435214073" target="_blank" rel="noopener noreferrer">2026Wrapped memories 2026马上过去啦！你的年度照片是哪张！#抖音热点记忆2026 #用无限缩放回忆我的2026 #我的2026</a>
+            <div class="rec-meta">UP主 / 作者：一坨二爷 · ID: <code>7721752253435214073</code></div>
+            <div class="metric-row">
+              <div class="metric-chip"><span>中位镜长</span><b>0.17s</b></div>
+              <div class="metric-chip"><span>切镜密度</span><b>285.7/min</b></div>
+              <div class="metric-chip"><span>前3秒切镜</span><b>16次</b></div>
+            </div>
+            <div class="tags"><span class="tag tag-sm">无限缩放</span><span class="tag tag-sm">拍立得穿插</span><span class="tag tag-sm">13秒快闪</span></div>
+            
+            <div class="deep-notes">
+              <div><b>BGM：</b>轻快踩点流行电音BGM（无旁白）</div>
+              <div><b>旁白：</b>无旁白、无字幕，纯人像与生活切片</div>
+              <div><b>特效/呈现：</b>4:3 横屏无限缩放嵌套画中画 + 拍立得实体照片穿插</div>
+              <div><b>叙事顺序：</b>冬日雪地→日常撸猫→夜景→暖阳人像→拍立得回忆，情绪轻快跳跃</div>
+              <div><b>转场特效：</b>无限缩放嵌套穿越（285 cuts/min 高密视觉冲击）</div>
+            </div>
+            
+            <div class="rec-actions">
+              <div class="dim-picks">
+                <span>填入混搭：</span>
+                <button class="btn-mini" onclick="pickDim('selRhythm','R12')">节奏</button>
+                <button class="btn-mini" onclick="pickDim('selTrans','R12')">转场</button>
+                <button class="btn-mini" onclick="pickDim('selSub','R12')">字幕</button>
+                <button class="btn-mini" onclick="pickDim('selAudio','R12')">调色</button>
+              </div>
+              <button class="btn-copy-single btn-rec-copy" data-cmd="使用 travel-vlog-editor，套用风格 [R12] 剪辑我的本地素材：[粘贴路径]" onclick="copyCmd(this)">
+                一键复制 [R12] 指令
+              </button>
+            </div>
+          </div>
+        </article>
+        
+        <article class="record-card" data-category="年度总结">
+          <div class="rec-thumb" onclick="openLightbox('assets/thumbnails/7721219462770950131.jpg', 'R13 · 这一年，快到要一帧一帧的怀念 #inmyfeeling #2026年 #这一年也要接近尾声了 #旅行vlog #拍出电影感')">
+            <img src="assets/thumbnails/7721219462770950131.jpg" alt="7721219462770950131" loading="lazy" />
+            <span class="plat-badge plat-dy">抖音</span>
+            <span class="code-badge">R13</span>
+            <span class="preset-ref cat-annual">年度总结 → S02</span>
+          </div>
+          <div class="rec-body">
+            <a class="rec-title" href="https://www.douyin.com/video/7721219462770950131" target="_blank" rel="noopener noreferrer">这一年，快到要一帧一帧的怀念 #inmyfeeling #2026年 #这一年也要接近尾声了 #旅行vlog #拍出电影感</a>
+            <div class="rec-meta">UP主 / 作者：YuZi · ID: <code>7721219462770950131</code></div>
+            <div class="metric-row">
+              <div class="metric-chip"><span>中位镜长</span><b>0.2s</b></div>
+              <div class="metric-chip"><span>切镜密度</span><b>155.0/min</b></div>
+              <div class="metric-chip"><span>前3秒切镜</span><b>0次</b></div>
+            </div>
+            <div class="tags"><span class="tag tag-sm">3D记忆环绕</span><span class="tag tag-sm">交响弦乐爆发</span><span class="tag tag-sm">英文情绪字卡</span></div>
+            
+            <div class="deep-notes">
+              <div><b>BGM：</b>史诗交响弦乐渐强（0–6s 蓄力铺垫 → 6s 弦乐高潮炸裂，无旁白）</div>
+              <div><b>旁白：</b>无口播旁白；居中英文情绪字卡（2026 THANK YOU / A YEAR in a blink / I STILL remember）</div>
+              <div><b>特效/呈现：</b>暗室面对发光电脑 3D 记忆卡片环绕 + 居中斜体衬线字叠加</div>
+              <div><b>叙事顺序：</b>暗室回忆蓄力（0–6s）→ 6s 瞬间切入全年旅行高光 0.2s 极速闪切爆发</div>
+              <div><b>转场特效：</b>暗室蓄力一镜到底 → 音乐高潮硬切极速闪剪</div>
+            </div>
+            
+            <div class="rec-actions">
+              <div class="dim-picks">
+                <span>填入混搭：</span>
+                <button class="btn-mini" onclick="pickDim('selRhythm','R13')">节奏</button>
+                <button class="btn-mini" onclick="pickDim('selTrans','R13')">转场</button>
+                <button class="btn-mini" onclick="pickDim('selSub','R13')">字幕</button>
+                <button class="btn-mini" onclick="pickDim('selAudio','R13')">调色</button>
+              </div>
+              <button class="btn-copy-single btn-rec-copy" data-cmd="使用 travel-vlog-editor，套用风格 [R13] 剪辑我的本地素材：[粘贴路径]" onclick="copyCmd(this)">
+                一键复制 [R13] 指令
+              </button>
+            </div>
+          </div>
+        </article>
+        
+        <article class="record-card" data-category="年度总结">
+          <div class="rec-thumb" onclick="openLightbox('assets/thumbnails/7717672929387786597.jpg', 'R14 · “脚下走过的每一步，便是我的旅途之最。”#ahua #2026旅途故事大赏 #2026我的旅途之最 #抖音热点记忆2026')">
+            <img src="assets/thumbnails/7717672929387786597.jpg" alt="7717672929387786597" loading="lazy" />
+            <span class="plat-badge plat-dy">抖音</span>
+            <span class="code-badge">R14</span>
+            <span class="preset-ref cat-annual">年度总结 → S02</span>
+          </div>
+          <div class="rec-body">
+            <a class="rec-title" href="https://www.douyin.com/video/7717672929387786597" target="_blank" rel="noopener noreferrer">“脚下走过的每一步，便是我的旅途之最。”#ahua #2026旅途故事大赏 #2026我的旅途之最 #抖音热点记忆2026</a>
+            <div class="rec-meta">UP主 / 作者：阿燚不是焱 · ID: <code>7717672929387786597</code></div>
+            <div class="metric-row">
+              <div class="metric-chip"><span>中位镜长</span><b>0.33s</b></div>
+              <div class="metric-chip"><span>切镜密度</span><b>104.9/min</b></div>
+              <div class="metric-chip"><span>前3秒切镜</span><b>2次</b></div>
+            </div>
+            <div class="tags"><span class="tag tag-sm">AHUA燃剪</span><span class="tag tag-sm">中文独白旁白</span><span class="tag tag-sm">4:3复古电影</span></div>
+            
+            <div class="deep-notes">
+              <div><b>BGM：</b>前15s强鼓点铜管铺垫 + 15s Drop 高燃电音爆发（含现场欢呼声）</div>
+              <div><b>旁白：</b>中文独白（实听）：“我太喜欢这种感觉了…就像重新变回了小孩子，对什么都感到好奇，看什么都让人兴奋，这便是初到一个地方时的新鲜感。”（配底部中英双语字幕）</div>
+              <div><b>特效/呈现：</b>4:3 复古电影画幅 + 高反差冷暖撞色（孔明灯/火把节暖红 vs 冰川雪山冷青）</div>
+              <div><b>叙事顺序：</b>暗调头灯引入 → 独白铺垫（烟火/人文/冰川/撸猫）→ 15s「新鲜感」落地高燃爆发</div>
+              <div><b>转场特效：</b>前段节奏硬切 + 15s 强鼓点 Drop 极速蒙太奇（0.33s/镜）</div>
+            </div>
+            
+            <div class="rec-actions">
+              <div class="dim-picks">
+                <span>填入混搭：</span>
+                <button class="btn-mini" onclick="pickDim('selRhythm','R14')">节奏</button>
+                <button class="btn-mini" onclick="pickDim('selTrans','R14')">转场</button>
+                <button class="btn-mini" onclick="pickDim('selSub','R14')">字幕</button>
+                <button class="btn-mini" onclick="pickDim('selAudio','R14')">调色</button>
+              </div>
+              <button class="btn-copy-single btn-rec-copy" data-cmd="使用 travel-vlog-editor，套用风格 [R14] 剪辑我的本地素材：[粘贴路径]" onclick="copyCmd(this)">
+                一键复制 [R14] 指令
+              </button>
+            </div>
+          </div>
+        </article>
+        
+        <article class="record-card" data-category="年度总结">
+          <div class="rec-thumb" onclick="openLightbox('assets/thumbnails/7718358162008542473.jpg', 'R15 · 每天都是不一样的 #2026旅途故事大赏 #ahua #2026我的旅途之最 #抖音热点记忆2026 #交换世界计划')">
+            <img src="assets/thumbnails/7718358162008542473.jpg" alt="7718358162008542473" loading="lazy" />
+            <span class="plat-badge plat-dy">抖音</span>
+            <span class="code-badge">R15</span>
+            <span class="preset-ref cat-annual">年度总结 → S02</span>
+          </div>
+          <div class="rec-body">
+            <a class="rec-title" href="https://www.douyin.com/video/7718358162008542473" target="_blank" rel="noopener noreferrer">每天都是不一样的 #2026旅途故事大赏 #ahua #2026我的旅途之最 #抖音热点记忆2026 #交换世界计划</a>
+            <div class="rec-meta">UP主 / 作者：小姜/ · ID: <code>7718358162008542473</code></div>
+            <div class="metric-row">
+              <div class="metric-chip"><span>中位镜长</span><b>0.37s</b></div>
+              <div class="metric-chip"><span>切镜密度</span><b>101.2/min</b></div>
+              <div class="metric-chip"><span>前3秒切镜</span><b>2次</b></div>
+            </div>
+            <div class="tags"><span class="tag tag-sm">AHUA燃剪</span><span class="tag tag-sm">双语字幕</span><span class="tag tag-sm">强动势衔接</span></div>
+            
+            <div class="deep-notes">
+              <div><b>BGM：</b>同款 AHUA 燃向电音 Drop 模板（前15s独白铺垫→15s高潮爆发+现场原声欢呼）</div>
+              <div><b>旁白：</b>中文独白：“就像重新变回了小孩子…新鲜感”（底部中英双语细体字幕）</div>
+              <div><b>特效/呈现：</b>4:3 复古电影画幅 + 车窗剪影/伸手入水/花海仰拍高情绪景别</div>
+              <div><b>叙事顺序：</b>列车车窗启程 → 拥抱大海/奔跑旷野 → 15s「新鲜感」转折入水/登山/花海高潮</div>
+              <div><b>转场特效：</b>强动势动作衔接硬切 + 鼓点爆发快剪（0.37s/镜）</div>
+            </div>
+            
+            <div class="rec-actions">
+              <div class="dim-picks">
+                <span>填入混搭：</span>
+                <button class="btn-mini" onclick="pickDim('selRhythm','R15')">节奏</button>
+                <button class="btn-mini" onclick="pickDim('selTrans','R15')">转场</button>
+                <button class="btn-mini" onclick="pickDim('selSub','R15')">字幕</button>
+                <button class="btn-mini" onclick="pickDim('selAudio','R15')">调色</button>
+              </div>
+              <button class="btn-copy-single btn-rec-copy" data-cmd="使用 travel-vlog-editor，套用风格 [R15] 剪辑我的本地素材：[粘贴路径]" onclick="copyCmd(this)">
+                一键复制 [R15] 指令
+              </button>
+            </div>
+          </div>
+        </article>
+        
+        <article class="record-card" data-category="年度总结">
+          <div class="rec-thumb" onclick="openLightbox('assets/thumbnails/7717201812775816482.jpg', 'R16 · 用Odd的方式回顾我的2026 #我的2026年度混剪 #ODD #在拍一种很新的vlog #剪映pc #年度总结')">
+            <img src="assets/thumbnails/7717201812775816482.jpg" alt="7717201812775816482" loading="lazy" />
+            <span class="plat-badge plat-dy">抖音</span>
+            <span class="code-badge">R16</span>
+            <span class="preset-ref cat-annual">年度总结 → S02</span>
+          </div>
+          <div class="rec-body">
+            <a class="rec-title" href="https://www.douyin.com/video/7717201812775816482" target="_blank" rel="noopener noreferrer">用Odd的方式回顾我的2026 #我的2026年度混剪 #ODD #在拍一种很新的vlog #剪映pc #年度总结</a>
+            <div class="rec-meta">UP主 / 作者：LINLIN · ID: <code>7717201812775816482</code></div>
+            <div class="metric-row">
+              <div class="metric-chip"><span>中位镜长</span><b>0.96s</b></div>
+              <div class="metric-chip"><span>切镜密度</span><b>37.3/min</b></div>
+              <div class="metric-chip"><span>前3秒切镜</span><b>1次</b></div>
+            </div>
+            <div class="tags"><span class="tag tag-sm">ODD创意剪辑</span><span class="tag tag-sm">剪映PC戏中戏</span><span class="tag tag-sm">3D年份卡片</span></div>
+            
+            <div class="deep-notes">
+              <div><b>BGM：</b>抒情流行摇滚人声副歌（画面同步居中呈现歌词）</div>
+              <div><b>旁白：</b>无额外旁白，以歌曲歌词居中叠加叙事</div>
+              <div><b>特效/呈现：</b>4K 剪映 PC 3D 旋转年份卡片（2021–2026）+ 手持玩偶/咖啡杯遮罩 + 结尾拉回剪映时间轴界面（运动轨迹+故障退出）</div>
+              <div><b>叙事顺序：</b>剪映电脑前3D年份卡片展开 → 日常治愈碎片（玩偶/萌宠/咖啡）→ 拉回剪映界面戏中戏收尾</div>
+              <div><b>转场特效：</b>3D卡片旋转 + 主体遮罩 Match Cut + 故障退出（Glitch Out）</div>
+            </div>
+            
+            <div class="rec-actions">
+              <div class="dim-picks">
+                <span>填入混搭：</span>
+                <button class="btn-mini" onclick="pickDim('selRhythm','R16')">节奏</button>
+                <button class="btn-mini" onclick="pickDim('selTrans','R16')">转场</button>
+                <button class="btn-mini" onclick="pickDim('selSub','R16')">字幕</button>
+                <button class="btn-mini" onclick="pickDim('selAudio','R16')">调色</button>
+              </div>
+              <button class="btn-copy-single btn-rec-copy" data-cmd="使用 travel-vlog-editor，套用风格 [R16] 剪辑我的本地素材：[粘贴路径]" onclick="copyCmd(this)">
+                一键复制 [R16] 指令
+              </button>
+            </div>
+          </div>
+        </article>
+        
+        <article class="record-card" data-category="年度总结">
+          <div class="rec-thumb" onclick="openLightbox('assets/thumbnails/7701269497110809801.jpg', 'R17 · “每次旅行完就像做了一场梦 看着旅行时候拍的照片就像回到了当时的感觉” #转场 #交换100个旅途故事 #大疆pocket4p #川西')">
+            <img src="assets/thumbnails/7701269497110809801.jpg" alt="7701269497110809801" loading="lazy" />
+            <span class="plat-badge plat-dy">抖音</span>
+            <span class="code-badge">R17</span>
+            <span class="preset-ref cat-annual">年度总结 → S02</span>
+          </div>
+          <div class="rec-body">
+            <a class="rec-title" href="https://www.douyin.com/video/7701269497110809801" target="_blank" rel="noopener noreferrer">“每次旅行完就像做了一场梦 看着旅行时候拍的照片就像回到了当时的感觉” #转场 #交换100个旅途故事 #大疆pocket4p #川西</a>
+            <div class="rec-meta">UP主 / 作者：阿文_ · ID: <code>7701269497110809801</code></div>
+            <div class="metric-row">
+              <div class="metric-chip"><span>中位镜长</span><b>3.97s</b></div>
+              <div class="metric-chip"><span>切镜密度</span><b>9.2/min</b></div>
+              <div class="metric-chip"><span>前3秒切镜</span><b>0次</b></div>
+            </div>
+            <div class="tags"><span class="tag tag-sm">3D推门画廊</span><span class="tag tag-sm">英文电影旁白</span><span class="tag tag-sm">蓝调实景收尾</span></div>
+            
+            <div class="deep-notes">
+              <div><b>BGM：</b>Chill Lo-Fi 节拍 + 经典英文电影励志台词采样混音</div>
+              <div><b>旁白：</b>英文电影旁白（实听）：You can do anything, you can go anywhere... Why act now? The world will wait no longer. Life was like a box of chocolates...（配底部中英双语字幕）</div>
+              <div><b>特效/呈现：</b>纯黑空间 3D 悬浮照片画廊 + 推开发光木门穿越效应</div>
+              <div><b>叙事顺序：</b>推门进入黑空间回忆画廊（0–16s）→ 无缝切入川西蓝调黄昏背影实景（17–23s）→ 灰黑渐变居中极简字收尾</div>
+              <div><b>转场特效：</b>3D 推门空间穿越转场 + 悬浮照片吸镜切入实景</div>
+            </div>
+            
+            <div class="rec-actions">
+              <div class="dim-picks">
+                <span>填入混搭：</span>
+                <button class="btn-mini" onclick="pickDim('selRhythm','R17')">节奏</button>
+                <button class="btn-mini" onclick="pickDim('selTrans','R17')">转场</button>
+                <button class="btn-mini" onclick="pickDim('selSub','R17')">字幕</button>
+                <button class="btn-mini" onclick="pickDim('selAudio','R17')">调色</button>
+              </div>
+              <button class="btn-copy-single btn-rec-copy" data-cmd="使用 travel-vlog-editor，套用风格 [R17] 剪辑我的本地素材：[粘贴路径]" onclick="copyCmd(this)">
+                一键复制 [R17] 指令
+              </button>
+            </div>
+          </div>
+        </article>
+        
+        <article class="record-card" data-category="年度总结">
+          <div class="rec-thumb" onclick="openLightbox('assets/thumbnails/7722514682737445818.jpg', 'R18 · 2026小小回顾 #阿勒泰 #埃及 #山西 #麦理浩径 #大连')">
+            <img src="assets/thumbnails/7722514682737445818.jpg" alt="7722514682737445818" loading="lazy" />
+            <span class="plat-badge plat-dy">抖音</span>
+            <span class="code-badge">R18</span>
+            <span class="preset-ref cat-annual">年度总结 → S02</span>
+          </div>
+          <div class="rec-body">
+            <a class="rec-title" href="https://www.douyin.com/video/7722514682737445818" target="_blank" rel="noopener noreferrer">2026小小回顾 #阿勒泰 #埃及 #山西 #麦理浩径 #大连</a>
+            <div class="rec-meta">UP主 / 作者：十五小丙 · ID: <code>7722514682737445818</code></div>
+            <div class="metric-row">
+              <div class="metric-chip"><span>中位镜长</span><b>0.17s</b></div>
+              <div class="metric-chip"><span>切镜密度</span><b>241.1/min</b></div>
+              <div class="metric-chip"><span>前3秒切镜</span><b>14次</b></div>
+            </div>
+            <div class="tags"><span class="tag tag-sm">无限缩放</span><span class="tag tag-sm">拍立得起手</span><span class="tag tag-sm">跨地标快闪</span></div>
+            
+            <div class="deep-notes">
+              <div><b>BGM：</b>13秒快节奏卡点热歌BGM（无旁白）</div>
+              <div><b>旁白：</b>无旁白、无字幕</div>
+              <div><b>特效/呈现：</b>3:4 竖屏拍立得开场 + 无限缩放嵌套照片隧道（阿勒泰/埃及/山西/大连）</div>
+              <div><b>叙事顺序：</b>双联拍立得起手 → 仙女棒夜景 → 雪山/古建/沙漠/海滩跨地域快闪</div>
+              <div><b>转场特效：</b>无限缩放嵌套穿越（0.17s/镜，241 cuts/min）</div>
+            </div>
+            
+            <div class="rec-actions">
+              <div class="dim-picks">
+                <span>填入混搭：</span>
+                <button class="btn-mini" onclick="pickDim('selRhythm','R18')">节奏</button>
+                <button class="btn-mini" onclick="pickDim('selTrans','R18')">转场</button>
+                <button class="btn-mini" onclick="pickDim('selSub','R18')">字幕</button>
+                <button class="btn-mini" onclick="pickDim('selAudio','R18')">调色</button>
+              </div>
+              <button class="btn-copy-single btn-rec-copy" data-cmd="使用 travel-vlog-editor，套用风格 [R18] 剪辑我的本地素材：[粘贴路径]" onclick="copyCmd(this)">
+                一键复制 [R18] 指令
+              </button>
+            </div>
+          </div>
+        </article>
+        
+        <article class="record-card" data-category="年度总结">
+          <div class="rec-thumb" onclick="openLightbox('assets/thumbnails/7721248370123259817.jpg', 'R19 · 18秒，让我的2026具象化了 这一刻，2026从我身边经过了。谢谢你，2026。 #2026年度生活记录 #我的2026 #inmyfeeling #创意视频 #年度旅行总结')">
+            <img src="assets/thumbnails/7721248370123259817.jpg" alt="7721248370123259817" loading="lazy" />
+            <span class="plat-badge plat-dy">抖音</span>
+            <span class="code-badge">R19</span>
+            <span class="preset-ref cat-annual">年度总结 → S02</span>
+          </div>
+          <div class="rec-body">
+            <a class="rec-title" href="https://www.douyin.com/video/7721248370123259817" target="_blank" rel="noopener noreferrer">18秒，让我的2026具象化了 这一刻，2026从我身边经过了。谢谢你，2026。 #2026年度生活记录 #我的2026 #inmyfeeling #创意视频 #年度旅行总结</a>
+            <div class="rec-meta">UP主 / 作者：vivi · ID: <code>7721248370123259817</code></div>
+            <div class="metric-row">
+              <div class="metric-chip"><span>中位镜长</span><b>18.02s</b></div>
+              <div class="metric-chip"><span>切镜密度</span><b>0.0/min</b></div>
+              <div class="metric-chip"><span>前3秒切镜</span><b>0次</b></div>
+            </div>
+            <div class="tags"><span class="tag tag-sm">一镜到底</span><span class="tag tag-sm">3D照片漂浮</span><span class="tag tag-sm">2026致谢收尾</span></div>
+            
+            <div class="deep-notes">
+              <div><b>BGM：</b>温柔史诗感情绪弦乐/钢琴（无旁白，纯氛围沉浸）</div>
+              <div><b>旁白：</b>无口播旁白；居中极简白色年份字卡（2026 → 结尾出现 2026 THANK YOU）</div>
+              <div><b>特效/呈现：</b>一镜到底书桌电脑前剪辑背影 + 四周 3D 漂浮全年旅行照片缓慢飘出屏幕</div>
+              <div><b>叙事顺序：</b>全片 18 秒零硬切：密集回忆照片环绕飘过 → 照片逐渐散去露出安静书桌与 2026 THANK YOU 致谢</div>
+              <div><b>转场特效：</b>一镜到底零硬切，全靠前景 3D 照片图层漂移推进时间感</div>
+            </div>
+            
+            <div class="rec-actions">
+              <div class="dim-picks">
+                <span>填入混搭：</span>
+                <button class="btn-mini" onclick="pickDim('selRhythm','R19')">节奏</button>
+                <button class="btn-mini" onclick="pickDim('selTrans','R19')">转场</button>
+                <button class="btn-mini" onclick="pickDim('selSub','R19')">字幕</button>
+                <button class="btn-mini" onclick="pickDim('selAudio','R19')">调色</button>
+              </div>
+              <button class="btn-copy-single btn-rec-copy" data-cmd="使用 travel-vlog-editor，套用风格 [R19] 剪辑我的本地素材：[粘贴路径]" onclick="copyCmd(this)">
+                一键复制 [R19] 指令
               </button>
             </div>
           </div>
@@ -718,6 +1245,14 @@
     document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
     document.getElementById('tab-' + name).classList.add('active');
     btn.classList.add('active');
+  }
+  function filterCategory(cat, btn) {
+    document.querySelectorAll('.cat-pill').forEach(el => el.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('[data-category]').forEach(card => {
+      const match = (cat === 'ALL' || card.getAttribute('data-category') === cat);
+      card.style.display = match ? '' : 'none';
+    });
   }
   function openLightbox(src, cap) {
     document.getElementById('lbImg').src = src;
