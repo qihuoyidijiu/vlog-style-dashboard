@@ -1,7 +1,7 @@
 {
-  "built_at": "2026-12-26T16:58:25.647386",
+  "built_at": "2026-12-26T17:06:07.472379",
   "preset_count": 2,
-  "record_count": 19,
+  "record_count": 21,
   "presets": [
     {
       "id": "S01",
@@ -10,8 +10,8 @@
     },
     {
       "id": "S02",
-      "name": "年度总结高燃回忆混剪 (v1.0)",
-      "version": "v1.0"
+      "name": "年度总结高燃回忆混剪 (v1.1)",
+      "version": "v1.1"
     }
   ]
 }
