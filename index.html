@@ -196,7 +196,7 @@
   <header>
     <h1>旅行 Vlog 视觉特效与转场预览库</h1>
     <div class="header-stats">
-      全部卡片支持 <b>自动循环动态预览</b> ｜ 预设 <b>2</b> ｜ 原料 <b>21</b> ｜ 连贯技法 <b>10</b> ｜ 开源特效 <b>10</b> ｜ 2026-12-26 20:21
+      全部卡片支持 <b>自动循环动态预览</b> ｜ 预设 <b>2</b> ｜ 原料 <b>21</b> ｜ 连贯技法 <b>10</b> ｜ 开源特效 <b>11</b> ｜ 2026-12-28 23:28
     </div>
   </header>
 
@@ -340,7 +340,7 @@
   <nav class="pillar-nav">
     <button class="pillar-btn active" onclick="switchPillar('fx', this)">
       <strong>模块一 · 高阶连贯转场与开源特效（动态实效预览）</strong>
-      <span>T01–T10 实拍连贯转场实效 + FX01–FX10 开源引擎演示 + 12 款 GLSL 实时演播</span>
+      <span>T01–T10 实拍连贯转场实效 + FX01–FX11 开源引擎演示 + 12 款 GLSL 实时演播</span>
     </button>
     <button class="pillar-btn" onclick="switchPillar('video', this)">
       <strong>模块二 · 视频风格与拉片学习库（旅行Vlog / 年度总结）</strong>
@@ -353,7 +353,7 @@
     <div class="bar-row">
       <div class="tabs">
         <button class="tab-btn active" onclick="switchSubTab('fx', 'techs', this)">【实拍连贯转场实效 T01–T10】</button>
-        <button class="tab-btn" onclick="switchSubTab('fx', 'repos', this)">【开源特效引擎与实时 GLSL 演播 FX01–FX10】</button>
+        <button class="tab-btn" onclick="switchSubTab('fx', 'repos', this)">【开源特效引擎与实时 GLSL 演播 FX01–FX11】</button>
       </div>
     </div>
 
@@ -636,6 +636,32 @@
         </div>
       </div>
       <div class="grid-3">
+        <article class="visual-card repo-card">
+          
+        <div class="media-box" onclick="openVideoLightbox('assets/previews/FX11.mp4', 'FX11 · Concat（开源免费桌面剪辑器 · 内置 50 项 MCP 与免费 4K 60fps 导出）')">
+          <video class="auto-vid" muted loop playsinline preload="none" poster="assets/previews/shader_a.jpg" data-src="assets/previews/FX11.mp4"></video>
+          <span class="badge-float left"><span class="badge-fx">FX11</span><span class="badge-cat cat-fx">免费开源剪辑主引擎</span></span><span class="badge-float right"><span class="star-pill">★ 30,104</span></span>
+          <span class="live-pill">▶ 实效循环 · 点击放大</span>
+        </div>
+          <div class="vbody">
+            <h3 class="repo-title"><a href="https://github.com/jub0t/Concat" target="_blank" rel="noopener noreferrer">Concat ↗</a></h3>
+            <div class="repo-slug"><span class="status-ok">已安装于 E:\Concat\concat.exe 并接入 50 个原生 MCP 工具</span></div>
+            <div class="tags"><span class="tag tag-sm">零会员零水印免费导出 4K 60fps 10-bit</span><span class="tag tag-sm">原生内置 50 个 MCP 工具</span><span class="tag tag-sm">150+ 免费转场/特效 + 350+ 字体样式 + 变速曲线 + 本地 AI 抠图防抖</span></div>
+            <details class="fold-box">
+              <summary>查看仓库详情与接入命令 ▾</summary>
+              <div class="deep-notes">
+                <div><b>仓库：</b><code>jub0t/Concat</code>（Rust / AGPL-3.0）</div>
+                <div><b>简介：</b>彻底替代剪映会员收费导出的开源 Rust 桌面剪辑器，支持原生 MCP 全自动剪辑、桌面端随时微调与免费 4K 60fps 无水印导出。</div>
+                <div><b>接入：</b>已写入 mcp_config.json（concat --mcp，授权 C:\Users\JIA;D:\视频;E:\Concat），成为 travel-vlog-editor 默认首选交付引擎。</div>
+              </div>
+            </details>
+            <div class="vfoot">
+              <a class="btn-mini" href="https://github.com/jub0t/Concat" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">GitHub</a>
+              <button class="btn-copy-single" data-cmd="使用 travel-vlog-editor，结合开源特效引擎 [FX11]（jub0t/Concat）为我的本地素材强化转场与高级特效：[粘贴路径]" onclick="copyCmd(this)">复制调用 [FX11]</button>
+            </div>
+          </div>
+        </article>
+        
         <article class="visual-card repo-card">
           
         <div class="media-box" onclick="openVideoLightbox('assets/previews/FX01.mp4', 'FX01 · GL Transitions（501 款开源 GPU 转场着色器库）')">
